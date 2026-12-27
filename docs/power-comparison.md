@@ -1,0 +1,24 @@
+# Comparison for periodic power means
+
+## Nonnegative functions
+
+The numerator here is $(\int f^p\,dm)^{2/p}$ with $0<p<1$ and Haar probability on an arbitrary cubic torus of side greater than four. The denominator is the quadratic form of convolution with a normalized kernel on Euclidean displacements. Both the torus and the function are optimized.
+
+* [Mossel, Oleszkiewicz and Sen, Theorem 1.10](https://arxiv.org/abs/1108.1210v5), [DOI](https://doi.org/10.1007/s00039-013-0229-4), give a reverse hypercontractive estimate for Markov semigroups under a logarithmic Sobolev hypothesis. The unit-ball average considered here need not be a time slice of such a semigroup. There is no imposed uniform mixing time for our unbounded family of tori.
+* [Cohn and de Courcy-Ireland, Theorems 1.2–1.4](https://arxiv.org/abs/1603.09684v6), [DOI](https://doi.org/10.1215/00127094-2018-0018), study Gaussian energy of configurations of points of specified density. No fractional moment of a variable density occurs there. Our comparison involves a bounded core and the optimization of a ratio over densities.
+* The deletion or merging of atoms for a hard kernel is a form of the [Motzkin–Straus argument](https://doi.org/10.4153/CJM-1965-053-6). The reduction of a spherical cap by subtracting its base centre is classical. Compare [Barg and Musin, Theorem 1](https://arxiv.org/abs/math/0606734v2), [DOI](https://doi.org/10.3934/amc.2007.1.131). We use the negative-inner-product case after conditioning a row of a specific probability measure on displacements.
+* The distinctive steps in the proposed comparison are simultaneous control of a distance reading and its distribution given position, a common height for both endpoints, and replacement of the first endpoint while retaining the second. The conclusion concerns the **optimized** logarithm divided by dimension, uniformly for all $p$ and measurable $U$ between the unit-ball indicator and $\min(1,|u|^{-na})$ with $a=2+p/(1-p)$. It includes nonradial intermediate kernels by order after the radial comparison. There is no uniform pointwise statement about each test function. Optimality of the threshold and convergence of the packing exponent remain open here.
+
+## Product domains
+
+For an interpolation between Euclidean balls and Cartesian products of a **fixed** number of equal blocks, Theorem 8.1 compares partial derivatives of subsequential limiting pressures. The bound from the log volume of the separate radii alone has no subtraction inside the inverse function. The extra subtraction comes from a direction chosen using the first endpoint and label. A common gradient bound controls the sum over any subset of blocks. All ties at the maximum must be taken together. Theorem 9.1 integrates the correction at a lower envelope that may have corners.
+
+The endpoint test in Section 10 uses [Zubrilina, proof of Lemma 6, p. 7](https://arxiv.org/pdf/2612.31342v1#page=7). Her two positive definite kernels on a sphere have a diagonal exponent derived there using [Salmon](https://arxiv.org/abs/2610.21263), including the spherical rate in his equation (1.2). Removing a positive gap in the second multiplier preserves positive definiteness. Section 10 transfers these kernels to Euclidean space and estimates a joint input by putting back one Gaussian factor at a time. The fixed-block calculation also appears in more general form in [the author's paper on Cartesian powers, Theorem 7.3](https://doi.org/10.5281/zenodo.25693508). This overlap is used only to test the endpoint estimate. The uniform comparison and the angular differential inequality are independent of the spherical kernel.
+
+A separate shell argument in Section 10 bounds the negative part of the multiplier after removing the centre of a singular but integrable radial kernel. The power of the inner radius matters. Combined with the product estimate it shows that the **specific integrated inequality** yields no improvement on the constant trial for two or three blocks. The obstruction does not cover every comparison retaining conditional directions.
+
+## Reversible transitions
+
+The example in Appendix A tests all degrees by the usual characters on the Boolean cube. The application here is the simultaneous realization of a collection of scalar conditions and the full second-variation test for two colours while preserving a nonzero common gradient parameter. The extra displacement randomness conditional on both states precludes an interpretation as a Euclidean coordinate difference even with periodic lifts.
+
+Within the sources examined we did not find the same quantified comparisons. The search includes convolution inequalities, reverse hypercontractivity, energy at fixed density, packing by sections and product packing bounds. Access limits restrict coverage. This comparison does not establish priority.
