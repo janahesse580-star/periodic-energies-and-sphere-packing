@@ -1,0 +1,3 @@
+Interior section brackets 792 boundary cases 144
+Beta identities 660 two-cost stationary points 16
+Exact rational checks passed

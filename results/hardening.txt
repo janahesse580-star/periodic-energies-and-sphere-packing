@@ -1,0 +1,4 @@
+All subsets, weight vectors 48
+Section majorants and dilation bounds 648
+Optimized power ratios 72
+Exact hardening checks passed

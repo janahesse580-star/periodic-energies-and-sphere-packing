@@ -1,0 +1,6 @@
+Blocks 2 lower bound on exponential gap in 1e-12 units 497572360
+Blocks 3 lower bound on exponential gap in 1e-12 units 47444683546
+Exact change-of-coordinate tests 100
+All-subset tests 34416
+Two-colour uniform constant checks passed
+Exact rational checks passed

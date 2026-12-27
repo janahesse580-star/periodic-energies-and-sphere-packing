@@ -1,0 +1,2 @@
+Both recursion coefficients and local logarithm exact
+Weight moment checks 3120

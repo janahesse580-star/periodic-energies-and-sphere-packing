@@ -1,0 +1,9 @@
+exact marked-transition covariance checks 720
+edge, Hessian and linearized determinant identities passed
+envelope mesh denominator and active count 81 82
+envelope mesh denominator and active count 81 10
+envelope mesh denominator and active count 81 50
+envelope mesh denominator and active count 256 257
+envelope mesh denominator and active count 256 11
+envelope mesh denominator and active count 256 180
+PASS

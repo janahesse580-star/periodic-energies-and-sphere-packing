@@ -1,0 +1,4 @@
+Affine and logarithmic perturbations 216
+Row changes 202
+Strict threshold checks 30
+Exact rational checks passed

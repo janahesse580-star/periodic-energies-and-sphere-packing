@@ -1,0 +1,16 @@
+positive rational inequalities on the full parameter interval 8 8
+marked change of variables passed
+exact collinear checks 984
+simplex n, P/U at a=n,2n,3n 2 0.85335982858614 0.91092477519702 0.94311139778139
+simplex n, P/U at a=n,2n,3n 4 0.78625261784268 0.90240192911228 0.95419041856256
+simplex n, P/U at a=n,2n,3n 9 0.82834468451673 0.96348746863038 0.99249019430975
+simplex n, P/U at a=n,2n,3n 20 0.9466364862739 0.99824174429026 0.99994564166266
+cross-polytope n, s, F/E 2 4 0.85529474736817
+cross-polytope n, s, F/E 2 8 0.96244539931616
+cross-polytope n, s, F/E 3 6 0.80795505555917
+cross-polytope n, s, F/E 3 12 0.93892330105425
+cross-polytope n, s, F/E 5 10 0.82090862577723
+cross-polytope n, s, F/E 5 20 0.96100847391649
+cross-polytope n, s, F/E 8 16 0.88309726572716
+cross-polytope n, s, F/E 8 32 0.98842745813978
+PASS
