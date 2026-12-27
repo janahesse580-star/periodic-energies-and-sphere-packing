@@ -1,0 +1,825 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Layer constructions for hypersingular energies and sphere packings},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Layer constructions for energies and sphere packings}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\CH}{\mathcal H}
+\newcommand{\CL}{\mathcal L}
+\newcommand{\CR}{\mathcal R}
+\newcommand{\ProbE}{\mathbb P}
+\newcommand{\Rho}{\rho}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\BB}{\mathrm B}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Layer constructions for hypersingular\\ energies and sphere packings\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We compare optimal hypersingular Riesz energies across dimensions by translating independent layers. Capping the cost before integrating out a layer gives a section constant strictly smaller than the pure-power constant for each interior choice of the transverse exponent. At hard exclusion, for a horizontal dimension of at least three, the improvement remains strict after separate optimization over that exponent. For fixed codimension $m$ a tangency bound exceeds a coverage-based lower bound by a factor tending to $2^m\Delta_m$. We also compare a weighted section energy with an unweighted profit, bound the total advantage of variable column intensities on any ordered tree of independent averages, and study a deletion rule in which every earlier proposal can block a point. For this last rule, heterogeneous marked stationary layers improve the best repeated-pattern guarantee by at most $\exp(O(\sqrt n))$, where $n$ is the dimension of a layer.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+A packing in $\R^{n+m}$ can be built by putting translates of an $n$-dimensional pattern at points of $\R^m$. Even if each layer has the right minimum distance, two different layers may collide. We compare three ways of accounting for the interaction. One integrates a capped pair cost over a layer, one uses the actual volume covered by that layer, and one averages an untruncated inverse power recursively. All give precise comparisons, with different limitations.
+
+Let $V_d=\pi^{d/2}/\Gamma(1+d/2)$, let $\Delta_d$ be the supremal upper density of arbitrary congruent ball packings, and use minimum centre distance one. Write
+\[
+ \rho_d^*=2^d\Delta_d/V_d,\qquad D_d=V_d\rho_d^*,\qquad
+ \gamma_d=d^{-1}\log D_d
+\]
+for the optimal point intensity and its two normalizations. All logarithms are natural unless a base is indicated. For $p>1$ let $E_d(p)$ be the infimum of the mean ordered $|x|^{-dp}$ energy per point over periodic patterns of intensity $1/V_d$, omitting only the zero self displacement. We use the zero-temperature pressure
+\begin{equation}\label{eq:Z}
+ Z_d(p)=\frac p{p+1}\left(\frac2{(p+1)E_d(p)}\right)^{1/p},
+ \qquad Z_d(\infty)=D_d,\qquad G_d(p)=d^{-1}\log Z_d(p).
+\end{equation}
+This is a profit per volume in which each point earns one and each unordered pair pays its interaction, with an overall factor $V_d$.
+
+\subsection{Main results}
+
+Write $N=n+m$, with $n,m\ge1$. Our main finite-dimensional comparison is Theorem~\ref{thm:sections}. It retains a section of a bounded cost until the final estimate in the transverse distance. For example its hard endpoint is
+\begin{equation}\label{eq:hard}
+ D_N\ge\frac{V_N}{V_n V_m}\, D_n^{1-1/P}Z_m(P)
+ \left[\left(\frac{mP}{n+mP}\right)^{mP/2}
+       \left(\frac n{n+mP}\right)^{n/2}\right]^{-1/P},
+ \qquad P>1 .
+\end{equation}
+Theorem~\ref{thm:strict} proves strict improvement over the bound obtained by inserting a pure power before averaging, even after the two right sides are optimized over $P$ separately, when $n\ge3$. This is a comparison of two guarantees from specified constructions. We make no claim of a record packing density.
+
+For a second comparison let $I_z(a,b)$ denote the regularized incomplete beta function. The coverage of an individual layer gives
+\begin{equation}\label{eq:betaintro}
+ D_N I_{D_n^{-2/n}}(n/2,1+m/2)\ge1 .
+\end{equation}
+For fixed $m$ and $n\to\infty$, a tangency choice in \eqref{eq:hard} improves the right side for $D_N$ in \eqref{eq:betaintro} by a ratio tending to $D_m$. We compare two further optimizations of this section, one using arbitrary probability weights and including the diagonal, the other using unweighted points and subtracting the self term. Their hardening estimates cover growing transverse powers.
+
+Two restrictions on the use of independent layers complete the paper. If inverse powers are averaged recursively over any ordered binary tree of columns, allowing each column its own intensity and pattern gains at most
+\[
+ \frac2N\left[\frac1p-\left(1-\frac1p\right)\log\frac p{p-1}\right]
+\]
+in $G_N$ over the same tree with common column intensity at each split. This assertion is about optimized \emph{average} energy. For a different construction let a point be blocked by any earlier original point, including a rejected one. Even with heterogeneous stationary layers, arbitrary internal correlations and pointwise priority marks, the optimal expected intensity for this rule is within a factor $\exp(O(\sqrt n))$ of the best repeated-pattern guarantee. The estimates do not concern arbitrary correlated placements or selection after observing the relative shifts.
+
+\subsection{Prior results}
+
+Hardin and Saff \cite[Theorems 2.1 and 2.4]{hs} studied minimal hypersingular energies on sets of fixed dimension. Borodachov, Hardin and Saff \cite[Theorem 2.3]{bhs} relate the high-power limit of the fixed-dimensional energy constant to best packing. The thermodynamic and grand canonical viewpoints are developed by Lewin \cite[Theorems 3 and 5 and (24)]{lewin} and by Bouchitt\'e and Mahadevan \cite[Theorem 3.3 and Proposition 3.10]{bm}. We take the elementary scaling duality as a starting point. Our questions concern comparisons across dimensions and errors when the power varies along with dimension. The lower bound on energy in Hardin, Michaels and Saff \cite[Theorem 1.4]{hms} has the opposite direction on pressure.
+
+External fields for hypersingular energies are studied in \cite[Theorem 2.1]{hsv}. Stationary thermodynamic descriptions appear in \cite[Proposition 1.5]{hlss}. Our tree comparison concerns arbitrary label weights on one and the same recursive trial. Its proof first bounds a quadratic form by a truncated-mass moment, then sums the local logarithmic losses using the actual powers assigned to subtrees.
+
+The exclusion by rejected proposals is familiar from ghost random sequential addition \cite[pp.~4--5]{ts}. For marked thinning compare Teichmann, Ballani and van den Boogaart \cite[(8) and Theorem 12]{tbv} and the preprint version of \cite[Section 2 and Proposition 1]{dds}. Here the inputs consist of independent \emph{layers} of separated point processes, possibly different, with unrestricted dependence inside each layer. Our upper comparison uses the coverage curves of the initial segments determined by the marks. The finite-dimensional statements do not use asymptotic spherical bounds. One application to doubling and tripling uses a separate radial estimate, as specified in Section~\ref{sec:consequence}.
+
+\section{Pressure and the hard limit}\label{sec:normalize}
+
+A periodic pattern is the union of the translates by a full-rank period lattice $\Lambda$ of $M$ distinct representatives $x_i$ in a cell of volume $U$. For a radial cost $K$ its mean ordered energy is
+\[
+ \bar K=\frac1M\sum_{i,j=1}^M\sum_{\lambda\in\Lambda}' K(|x_i-x_j+\lambda|),
+\]
+where the prime omits just $i=j,\lambda=0$. Its intensity is $\rho=M/U$ and its normalized intensity is $t=V_d\rho$.
+
+Cubic periodic packings approximate $\rho_d^*$ in every fixed dimension. Indeed if a half-open cube of side $L$ can contain at most $M_L$ separated points, tiling a large ball window by such cubes up to its boundary gives $\rho_d^*\le M_L/L^d$. Repeating an optimal cube at spacing $L+1$ gives the reverse bound with denominator $(L+1)^d$. This also bounds every stationary separated process in intensity, by taking expected counts in cubes. Counting centres or the volume of balls of radius $1/2$ gives the same density after normalization, since the fixed-width boundary loss is negligible. A maximal separated set on a large cubic torus covers by open unit balls. There must be positive overlap by connectedness, so $1<D_d\le2^d$.
+
+For inverse powers one can likewise restrict to cubic periods. In a fixed periodic trial the minimal separation is positive and the count in any ball of radius $R$ is $O((1+R)^d)$. Cut a cube of side $L$, then repeat it with a gap $L^\eta$, $1/p<\eta<1$. New images contribute at most $O(L^{d-\eta dp})$ per point by counting translates and summing the convergent power over the distant cells. The intensity tends to the original one. The old energy from inside the cube is at most the sum of the original full rows, whose average tends to the periodic mean. An asymptotically unit rescaling restores the prescribed intensity.
+
+\begin{lemma}\label{lem:profit}
+For $s=dp>d$ write $K_s(r)=\min(1,r^{-s})$, $K_s(0)=1$, and $K_\infty(r)=\ind_{\{r<1\}}$. Then
+\begin{equation}\label{eq:profit}
+ Z_d(p)=\sup t(1-\bar K_s/2),
+\end{equation}
+including $p=\infty$. For finite $p$ the uncapped inverse power gives the same supremum. Moreover
+\begin{align}
+ E_d(p)&\ge 2^{-dp}/(p-1),\label{eq:nearone}\\
+ \frac p{p+1}\left(\frac{2(p-1)}{(p+1)p\,3^d}\right)^{1/p}
+ &\le\frac{Z_d(p)}{D_d}\le1,\qquad
+ Z_d(p)\ge \tfrac12(1-1/p).
+ \label{eq:harden}
+\end{align}
+In particular $\sup_{d\ge1}|G_d(p)-\gamma_d|\to0$ as $p\to\infty$.
+\end{lemma}
+\begin{proof}
+For the lower bound on energy, take a uniformly shifted trial at $t=1$. The number in a ball of radius $R$ has mean $R^d$ and second moment at least $R^{2d}$. The second moment is at most $R^d(1+A(2R))$ where $A(r)$ is the mean count of other points within $r$ of a point of the pattern. Indeed every counted pair has separation at most $2R$, and the starting point counts these neighbours with the usual periodic average. Hence $A(2R)\ge R^d-1$. Integrate $dp\,r^{-dp-1}A(r)$ over $r\ge2$ to obtain \eqref{eq:nearone}. Finiteness follows from a cubic lattice.
+
+By homogeneity the optimal mean ordered energy at $t$ is $E_d(p)t^p$. Optimizing $t(1-E_d(p)t^p/2)$ gives \eqref{eq:Z}. To pass to the capped cost, use a supercell with shortest period larger than two. Whenever a pair has distance less than one, deleting one of its labels loses one point and removes at least one unit of unordered cost per cell. The profit does not decrease. Repeating leaves a separated pattern on which the capped and full powers coincide, proving \eqref{eq:profit} and its upper bound by $D_d$. The same argument for the open indicator proves the hard assertion. The endpoint convention matters at distance exactly one.
+
+On any separated pattern the count in a row through radius $r\ge1$ is at most $(1+2r)^d\le3^d r^d$ by disjoint half-balls. Thus the inverse-power energy is at most $3^d p/(p-1)$ by integration. Optimizing the common scale of a packing approaching $D_d$ gives the left inequality in \eqref{eq:harden}. Its normalized logarithmic error tends uniformly to zero. For the remaining estimate take independent uniform points in a large cubic torus with normalized intensity tending to $t$. The expected mean capped energy tends to $tp/(p-1)$ because $\int K_s=V_d p/(p-1)$, and nonzero self images have vanishing cost. Take $t=1-1/p$ in \eqref{eq:profit}.
+\end{proof}
+
+\section{The section comparison}\label{sec:section}
+
+Write $s=Np$, allowing $p=\infty$, and choose a finite parameter $P>1$ such that
+\[
+ \sigma=mP\le s-n,\qquad Q=s/n,\qquad x=1/Q,\qquad u=1/P,\qquad v=1-u .
+\]
+Use $1/\infty=0$. Introduce
+\begin{align*}
+ C_{n,s}(y)&=V_n^{-1}\int_{\R^n} K_s(\sqrt{|a|^2+y^2})\,da,\qquad
+ M_{n,s}(\sigma)=\sup_{y>0} y^\sigma C_{n,s}(y),\\
+ F(a,b)&=\frac{a^a b^b}{(1+a+b)^{1+a+b}},\qquad
+ \CR=\frac{F(vx,u)}{F(x,0)^v F(0,u)}
+\end{align*}
+with $0^0=1$. The uncapped comparison constant is
+\[
+ J_n(\sigma)=\frac{\Gamma(1+n/2)\Gamma(\sigma/2)}
+                  {\Gamma((n+\sigma)/2)} .
+\]
+
+\begin{theorem}\label{thm:sections}
+For all the parameters above,
+\begin{equation}\label{eq:main}
+ Z_N(p)\ge\frac{V_N}{V_nV_m}\,
+ M_{n,s}(\sigma)^{-1/P}\CR\, Z_n(Q)^v Z_m(P).
+\end{equation}
+One has $M_{n,s}(\sigma)<J_n(\sigma)$ for $\sigma<s-n$, with equality for $\sigma=s-n<\infty$. At $s=\infty$ we have $\CR=1$ and
+\begin{equation}\label{eq:Mhard}
+ M_{n,\infty}(\sigma)=
+ \left(\frac{\sigma}{n+\sigma}\right)^{\sigma/2}
+ \left(\frac n{n+\sigma}\right)^{n/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose a horizontal $n$-dimensional trial of normalized intensity $t$, and a transverse $m$-dimensional trial of normalized intensity $z$. First dilate the transverse coordinates by $h=(t M_{n,s}(\sigma))^{1/\sigma}$. Above each transverse point put an independently translated copy of the horizontal trial, with uniform shift in its period cell. For a pair of transverse points originally at distance $d>0$, the average contribution of the second layer to one point in the first is
+\[
+ t C_{n,s}(hd)\le t M_{n,s}(\sigma)h^{-\sigma}d^{-\sigma}=d^{-\sigma}.
+\]
+This follows by integrating one shift against the full periodic sum. Within a layer use the full power in dimension $n$ if $s$ is finite, and a separated pattern if $s=\infty$.
+
+To realize the average periodically, take a large transverse supercell and assign independent shifts to every representative, then repeat. The same representative in two supercell copies has the same shift. For fixed input patterns, the entire interaction with a copy at height $H\ge1$ is $O(H^{n-s})$ per point for finite $s$, by the horizontal count bound and dyadic summation. Since $s-n>m$, the sum over all nonzero supercell translations tends to zero as the supercell is enlarged homothetically. For the hard kernel these interactions eventually vanish. All other pairs have the required independent averages. Some realization has profit at least the expectation.
+
+For finite $s$ take the two trials to their respective energy infima at the given intensities. The resulting lower bound on profit is
+\[
+ \frac{V_N}{V_nV_m}M_{n,s}(\sigma)^{-1/P}
+ t^v z\left(1-\tfrac12 E_n(Q)t^Q-\tfrac12 E_m(P)z^P\right).
+\]
+With $A=E_n(Q)t^Q/2$, $B=E_m(P)z^P/2$, one maximizes $A^{vx}B^u(1-A-B)$ on the unit simplex. Its maximum is $F(vx,u)$, since the three shares are proportional to $vx,u,1$. Using $Z_n(Q)=(2/E_n(Q))^x F(x,0)$ and the analogous transverse expression proves \eqref{eq:main}. For the hard endpoint omit the horizontal cost and take $t\to D_n$. Maximizing in $z$ gives the same formula with $x=0$.
+
+For $s=\infty$ we have $C_{n,\infty}(y)=(1-y^2)_+^{n/2}$, giving \eqref{eq:Mhard} and \eqref{eq:hard}. For all $s$ use the majorant $r^{-(n+\sigma)}$ on $K_s$. Its section divided by $V_n$ is $J_n(\sigma)y^{-\sigma}$ by radial beta integration. For $\sigma<s-n$ the inequality is strict at every $y>0$ by considering total distances greater than one. The product $y^\sigma C_{n,s}(y)$ is continuous and tends to zero at both ends, using $O(y^{n-s})$ at infinity in the finite case. Hence the maximum is strictly smaller. At equality of the exponents any $y\ge1$ realizes $J_n(\sigma)$.
+\end{proof}
+
+\begin{proposition}[Computing the section]\label{prop:compute}
+For $n+\sigma<s<\infty$ let $b=n/2$, $c=(s-n)/2$, $a=(s-n-\sigma)/2$ and write $\BB_z(c,b+1)=\int_0^z v^{c-1}(1-v)^b\,dv$. There is a unique root $u_*$ in $(\sigma/(n+\sigma),1)$ of
+\[
+ u^c(1-u)^b=a\BB_u(c,b+1).
+\]
+The unique maximizing $y$ has $y^2=u_*$, and
+\[
+ M_{n,s}(\sigma)=\frac{s}{s-n-\sigma}\,
+ u_*^{\sigma/2}(1-u_*)^{n/2}.
+\]
+\end{proposition}
+\begin{proof}
+Layer integration and $v=y^2/R^2$ give, with $u=y^2$,
+\[
+ C_{n,s}(y)=\int_1^\infty sR^{-s-1}(R^2-y^2)_+^{n/2}dR,\qquad
+ y^\sigma C_{n,s}(y)=\tfrac s2 u^{-a}\BB_{\min(u,1)}(c,b+1).
+\]
+The latter decreases for $u\ge1$. On $(0,1)$ the derivative has the sign of $\Psi(u)=u^c(1-u)^b-a\BB_u(c,b+1)$, with
+\[
+ \Psi'(u)=u^{c-1}(1-u)^{b-1}\left[\tfrac{\sigma}2(1-u)-bu\right].
+\]
+Since $\Psi(0)=0$ and $\Psi(1)<0$, it has the single interior zero claimed. Substitution gives the formula. This argument differentiates only on the open interval, also when $n=1$.
+\end{proof}
+
+\begin{theorem}[Strict comparison after optimization]\label{thm:strict}
+For fixed $n\ge3$, $m\ge1$, the supremum over $P>1$ of the right side of \eqref{eq:hard} is strictly greater than the supremum obtained with $J_n(mP)$ in place of $M_{n,\infty}(mP)$.
+\end{theorem}
+\begin{proof}
+Remove the common factor $V_N D_n/(V_n V_m)$. The two functions left are
+\[
+ U^+(P)=[D_n M_{n,\infty}(mP)]^{-1/P} Z_m(P),\qquad
+ U(P)=[D_n J_n(mP)]^{-1/P} Z_m(P).
+\]
+They tend to zero as $P\downarrow1$ by \eqref{eq:nearone}, and to $D_m$ as $P\to\infty$ by \eqref{eq:harden}, \eqref{eq:Mhard} and the gamma ratio. If $\sup U>D_m$, take a maximizing sequence in a compact subinterval. The ratio $U^+/U=(J_n/M_{n,\infty})^{1/P}$ is continuous and strictly greater than one there. This does not require continuity of $Z_m$. If $\sup U=D_m$, the explicit lower bound in \eqref{eq:harden} and \eqref{eq:Mhard} give
+\[
+ \log(U^+(P)/D_m)\ge\frac{(n/2-1)\log P-O_{n,m}(1)}P>0
+\]
+for sufficiently large $P$. This completes the proof.
+\end{proof}
+
+For comparison, Stirling's formula gives
+\[
+ J_n(\sigma)/M_{n,\infty}(\sigma)=
+ \sqrt{\pi n(1+n/\sigma)}\,\exp(O(1/n+1/\sigma)).
+\]
+Thus even at fixed ratios of dimensions and fixed $P$ the gain over that relaxation can be polynomial.
+
+\section{Coverage, tangency and entropy}\label{sec:coverage}
+
+\begin{theorem}[Coverage integral]\label{thm:coverage}
+For any periodic separated $n$-pattern $X$ of intensity $\rho$ with $M$ points per cell let $\Theta_X(r)$ be the volume fraction within distance strictly less than $r$ of the pattern. Write $C_i$ for its Voronoi cells translated to their respective centres, one for each representative. Then
+\[
+ \frac1{D_N}\le\frac1{\rho V_N}\int_{|y|\le1}\Theta_X(\sqrt{1-|y|^2})\,dy
+ =\frac{V_m}{M V_N}\sum_i\int_{C_i}(1-|x|^2)_+^{m/2}\,dx .
+\]
+In particular \eqref{eq:betaintro} holds.
+\end{theorem}
+\begin{proof}
+Take $K$ independent layers, each a random uniform translate of $X$ with independent height uniform in a cubic $m$-torus of side $L>2$. Retain any proposed point having no conflict at distance less than one with \emph{any earlier original layer}. Different retained layers cannot conflict, and within a layer there is already separation. Conditional on one point of the current layer, the blocking events from earlier original layers are independent, each of probability $J/L^m$ with $J$ the displayed coverage integral before division by $\rho V_N$. The expected intensity is
+\[
+ \frac{\rho}{L^m}\sum_{j=0}^{K-1}(1-J/L^m)^j
+   =\frac\rho J[1-(1-J/L^m)^K].
+\]
+Hence $\rho_N^*\ge\rho/J$ by taking $K\to\infty$. Assign covered volume to the nearest point, including all periodic competitors. Ties have zero volume, so Fubini gives the Voronoi expression.
+
+For $\rho V_n\ge1$ put $R=(\rho V_n)^{-1/n}$. Since $\Theta_X(r)\le\min(1,\rho V_n r^n)=\rho V_n\min(R,r)^n$,
+\[
+ \frac{J}{\rho V_N}\le\frac{V_m}{V_N}\int_{|x|\le R}(1-|x|^2)^{m/2}\,dx
+ =I_{R^2}(n/2,1+m/2).
+\]
+Use a sequence of packings approaching $\rho_n^*$.
+\end{proof}
+
+\begin{corollary}[Tangency]\label{cor:tangent}
+Set
+\[
+ r_0^2=1-D_n^{-2/n},\qquad
+ \sigma_0=n(D_n^{2/n}-1),\qquad P_0=\sigma_0/m.
+\]
+When $P_0>1$ we have
+\begin{equation}\label{eq:tangent}
+ \rho_N^*\ge\rho_n^*\frac{Z_m(P_0)}{V_m r_0^m}.
+\end{equation}
+For fixed $m$ the ratio of this lower bound to the lower bound from \eqref{eq:betaintro}, both written for point intensities, tends to $D_m$ as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:Mhard} one has $M_{n,\infty}(\sigma_0)=r_0^{\sigma_0}/D_n$, so \eqref{eq:hard} gives \eqref{eq:tangent}. Put
+\begin{align}
+ T_n(t)&=V_n\min(D_n^{-1},(1-t^2)_+^{n/2})
+      =(V_n/D_n)\kk(t/r_0),\nonumber\\
+ \kk(r)&=\min\{1,[1-(\sigma_0/n)(r^2-1)]_+^{n/2}\}.\label{eq:kk}
+\end{align}
+The same section integral as above gives $\int_{\R^m} T_n(|y|)dy=V_N I_{D_n^{-2/n}}(n/2,1+m/2)$. We have $\ind_{\{r<1\}}\le\kk(r)\le\min(1,r^{-\sigma_0})$ by the logarithmic tangent at one. Therefore
+\[
+ 1\le\frac{\int T_n}{(V_n/D_n)V_m r_0^m}\le\frac{P_0}{P_0-1}.
+\]
+The desired ratio is the middle term times $Z_m(P_0)$. By \cite[Theorem 1.1]{cjms} we have $D_n\to\infty$, and $\sigma_0\ge2\log D_n$. Thus $P_0\to\infty$ for fixed $m$ and \eqref{eq:harden} finishes the proof.
+\end{proof}
+
+For $m=1$ the equally spaced pattern minimizes the inverse-power energy. For each $j$ the distance to the $j$th successor averages to $j$ times the mean spacing, so apply Jensen and sum over both directions. This gives $E_1(P)=2^{1-P}\zeta(P)$, where $\zeta$ is the Riemann zeta function. At $\sigma_0>1$,
+\[
+ \frac{\rho_{n+1}^*}{\rho_n^*}\ge
+ \frac{\sigma_0}{(\sigma_0+1)\sqrt{1-D_n^{-2/n}}}
+ [(\sigma_0+1)\zeta(\sigma_0)]^{-1/\sigma_0}.
+\]
+
+\subsection{Two ways of obtaining an entropy cost}
+
+Let $H(v)=-v\log v-(1-v)\log(1-v)$ with continuous endpoint values. Write $D_+(w\|z)$ for $w\log(w/z)+(1-w)\log((1-w)/(1-z))$ when $w>z$, and zero otherwise. The beta comparison gives
+\begin{equation}\label{eq:chernoff}
+ \gamma_N\ge\frac{N+2}{2N}
+ D_+\left(\frac n{N+2}\,\middle\|\,\exp(-2\gamma_n)\right).
+\end{equation}
+Indeed take independent rate-one gamma variables $A,B$ of shapes $n/2,(m+2)/2$. The variable $A/(A+B)$ has the beta distribution in \eqref{eq:betaintro}. If $w'=n/(N+2)>z$, apply the exponential moment bound to $-(1-z)A+zB$ at parameter $(w'-z)/(z(1-z))$, which is positive and less than $1/z$. This bounds the lower tail by $\exp(-(N+2)D_+(w'\|z)/2)$.
+
+Equivalently at the exponential scale one can use the two-power comparison. Write $w=n/N$, $q=1-w$ and keep $v=1-1/P$. In the full parameter range of Theorem~\ref{thm:sections},
+\begin{equation}\label{eq:entropy}
+ G_N(p)\ge wvG_n(p/w)+q G_m(P)
+ -\tfrac12[H(wv)-wH(v)]-O(\log(2N)/N)
+\end{equation}
+with an absolute constant. Indeed replace $M$ by $J_n(mP)$, note that $\log\CR$ is bounded by continuity on a compact square, and use Stirling's formula. The logarithm of the volume factor minus $P^{-1}\log J_n(mP)$ has main term
+\[
+ \frac N2(w\log w+q\log q)
+ -\frac{N}{2P}[w\log w+qP\log(qP)-(w+qP)\log(w+qP)].
+\]
+This is $-N[H(wv)-wH(v)]/2$ by expansion. The remaining error is $O(\log(2N)+\log(2NP)/P)=O(\log(2N))$, including unbounded $P$.
+
+If $w\to w_0\in(0,1)$, $p_N\to p\in(1,\infty]$ and $G_n(p_N/w)\to g$, we infer
+\begin{equation}\label{eq:entropy2}
+ \liminf G_N(p_N)\ge
+ \max_{0\le v\le(p-1)/(p-w_0)}
+ \{w_0vg-[H(w_0v)-w_0H(v)]/2\}
+\end{equation}
+with endpoint one for $p=\infty$. First use each fixed interior $v$ in \eqref{eq:entropy}, so $mP<Np_N-n$ eventually and the last bound of \eqref{eq:harden} suffices for $G_m(P)$. Then extend to endpoints by continuity of the expression, without a uniform estimate as $P\downarrow1$.
+
+The derivative of the entropy cost is $(w_0/2)\log((1-w_0v)/(w_0(1-v)))$, increasing in $v$. Thus the maximum is zero for $g\le-\frac12\log w_0$, and otherwise is attained at
+\[
+ \min\left\{\frac{w_0\exp(2g)-1}{w_0(\exp(2g)-1)},\,\frac{p-1}{p-w_0}\right\}.
+\]
+When the first argument is active, equivalently $p\ge w_0\exp(2g)$ in this positive case, the value is $D_+(w_0\|\exp(-2g))/2$. For $p=\infty$ this recovers the asymptotic lower bound from \eqref{eq:chernoff}. In particular $\gamma_N\to0$ implies $\limsup\gamma_n\le-\frac12\log w_0$ along any such split, by taking subsequences. This implication alone gives no convergence theorem.
+
+\section{Two transverse optimization problems}\label{sec:transverse}
+
+For a bounded nonnegative compactly supported radial kernel $K$ in dimension $d$, put
+\begin{equation}\label{eq:weighted}
+ \CE_d(K)=\inf U\sum_{i,j} w_i w_j
+    \sum_{\lambda\in\Lambda} K(|y_i-y_j+\lambda|),
+\end{equation}
+where the $y_i$ are a finite pattern, the weights are nonnegative with sum one and $U$ is the covolume of $\Lambda$. The zero diagonal is \emph{included}. We may use cubic periods or arbitrary full-rank periods. To see this for a fixed trial, restrict the repeated weighted pattern to a large cube and leave a gap greater than the support radius. Its total mass per volume tends to $1/U$, and its energy per volume has limit superior at most the original value per volume, by nonnegativity and the periodic averages of its finitely many rows. Renormalizing the mass proves the assertion. Passing to an integer supercell and dividing all copied weights by the number of copies preserves the expression exactly.
+
+For this section abbreviate $\sigma=\sigma_0$, $P=P_0$ from Corollary~\ref{cor:tangent} and use $\kk,T_n$ from \eqref{eq:kk}. Define
+\[
+ B=\frac{V_m}{\CE_m(\kk)},\qquad
+ \CL=\sup_Y V_m\rho(Y)(1-\bar{\kk}_Y/2),\qquad
+ D_N^\sharp=\frac{V_N}{\CE_m(T_n)} .
+\]
+Here $Y$ ranges over unweighted periodic patterns, and the bar excludes only the zero self term.
+
+\begin{theorem}\label{thm:weighted}
+For all $n,m$ one has
+\begin{align}
+ D_N&\ge\frac{V_N D_n}{V_n V_m r_0^m}\max\{B,\CL\},\qquad B,\CL\le D_m,
+ \label{eq:wb}\\
+ D_N^\sharp&=\frac{V_N D_n}{V_n V_m r_0^m}B
+       \le\frac{D_m}{I_{D_n^{-2/n}}(n/2,1+m/2)}.\label{eq:sharp}
+\end{align}
+\end{theorem}
+\begin{proof}
+For a kernel equal to one at and near the origin, enlarge the supercell so that its shortest period exceeds twice the support radius. Every diagonal entry of the periodized kernel matrix is one. For two labels with mutual kernel entry at least one, the weighted quadratic form on the line of fixed sum of their weights is concave or affine, its quadratic coefficient being $2-2K_{ij}$. Moving to some endpoint cannot increase the energy. This merges all pairs closer than one for $\kk$ or the open unit ball indicator. For the latter the result and $\sum w_i^2\ge1/M$ give
+$\CE_d(K_\infty)=1/\rho_d^*=V_d/D_d$, with the opposite bound by equal weights on near-optimal packings. The corresponding identity for every open radius follows by scaling. This proves $B\le D_m$, and deletion as in Lemma~\ref{lem:profit} gives $\CL\le D_m$.
+
+Take a separated weighted transverse trial after merging, and first repeat it so that every nonzero period has length greater than $1/r_0$. Use actual heights $r_0 y_i$. Above each put an independent uniform translate of the same separated horizontal pattern with intensity tending to $\rho_n^*$. Give its representatives equal shares of $w_i$. In the expression \eqref{eq:weighted} in dimension $N$ with the open hard indicator, after multiplication by the horizontal cell volume the diagonal-layer term for label $i$ is $w_i^2$ times the reciprocal horizontal intensity. Nonzero transverse self images do not contribute. For two different layers with original transverse separation $d\ge1$, averaging a horizontal shift gives the horizontal section
+\[
+ V_n(1-r_0^2 d^2)_+^{n/2}=(V_n/D_n)\kk(d),
+\]
+multiplied by the product of weights. This includes all transverse images. Taking expectations, multiplying by the scaled transverse volume $r_0^m U$ and then taking infima gives $\CE_N(K_\infty)\le r_0^m(V_n/D_n)\CE_m(\kk)$. This proves the $B$ part of \eqref{eq:wb}.
+
+For the unweighted trial delete one endpoint of each close pair until all distances are at least one, without decreasing profit. Use the same layers and independent shifts. The expected number of conflicts per horizontal point with another layer at original distance $d$ is at most $D_n(1-r_0^2d^2)_+^{n/2}=\kk(d)$. Remove at most one point per unordered conflict in a large periodic cell. The resulting intensity is at least the claimed bound in expectation in the limit of near-optimal horizontal trials.
+
+The equality in \eqref{eq:sharp} follows from scaling \eqref{eq:kk}. Integrate the open-ball lower bound for \eqref{eq:weighted} over the superlevel sets of $T_n$, applying every bound to the same trial. This gives $\CE_m(T_n)\ge D_m^{-1}\int T_n$. Use the integral in Corollary~\ref{cor:tangent} to finish.
+\end{proof}
+
+\begin{theorem}[Hardening of the transverse section]\label{thm:hardening}
+Suppose $P>1$ and put $Z=Z_m(P)$. Then
+\begin{equation}\label{eq:lowhard}
+ Z\le\CL,\qquad
+ B\ge Z(1-P^{-2})\left(\frac{P+1}{2(P-1)}\right)^{1/P}.
+\end{equation}
+For $0<L\le\min(\sigma,n)/8$ put
+\[
+ d=6L^2(1/\sigma+1/n),\qquad
+ \omega=3^m\frac{P}{P-1}\exp(-(1-1/P)L).
+\]
+One has
+\begin{align}
+ \CL&\le Z\exp(d/P)/(1-\omega)\quad(\omega<1),\label{eq:cl}\\
+ \log(B/Z)&\le
+ \big[(P+1)\log(1+1/P)-\log2+\log(\exp(d)+P\omega)\big]/P .
+ \label{eq:cb}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The upper majorant $\kk\le\min(1,r^{-\sigma})$ gives the first bound of \eqref{eq:lowhard}. With equal weights and normalized intensity $z$, the diagonal plus the inverse power on all other pairs gives
+$B\ge\sup_{z>0}z/(1+E_m(P)z^P)$. The stationary point has $E_m(P)z^P=1/(P-1)$. Divide the resulting value by \eqref{eq:Z}.
+
+On $r=\exp(z/\sigma)$, $0\le z\le L$, one has
+\begin{equation}\label{eq:local}
+ \exp(-d)r^{-\sigma}\le\kk(r)\le r^{-\sigma}.
+\end{equation}
+Indeed $y=(\sigma/n)(\exp(2z/\sigma)-1)\le3z/n\le3/8$. Use $\exp(2u)-1\le 2u+3u^2$ for $0\le u\le1/8$ and $-\log(1-y)\le y+y^2$. On a separated pattern the power tail beyond $\exp(L/\sigma)$ in each row is at most $\omega$, by integrating the bound $3^m r^m$ on the cumulative count.
+
+For $\CL$, take a sufficiently large supercell to eliminate nonzero self entries for $\kk$. Delete a label whenever its row sum excluding the diagonal exceeds one, updating the rows. This cannot decrease profit. If any distance below one remains, one can still remove one endpoint without loss. At termination $\bar{\kk}\le1$ and the pattern is separated. After dilation by $\exp(d/\sigma)$, \eqref{eq:local} and the tail bound give mean inverse-power energy at most $\bar{\kk}+\omega$. Since $1-\bar{\kk}/2\ge1/2$, the new profit is at least $\exp(-d/P)(1-\omega)$ times the old one. This proves \eqref{eq:cl}.
+
+For $B$ take a sequence approaching the weighted infimum, merge close pairs and reoptimize the weights on each remaining finite support, discarding zero weights. Let $K_{ij}$ be the full periodized matrix of $\kk$. The stationary equations on the support allow rescaling the minimizing weights to $a_i$ with $\sum_j K_{ij}a_j=1$. Indeed the common row value before scaling is the positive quadratic form. In particular $0<a_i\le1$. Put
+\[
+ S=\sum_i a_i,\qquad R=\sum_{ij} K_{ij}a_i a_j-\sum_i a_i^2.
+\]
+Then the energy of the probability trial is $U/S$, $V_m S/U\to B$, and $R$ is the off-diagonal contribution in rescaled weights. For every $u>0$, dilation by $\exp(u)$ reduces each off-diagonal interaction at least by the factor $\exp(-\sigma u)$, since on $r\ge1$ where $\kk>0$ the negative logarithmic derivative in $\log r$ is at least $\sigma$ (using the right derivative at one). Thus
+\[
+ \CE_m(\kk)\le (U/S)\exp(mu)
+         [1-(1-\exp(-\sigma u))R/S].
+\]
+First let the trials approach the infimum and then send $u\downarrow0$. This gives
+$\limsup R/S\le\lim_{u\downarrow0}(1-\exp(-mu))/(1-\exp(-\sigma u))=1/P$.
+
+Retain each point independently with probability $a_i$ in a large supercell, repeating the result. The expected count per original cell is $S$. By \eqref{eq:local} and the row tail bound with $a_j\le1$, the expected ordered power cost per original cell is at most $\exp(d)R+\omega S+o(1)$. Here distinct representatives are sampled independently. Nonzero copies of the very same supercell label have excess probability $a_i-a_i^2$ over the independent expression, and their total extra cost tends to zero for each fixed periodic trial since $\sigma>m$. We first take this supercell limit. Now multiply all retained distances by $h>0$. The expectation of the linear count minus one half the ordered cost, divided by the scaled cell volume and multiplied by $V_m$, gives after the optimizing sequence limit
+\[
+ Z\ge B h^{-m}[1-\tfrac12 h^{-\sigma}(\exp(d)/P+\omega)] .
+\]
+This argument averages a difference of totals. It does not average a ratio with a random number of points in the denominator. The maximum occurs at $h^\sigma=(P+1)(\exp(d)/P+\omega)/2$. Contraction is allowed since we are using the full inverse-power profit. Substitution gives \eqref{eq:cb}.
+\end{proof}
+
+\subsection{Rates and the limitation of a single section}
+
+For any sequence with $P\to\infty$, Theorems~\ref{thm:weighted} and \ref{thm:hardening} and \eqref{eq:harden} imply
+\[
+ \log(\CL/D_m)=o(m),\qquad \log(B/D_m)=o(m).
+\]
+If also $m+\log(2+\sigma)=o(\sqrt{\min(n,\sigma)})$, choose $L=8(m+\log(2+\sigma))$. Then $d=o(1)$ and $P\omega=o(1)$, so
+\[
+ 0\le\log(\CL/Z)=o(1/P),\qquad
+ -\log2+o(1)\le P\log(B/Z)\le1-\log2+o(1).
+\]
+The extra hypothesis holds for fixed $m$ as $n\to\infty$ since $2\log D_n\le\sigma\le3n$ and $D_n\to\infty$.
+
+The following are restrictions on the numerical guarantee $D_N^\sharp$, with no upper bound on $D_N$ inferred from them.
+
+\begin{proposition}\label{prop:loss}
+If $\gamma_n\to g>0$ and $m=o(n)$, then
+\begin{equation}\label{eq:loss}
+ \log D_N^\sharp=n\gamma_n-\tfrac m2\log(n/m)+O_g(m).
+\end{equation}
+The same expansion holds with $\CL$ in place of $B$ in the equality in \eqref{eq:sharp}. If instead $n/N\to w\in(0,1)$ and $\gamma_n,\gamma_m\to g>0$, then $\limsup N^{-1}\log D_N^\sharp<g$.
+\end{proposition}
+\begin{proof}
+In the first case $\sigma$ is comparable to $n$, $P\to\infty$ and $r_0$ stays away from zero. The displayed hardening bounds reduce the logarithm to
+\[
+ n\gamma_n+m\gamma_m+\log(V_N/(V_nV_m))-m\log r_0+o(m).
+\]
+Stirling with the common large terms cancelled gives $\log(V_N/(V_n V_m))=-(m/2)\log(n/m)+O(m)$, also for bounded $m$. For example subtract the two log gamma expansions at $1+n/2$ and $1+N/2$ before estimating their logarithmic prefactors. This proves \eqref{eq:loss}.
+
+In the fixed-ratio case let $q=1-w$, $z=\exp(-2g)$. For $q\le1-z$, use $B\le D_m$ and Stirling to bound the limit superior by
+\[
+ g+\tfrac12[w\log w+q\log(q/(1-z))]<g .
+\]
+For $q>1-z$ the cutoff in the beta function in \eqref{eq:sharp} tends to $z>w$, so the beta probability tends to one by its mean and variance. This gives at most $qg<g$.
+\end{proof}
+
+For $m=1$, \eqref{eq:loss} loses $\frac12\log n+O_g(1)$ in the unnormalized logarithm. After division by dimension these losses do not give a summable comparison. In the opposite order, with $n$ fixed and $m\to\infty$, \eqref{eq:sharp} gives $D_N^\sharp\le D_m(1+O_n(\exp(-c_n m)))$ for some $c_n>0$. Indeed the beta tail past the fixed positive cutoff has a polynomial prefactor in $m$ and a factor at most $(1-D_n^{-2/n})^{m/2}$.
+
+\section{Variable column intensities on a tree}\label{sec:tree}
+
+We now study the full inverse power before any capping. A recursive construction may choose a separate intensity and even a separate pattern in every column. We bound the advantage of this freedom when relative translations are averaged independently. The order of the splits matters and is fixed throughout the comparison.
+
+\subsection{Definition and realization}
+
+Take a full ordered binary tree $T$ with positive integer leaf dimensions summing to $N$ and root exponent $s=Np>N$. Give the root the interval $[s-N,s]$. At a node with interval $[a,b]$ the dimension is $b-a$ and the exponent is $b$. Its children of dimensions $n,m$ have intervals $[a,c],[c,b]$ with $c=a+n=b-m$. The left child is the base and the right child supplies columns.
+
+A trial on a subtree has finitely many labels, a linear intensity $M(w)$ and a quadratic ordered energy per volume $Q(w)$ in nonnegative label weights. Coefficients are nonnegative. Empty trials are allowed. At a leaf with cell volume $U$ and distinct representatives $x_i$ take
+\[
+ M(w)=U^{-1}\sum_i w_i,\qquad
+ Q(w)=U^{-1}\sum_{ij,\lambda}' w_i w_j |x_i-x_j+\lambda|^{-b}.
+\]
+At a split take a base trial $P$ and, for each of its labels $i$, any trial $Y_i$ on the right subtree. The vertical periods, shapes and numbers of labels may all differ. For a table of weights $w$ with rows $w_i$ define
+\begin{align}
+ u_i&=M_{Y_i}(w_i),\qquad M(w)=M_P(u),\nonumber\\
+ Q(w)&=M_P\big((Q_{Y_i}(w_i))_i\big)+K_{b,m} Q_P(u),\qquad
+ K_{b,m}=\pi^{m/2}\frac{\Gamma((b-m)/2)}{\Gamma(b/2)}.
+ \label{eq:tree}
+\end{align}
+Here the base form has exponent $c=b-m$.
+
+Let $C_T^*$ be the infimum of $Q$ with unit label weights and intensity one. Let $C_T^0$ require all columns at a split to have the same intensity, with this restriction imposed at all nodes. The infimum in the latter case is unchanged by requiring a common column pattern, since only the intensity affects the cross term and the internal energies can all approach the same infimum. Dilation by $h$ in all coordinates multiplies $M$ by $h^{-(b-a)}$ and $Q$ by $h^{-(b-a)-b}$ by induction. The infimum at general intensity $\rho$ is therefore the corresponding constant times $\rho^{1+b/(b-a)}$.
+
+For clarity, \eqref{eq:tree} has a stationary realization. At leaves shift uniformly in a period cell. At a split take a realization of the base and over \emph{every actual base point} put an independent copy of the process chosen by its label. The combined process is stationary, with labels recording the entire path. Tonelli's theorem for the intensity measures gives the first term of $Q$ for pairs within a column. For distinct base points at distance $D$, the two independent intensity measures give the product of intensities times
+\[
+ \int_{\R^m}(D^2+|y|^2)^{-b/2}\,dy=K_{b,m}D^{-(b-m)}
+\]
+per transverse volume. This proves the second term, including pairs between different copies of the same base label.
+
+For a fixed finite trial the minimum separation is bounded below by a positive constant, by induction through its finitely many patterns. Local counts are bounded by a constant times $(1+R)^N$ in a ball of radius $R$. Thus truncation to a cube of side $L$ with gap $L^\eta$ as in Section~\ref{sec:normalize} adds $o(1)$ energy per volume. For the unweighted process at unit expected intensity the expected energy per volume of these periodic trials is at most $Q+o(1)$, and their expected intensity tends to one. Let $C_{s,N}=V_N^p E_N(p)$ be the unrestricted periodic constant at intensity one. For each periodic trial the energy per volume is at least $C_{s,N}$ times intensity to the power $1+p$. Take expectations and use Jensen to obtain $C_{s,N}\le C_T^*$. This needs no ergodic hypothesis or common period between columns.
+
+For either choice of $C_T$ define the associated normalized log pressure
+\[
+ G_T=-\frac1s\log(C_T/V_N^p)
+   +\frac1N\left[\log\frac p{p+1}+\frac1p\log\frac2{p+1}\right].
+\]
+
+\begin{theorem}[Total gain on an ordered tree]\label{thm:tree}
+For every tree as above,
+\begin{equation}\label{eq:treebound}
+ 0\le G_T^*-G_T^0=\frac1s\log\frac{C_T^0}{C_T^*}
+ \le\frac2N\left[\frac1p-\left(1-\frac1p\right)\log\frac p{p-1}\right]
+ \le\frac{2}{Np}.
+\end{equation}
+The middle bound is $1/(Np^2)+O(1/(Np^3))$ as $p\to\infty$.
+\end{theorem}
+
+\subsection{A moment estimate without a bound on weight ratios}
+
+Use $P$ both for a trial on the base and, in $C_P^*$, for the type of its subtree. Set $r=c/n>1$. First, for any $0\le z_i\le1$,
+\begin{equation}\label{eq:thin}
+ Q_P(z)\ge C_P^* M_P(z)^{1+r}.
+\end{equation}
+To justify independent sampling of labels, refine each label into many copies, preserving both forms when the copies are given their original common weight. We can make the largest linear coefficient and the sum of all diagonal coefficients of the quadratic form arbitrarily small. At a leaf of dimension $d$ and exponent $u$, take a supercell enlarged by a factor $J$ in each direction. The largest linear coefficient becomes $1/(UJ^d)$ and the diagonal sum is multiplied by $J^{-u}$ since nonzero self translations now belong to $J\Lambda$. At an internal node refine just the right trials. In the first term of \eqref{eq:tree} the diagonal sum is a fixed linear combination of the corresponding sums. In the second term only base diagonal entries contribute, multiplied by the sums of squared linear coefficients of the right trials. These tend to zero by the bound on the maximum times the fixed sum. This proves the induction, including the linear coefficient assertion.
+
+On the refined trial retain each label independently with its prescribed probability $z_i$. After deleting labels the trial is still of the same unrestricted tree type. The expected energy is $Q_P(z)$ plus the sum of the refined diagonals times $z_i-z_i^2$ for their respective labels. The expected intensity is $M_P(z)$. Jensen and the refinement limit give \eqref{eq:thin}.
+
+\begin{lemma}\label{lem:moment}
+For arbitrary base weights $u_i\ge0$ with $\rho=M_P(u)>0$ and $\beta>0$, put
+\[
+ X^\beta=M_P(u^{1+\beta})/\rho,\qquad \theta=(r-1)/(r+1).
+\]
+Then
+\begin{equation}\label{eq:moment}
+ Q_P(u)\ge C_P^*\rho^{1+r} X^{1-r}
+ \left(\frac{\theta(\beta+1)}{\beta+\theta}\right)^{(r-1)/\beta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define $f(t)=M_P(\min(u,t))/\rho$ using componentwise truncation and set $A=\sup_{t>0}t^{-\theta} f(t)$. This number is finite and positive by the linear behaviour near zero and boundedness at infinity. Apply \eqref{eq:thin} to $\min(u,t)/t$ and use nonnegative coefficients of $Q_P$. We obtain $Q_P(u)\ge C_P^*\rho^{1+r}A^{1+r}$. Direct integration of each $(u_i-t)_+$ gives
+\[
+ X^\beta=\beta(\beta+1)\int_0^\infty t^{\beta-1}(1-f(t))\,dt
+ \ge\frac{\theta(\beta+1)}{\beta+\theta} A^{-\beta/\theta},
+\]
+where we used $f(t)\le At^\theta$ up to $A^{-1/\theta}$. Solving for $A$ gives the result.
+\end{proof}
+
+\subsection{Optimization and summation of errors}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+Take $\rho=1$ and $\beta=b/m$ at the current node. Let $Y$ denote the right subtree. The first term of \eqref{eq:tree} is at least $C_Y^* X^\beta$ by homogeneity. Bound the second by \eqref{eq:moment}. Write
+\[
+ \mathcal F(A,B)=\min_{x>0}\{B x^\beta+K_{b,m} A x^{1-r}\}.
+\]
+At fixed parameters this is a constant times $A^{\beta/(\beta+r-1)}B^{(r-1)/(\beta+r-1)}$ by differentiation. Columns of intensity $x$ over base intensity $1/x$ give $C_T^0=\mathcal F(C_P^0,C_Y^0)$ and $C_T^*\le\mathcal F(C_P^*,C_Y^*)$. With the extra multiplier from \eqref{eq:moment} we obtain
+\begin{align*}
+ 0&\le\log\mathcal F(C_P^*,C_Y^*)-\log C_T^*\\
+ &\le\frac{r-1}{\beta+r-1}\log\frac{\beta+\theta}{(\beta+1)\theta}
+   =\frac{ma}{(b-a)c}\log\left(1+\frac{2nb}{a(b+m)}\right).
+\end{align*}
+All constants are positive by the realization bound or induction from the leaves.
+
+Set $D_T=(1/a-1/b)\log(C_T^0/C_T^*)$. Multiplying the exponents in $\mathcal F$ by $1/a-1/b$ gives $1/a-1/c$ and $1/c-1/b$. Hence
+\[
+ D_T\le D_P+D_Y+2(1/c-1/b)\log(c/a)
+\]
+using $1+2nb/(a(b+m))\le(1+n/a)^2$. The function
+\[
+ \Phi(a,b)=2\int_a^b \log(t/a)\,\frac{dt}{t^2}
+     =2[1/a-1/b-\log(b/a)/b]
+\]
+satisfies $\Phi(a,b)-\Phi(a,c)-\Phi(c,b)=2(1/c-1/b)\log(c/a)$. The leaf errors vanish. Induction yields $D_T\le\Phi(a,b)$. Multiply by $a/N$ and take $a=s-N,b=s$ at the root. This proves \eqref{eq:treebound}. The expansion follows by expanding $-\log(1-1/p)$.
+\end{proof}
+
+\begin{corollary}\label{cor:treelimit}
+For a fixed tree with leaf dimensions $d_j$,
+\[
+ \lim_{p\to\infty}G_T^*=\lim_{p\to\infty}G_T^0
+ =\frac1N\left(\log V_N+\sum_j\log\rho_{d_j}^*\right).
+\]
+\end{corollary}
+\begin{proof}
+At a leaf, $C_{b,d}^{1/b}\to(\rho_d^*)^{-1/d}$ by \eqref{eq:Z}, \eqref{eq:harden} and the change from normalized to unit intensity. For fixed dimensions the local exponents differ from $s$ by bounded amounts. In $\mathcal F$ the two powers of the child constants tend to $n/(n+m)$ and $m/(n+m)$, and $\log K_{b,m}=O_m(\log b)$ by the gamma ratio. The remaining factor has bounded logarithm since the minimum lies between the minimum of the maximum of the two terms and twice that value, obtained by equalizing the terms. Induction therefore gives the displayed limit for common intensities. Apply Theorem~\ref{thm:tree} for the other case.
+\end{proof}
+
+Thus in this order of limits independent averaging gives exactly the ordinary product volume loss. The argument does not bound a favourable realization selected after seeing all the shifts.
+
+\section{Independent marked layers with priority deletion}\label{sec:priority}
+
+\subsection{The model}
+
+In an $m$-dimensional cubic torus of side $L>2$ fix finitely many layer positions $z_j$, possibly repeated. In layer $j$ independently take a stationary separated point process in $\R^n$ with real priority marks. Stationarity refers to the joint law of locations and marks under horizontal translations. The layer laws may differ. Order points by their marks, breaking ties by layer index. Delete a point if any earlier \emph{original} point is at product Euclidean distance strictly less than one, using the torus distance in the last $m$ coordinates. Ties within a layer are harmless since that layer is separated. Repeat the same layers with period $L$ in the transverse coordinates. The retained pattern is separated. A uniform transverse shift makes it stationary, so its expected intensity is at most $\rho_N^*$.
+
+Let $\CH_{n,m}$ be the supremum of these expected intensities over all the specified choices. External randomization is allowed by conditioning whenever the layers are independent and stationary conditionally. The model does not include choices of order based on the relative positions of several realized layers.
+
+For a stationary separated input $X$ of intensity $\rho(X)$ write
+$\Theta_X(r)=\Prob(\operatorname{dist}(0,X)<r)$ and set
+\[
+ f(z)=(1-|z|^2)_+^{n/2},\qquad
+ K_X(z)=\Theta_X\big(\sqrt{(1-|z|^2)_+}\big),\qquad
+ A_{n,m}=\sup_X\frac{\rho(X)}{\CE_m(K_X)}
+\]
+where $\rho(X)>0$ in the supremum. We use \eqref{eq:weighted} on the radial kernels, and can require cubic side $L>2$ by repetition. The kernels are continuous, by bounding the change of coverage by the expected count in a thin shell. For each fixed $X$ the kernel is bounded below by a positive number near zero, so the energy infimum is positive. Indeed partition the torus into $O(L^m)$ cubes of sufficiently small diameter and use the sum of squared masses.
+
+\begin{theorem}\label{thm:priority}
+For every integer $J\ge1$,
+\begin{equation}\label{eq:priority}
+ \CH_{n,m}\le\frac{3\rho_n^*}{\CE_m(f)},\qquad
+ A_{n,m}\le\CH_{n,m}\le 3\cdot2^{J+n/J} A_{n,m}.
+\end{equation}
+The supremum for $A_{n,m}$ may be restricted to uniform translations of one deterministic periodic pattern. The lower bound uses repeated independent copies of that pattern and an ordering of whole layers. For any fixed $X$ and only whole-layer orders of independent copies of $X$, the expected intensity is at most $3\rho(X)/\CE_m(K_X)$.
+\end{theorem}
+
+Taking $J=\lceil\sqrt n\rceil$ bounds the total logarithmic advantage of varying patterns and priority marks by $O(\sqrt n)$ uniformly in $m$ and the number of layers.
+
+\subsection{Coverage of a stationary layer}
+
+For $0<r\le1$ one has
+\begin{equation}\label{eq:cov}
+ \frac{\rho(X)}{\rho_n^*} r^n\le\Theta_X(r)\le
+             \min(1,V_n\rho(X)r^n).
+\end{equation}
+The upper bound is by the expected count. For the lower, every finite separated set $A$ satisfies $|A+B_1|\ge\#A/\rho_n^*$, with $B_r$ the open ball. Otherwise choose a fixed grid spacing larger than $\operatorname{diam}(A)+2$. In a large periodic supercell of a nearly optimal, uniformly shifted cubic packing insert copies of $A$ on this grid, keeping a bounded margin at cell boundaries. Delete original points conflicting with the copies. The expected net increase per copy is $\#A-\rho_{\rm bg}|A+B_1|$ where $\rho_{\rm bg}$ is the background intensity. The forbidden regions of the copies are disjoint. First enlarge the supercell at fixed background so the copy intensity approaches the reciprocal grid volume, then take the background intensity to $\rho_n^*$. A strictly positive limiting gain contradicts optimality. Apply this result to $A/r$ to get $|A+B_r|\ge\#A\,r^n/\rho_n^*$. Taking $A$ to be the points in a cube of side $T$ from $X$ gives
+\[
+ (T+2r)^n\Theta_X(r)\ge T^n\rho(X)r^n/\rho_n^* .
+\]
+Let $T\to\infty$. This proves \eqref{eq:cov}, also for each initial segment selected by marks from one layer, since such a segment is stationary. In particular $A_{n,m}\le\rho_n^*/\CE_m(f)$.
+
+\subsection{Counting priority prefixes}
+
+Let $\nu_j$ be the mark intensity measure in layer $j$, i.e. the expected number per horizontal unit volume with marks in a given set. For the pair $(u,j)$ of a mark and a layer write $X_i^{<(u,j)}$ for the original points in layer $i$ earlier than this pair in the total priority order across layers. Put $r_{ij}=\sqrt{(1-\operatorname{dist}(z_i,z_j)^2)_+}$ and
+\[
+ h_j(u)=-\sum_{i\ne j}\log\left(1-\Theta_{X_i^{<(u,j)}}(r_{ij})\right).
+\]
+This is nondecreasing and may equal $+\infty$. Conditional on the current layer, an individual point of mark $u$ survives with probability $\exp(-h_j(u))$, by independence and stationarity of the other original layers. Thus for the expected intensity $H$ of this trial,
+\begin{equation}\label{eq:pref}
+ L^m H=\sum_j\int \exp(-h_j(u))\,d\nu_j(u)
+ =\int_0^\infty \exp(-t) S(t)\,dt,\qquad
+ S(t)=\sum_j\nu_j\{u:h_j(u)\le t\}.
+\end{equation}
+
+Fix finite $t$. For each contributing layer choose $u_j$ with $h_j(u_j)\le t$ so that the intensity up to and including this mark approximates the contribution to $S(t)$ as closely as desired. This is possible by monotone approximation of an initial segment, taking its largest element if present. Denote the actual initial processes by $X_j'$, of intensities $\rho_j'$. Reorder these segments by their cutoff pairs $(u_j,j)$, keeping the original layer indices for tie breaking. Every earlier segment is wholly in the set of earlier original points at the later cutoff. With $w_j=\rho_j'/\rho_n^*\le1$, \eqref{eq:cov} gives
+\begin{equation}\label{eq:prefix}
+ \sum_{i<j}w_i f(z_i-z_j)
+ \le\sum_{i<j}\Theta_{X_i'}(r_{ij})
+ \le h_j(u_j)\le t .
+\end{equation}
+Here and below use the periodized kernel, with at most one contributing image since $L>2$. The middle bound uses $-\log(1-x)\ge x$. Multiplying by $w_j$ and adding the diagonal gives
+\[
+ \frac{\CE_m(f)}{L^m}\Big(\sum_j w_j\Big)^2
+ \le\sum_{ij} w_i w_j f(z_i-z_j)
+ \le(1+2t)\sum_j w_j .
+\]
+This includes repeated $z_j$. Let the approximation error tend to zero, then integrate \eqref{eq:pref} using $\int_0^\infty(1+2t)\exp(-t)\,dt=3$ for the first upper bound. For the same pattern law $X$ and orders of whole layers one may instead take $w_j=1$ on all contributing layers and use $K_X$, with diagonal at most one. This proves the last assertion of Theorem~\ref{thm:priority}.
+
+\subsection{One repeated pattern and the cost of heterogeneous layers}
+
+Fix $X$, $L>2$ and a finite probability measure $\nu$ on the transverse torus supported on finitely many points. Choose $M$ layer positions whose empirical probability approaches $\nu$ by repeating labels. Use independent copies of $X$ in those layers and uniformly permute the whole layers. For a given proposed point, let $D$ be the number of other layers with at least one conflicting proposal. Conditional on all unmarked patterns its survival probability is $1/(1+D)$. Averaging first over the other layers and using Jensen, then over the layer index, shows that some deterministic order gives expected intensity at least
+\[
+ \frac{\rho(X)}{L^m}\sum_{j=1}^M
+       \frac1{1+\sum_{i\ne j}K_X(z_i-z_j)}
+ \ge\frac{\rho(X)}{L^m}\frac{M^2}{M+\sum_{i\ne j}K_X(z_i-z_j)} .
+\]
+Divide by $M^2$ and let $M\to\infty$. The diagonal discrepancy disappears. Optimize over $L,\nu,X$ to obtain $A_{n,m}\le\CH_{n,m}$.
+
+Only finitely many coverage radii are needed at a time for this lower bound. To approximate $X$ by a periodic pattern, take independent samples in horizontal cubes of side $T$, placing each in a cell of side $T+2$ with a unit margin all around. Use $h^n$ cells in a cubic period of side $h(T+2)$. The counts and volumes of unions of balls at the prescribed radii at most one are bounded random variables for fixed $T$. The unions from distinct cells do not overlap except possibly on boundaries. Let $h$ grow to approximate the expectations simultaneously by the law of large numbers. Then send $T$ to infinity to eliminate the boundary strip. Indeed in the interior at distance greater than one from the original cube boundary the local coverage is unchanged by truncation. This gives deterministic periodic trials with the required intensity and coverage approximations. No ergodicity of $X$ is needed.
+
+For the remaining upper bound, normalize
+$B_X(r)=\Theta_X(r)/(V_n\rho(X))$. We have
+\begin{equation}\label{eq:curve}
+ B_X(r)=r^n\quad(0\le r\le1/2),\qquad
+ (r/u)^n B_X(u)\le B_X(r)\le B_X(u)\quad(0<r<u\le1).
+\end{equation}
+The equality uses disjoint open half-balls. For a finite set partition its union of radius-$u$ balls by nearest centres. Contraction towards each centre by $r/u$ stays in the convex Voronoi cell, so these contracted pieces of volume ratio $(r/u)^n$ have disjoint interiors. This gives the lower inequality. Apply it in large cubes, take expectations and discard a boundary strip as before.
+
+Define $F_X(x)=n^{-1}\log_2 B_X(2^{x-1})$ for $0\le x\le1$. It starts at $-1$, is nondecreasing and is $1$-Lipschitz. Group processes according to the string $\lfloor J F_X(j/J)\rfloor$ for $0\le j\le J$. The first entry is fixed and each increment is zero or one. Thus there are at most $2^J$ classes. On an interval with zero increment two curves in the same class are in the same bin of length $1/J$. With increment one apply that reasoning to the nonincreasing $F_X(x)-x$, whose endpoint bins now agree. Together with \eqref{eq:curve}, processes in the same class therefore satisfy
+\begin{equation}\label{eq:bins}
+ 2^{-n/J}B_{X'}(r)\le B_X(r)\le2^{n/J}B_{X'}(r)\quad(0\le r\le1).
+\end{equation}
+
+\begin{proof}[Completion of Theorem~\ref{thm:priority}]
+At each fixed threshold in \eqref{eq:pref} group the selected \emph{prefixes} $X_i'$ by their own curves. In each class choose a prefix $X_*$ of largest intensity $\rho_*$, ignoring zero intensities. Set $w_j=\rho_j'/\rho_*$ in this class. Equations \eqref{eq:prefix} and \eqref{eq:bins} now give
+\[
+ \sum_{\substack{i<j\\\text{same class}}}w_i K_{X_*}(z_i-z_j)\le 2^{n/J}t .
+\]
+The same quadratic-form estimate bounds the total intensity of this class by
+$(1+2^{1+n/J}t)L^m\rho_*/\CE_m(K_{X_*})\le(1+2^{1+n/J}t)L^m A_{n,m}$.
+Sum over at most $2^J$ classes, pass to the prefix supremum, and integrate in $t$. This gives \eqref{eq:priority} since $1+2^{1+n/J}\le3\cdot2^{n/J}$. The scalar bound holds at every threshold, so the classes need not be chosen measurably in $t$.
+\end{proof}
+
+\section{Consequences and the scope of the deletion rule}\label{sec:consequence}
+
+To describe one asymptotic use of \eqref{eq:priority} write
+\[
+ R_m(b)=\frac1m\log\frac{\int_{\R^m}(1-|z|^2)_+^b\,dz}
+                              {\CE_m((1-|\cdot|^2)_+^b)}.
+\]
+We use the single-block case of the radial estimate in \cite[Theorem~1.3]{products}. In the normalization above this gives $R_m(b_m)\to0$ if $m\to\infty$ and $b_m/m\to\lambda$ for fixed $\lambda\ge1/4$. The proof there uses the spherical kernel of Zubrilina \cite[p.~7]{zub}. This is the only additional energy estimate needed for the following corollary.
+
+For clarity, the extension to $\liminf b_m/m\ge1/4$ follows from monotonicity and the estimate at $1/4$. The ratio $R_m(b)$ is nonnegative by uniform measures approximated by finite probabilities. For $\beta>b>0$,
+\[
+ (1-t)_+^\beta=\frac1{\BB(\beta-b,b+1)}
+ \int_0^1 (1-u)^{\beta-b-1}u^b(1-t/u)_+^b\,du .
+\]
+Here $\BB$ is the beta function. After division by the spatial integral the kernel is a mixture of normalized dilates. The infimum on each normalized dilate is unchanged by scaling all lengths and the period, so $R_m$ is nonincreasing. If $b_m/m$ approaches $1/4$ from below along a subsequence, the fixed-limit estimate applies on that subsequence directly. Above $1/4$ use monotonicity.
+
+\begin{corollary}\label{cor:mark}
+For $m\to\infty$ with $\liminf n/(2m)\ge1/4$,
+\[
+ \log(V_N\CH_{n,m})\le n\gamma_n+o(m).
+\]
+In particular the normalized logarithms in dimension $2n$ and $3n$, starting from dimension $n$, are bounded above by $\gamma_n/2+o(1)$ and $\gamma_n/3+o(1)$, respectively.
+\end{corollary}
+\begin{proof}
+Since $\int f=V_N/V_n$, the first inequality of \eqref{eq:priority} gives
+$\log(V_N\CH_{n,m})\le n\gamma_n+m R_m(n/2)+\log3$. Apply the stated radial estimate.
+\end{proof}
+
+These bounds refer to expectations. For a stationary output the probability that the count per unit volume in any given bounded window of positive volume exceeds the corresponding finite-dimensional intensity bound by a factor $\exp(\epsilon N)$ is at most $\exp(-\epsilon N)$ by Markov's inequality. A rare realization can still exist.
+
+\begin{example}
+Take $n=m=1$, transverse period four and heights $0,3/5,6/5$. In this order place independent uniform translates of $5\Z$. Only adjacent layers may conflict, with probability $h=8/25$ for each adjacent pair. Given the middle phase, the two conflicts are independent with this probability. In one horizontal period the expected count for blocking by all earlier proposals is $3-2h=59/25$. If only earlier retained points can block, it is $3-2h+h^2=1539/625$. Thus the product formula in \eqref{eq:pref} cannot be transferred to the second rule.
+\end{example}
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The scripts test section integrals, scaling, weight identities and priority rules on finite inputs. They do not determine any unknown packing density.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+
+\bibitem{bhs} S. Borodachov, D. Hardin and E. Saff,
+Asymptotics of best-packing on rectifiable sets,
+\emph{Proc. Amer. Math. Soc.} \textbf{135} (2007), 2369--2380.
+\doi{10.1090/S0002-9939-07-08975-7}. \arxiv{math-ph/0605021v1}.
+
+\bibitem{bm} G. Bouchitt\'e and R. Mahadevan,
+Asymptotic theory for a general class of short-range interaction functionals,
+\emph{SIAM J. Math. Anal.} \textbf{56} (2024), 7170--7193.
+\doi{10.1137/23M1623306}. \arxiv{2310.16488}.
+
+\bibitem{cjms} M. Campos, M. Jenssen, M. Michelen and J. Sahasrabudhe,
+A new lower bound for sphere packing, \arxiv{2312.10026v1} (2023).
+
+\bibitem{dds} M. Dirrler, C. D\"orr and M. Schlather,
+A generalization of Mat\'ern hard-core processes with applications to max-stable processes,
+\emph{J. Appl. Probab.} \textbf{57} (2020), 1298--1312.
+\doi{10.1017/jpr.2020.66}. Earlier preprint by M. Dirrler and M. Schlather,
+\arxiv{1709.05868}.
+
+\bibitem{hlss} D. P. Hardin, T. Lebl\'e, E. B. Saff and S. Serfaty,
+Large deviation principles for hypersingular Riesz gases,
+\emph{Constr. Approx.} \textbf{48} (2018), 61--100.
+\doi{10.1007/s00365-018-9431-9}. \arxiv{1702.02894}.
+
+\bibitem{hms} D. P. Hardin, T. J. Michaels and E. B. Saff,
+Asymptotic linear programming lower bounds for the energy of minimizing Riesz and Gauss configurations,
+\emph{Mathematika} \textbf{65} (2019), 157--180.
+\doi{10.1112/S0025579318000360}. \arxiv{1804.05237}.
+
+\bibitem{hs} D. P. Hardin and E. B. Saff,
+Minimal Riesz energy point configurations for rectifiable $d$-dimensional manifolds,
+\emph{Adv. Math.} \textbf{193} (2005), 174--204.
+\doi{10.1016/j.aim.2004.05.006}. \arxiv{math-ph/0311024v3}.
+
+\bibitem{hsv} D. P. Hardin, E. B. Saff and O. V. Vlasiuk,
+Generating point configurations via hypersingular Riesz energy with an external field,
+\emph{SIAM J. Math. Anal.} \textbf{49} (2017), 646--673.
+\doi{10.1137/16M107414X}. \arxiv{1605.03840}.
+
+\bibitem{products} janahesse580,
+Translative packings of Cartesian powers and joint energies of products of balls,
+in \emph{Cartesian powers of convex bodies and product interaction energies}, v1.0.0 (2026). \doi{10.5281/zenodo.25693508}.
+
+\bibitem{lewin} M. Lewin, Coulomb and Riesz gases: the known and the unknown,
+\emph{J. Math. Phys.} \textbf{63} (2022), 061101.
+\doi{10.1063/5.0086835}. \arxiv{2202.09240v2}.
+
+\bibitem{tbv} J. Teichmann, F. Ballani and K. G. van den Boogaart,
+Generalizations of Mat\'ern's hard-core point processes,
+\emph{Spatial Statistics} \textbf{3} (2013), 33--53.
+\doi{10.1016/j.spasta.2013.02.001}. \arxiv{1209.2566}.
+
+\bibitem{ts} S. Torquato and F. H. Stillinger,
+Exactly solvable disordered sphere-packing model in arbitrary-dimensional Euclidean spaces,
+\emph{Phys. Rev. E} \textbf{73} (2006), 031106.
+\doi{10.1103/PhysRevE.73.031106}. \arxiv{cond-mat/0603316}.
+
+\bibitem{zub} N. Zubrilina, Beyond Cohn--Elkies, preprint (2026).
+\arxiv{2612.31342v1}.
+
+\end{thebibliography}
+
+\end{document}

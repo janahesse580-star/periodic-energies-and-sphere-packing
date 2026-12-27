@@ -1,0 +1,970 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Power means of periodic interaction kernels and a uniform comparison with hard exclusion},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Periodic power means and hard exclusion}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad GEOMETRIC ANALYSIS
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Power means of periodic\\ interaction kernels and a uniform\\ comparison with hard exclusion\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We optimize the squared $p$-mean of a nonnegative periodic function divided by its interaction with a translate, averaging the displacement against a probability kernel. For $0<p<1$, replacing the unit-ball average by the normalized kernel of any measurable function between the ball indicator and $\min(1,|u|^{-n(2+p/(1-p))})$ changes the optimal logarithm by $o(n)$ uniformly in $p$ and the intermediate function. In particular one can approach hard packing with a varying $p$ without interchanging two unquantified limits. We prove the comparison by attaching finite labels to extremizers. A label predicts the displacement length while becoming independent of position. An additional variation puts both ends at a common height, enabling a geometric estimate by changing the first endpoint. For a fixed number of equal blocks we also obtain a strict angular correction to an integrated comparison between products of balls and balls. We quantify a limitation of this correction for two and three blocks.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+Let $V_n$ denote the unit ball volume in $\R^n$. Let $m$ be Haar \emph{probability} on the cubic torus of side $l>4$. Displacements are integrated on the whole of $\R^n$, using the periodic extension of a function on the torus. For $k>0$ put $p=1/(1+k)$. Given a probability density $K$ on displacements, define
+\begin{equation}\label{eq:F}
+ F_n(k;K)=\frac1n\log\sup_{l,f}
+ \frac{(\int f^p\,dm)^{2/p}}
+ {\int f(x)f(x+u)K(u)\,dm(x)\,du}.
+\end{equation}
+We take nonzero nonnegative $L^1$ functions and give a trial with infinite denominator value zero. Throughout, $\log$ is natural. The kernels used below yield positive denominators. Write
+\[
+ B(u)=\ind_{\{|u|\le1\}},\qquad H_n(k)=F_n(k;B/V_n),\qquad
+ P_\alpha(u)=\min(1,|u|^{-n\alpha})
+\]
+with $P_\alpha(0)=1$. For $\alpha>1$, $\int P_\alpha=V_n\alpha/(\alpha-1)$.
+
+\begin{theorem}[Uniform comparison]\label{thm:main}
+Put $\alpha_*(k)=2+1/k$. Then
+\[
+ \lim_{n\to\infty}\ 
+ \sup_{\substack{k>0\\ B\le U\le P_{\alpha_*(k)}}}
+ \left|F_n(k;U/\textstyle\int U)-H_n(k)\right|=0
+\]
+where $U$ is measurable. Examples include $P_\alpha$ and
+$\exp(-n\alpha(|u|^2-1)_+/2)$ for all $\alpha\ge\alpha_*(k)$.
+\end{theorem}
+The second example follows from $\log t\le t-1$. The statement includes kernels with angular dependence. No symmetry of $U$ is imposed. The conclusion concerns a supremum over all periods and functions. A trial may change when the kernel changes. We do not know an optimal threshold.
+
+Write $\Delta_n$ for the supremal upper density of arbitrary Euclidean packings of congruent balls, and put $D_n=2^n\Delta_n$, $\gamma_n=n^{-1}\log D_n$.
+
+\begin{corollary}\label{cor:hard}
+For $0<k<1/2$ one has
+\begin{equation}\label{eq:bridge}
+ 0\le\gamma_n-H_n(k)\le E(k):=(1+2k)\log(1+2k)-2k\log k.
+\end{equation}
+For any sequence $k_n>0$ tending to zero and any admissible sequence $U_n$ in Theorem~\ref{thm:main},
+$F_n(k_n;U_n/\int U_n)-\gamma_n\to0$. For fixed $0<k<1/2$ and any $\alpha_n\ge\alpha_*(k)$,
+\[
+ \left|\osc_n F_n(k;P_{\alpha_n}/\textstyle\int P_{\alpha_n})
+       -\osc_n\gamma_n\right|\le E(k)
+\]
+where $\osc$ denotes the difference of the limit superior and limit inferior.
+\end{corollary}
+
+Thus control of oscillations as $k\downarrow0$ would suffice to decide convergence if those oscillations tend to zero. The comparison alone provides no such control. An error $o(1)$ at the two ends of a comparison also gives no license to sum such errors along a growing chain.
+
+\subsection{Related work and method}
+
+The ratio in \eqref{eq:F} is related to reverse hypercontractivity. For instance Mossel, Oleszkiewicz and Sen \cite[Theorem~1.10]{mos} relate reverse inequalities for Markov semigroups to logarithmic Sobolev inequalities. Here one would need a bound across tori of unbounded side and for a kernel such as the uniform ball, which can have negative Fourier multipliers. The Gaussian case itself is immediate by factoring the kernel as a convolution square. Cohn and de Courcy-Ireland \cite[Theorems~1.2--1.4]{cci} study the high-dimensional Gaussian energy of point configurations. In the present problem there is a variable fractional moment in the numerator. Also, the bounded core in $P_\alpha$ is essential to this formulation. A full hypersingular Riesz kernel would diverge at the origin on densities, while the discrete energy appearing in hardening results such as \cite[Theorem~2.3]{bhs} omits the zero self term.
+
+We use the merging argument of Motzkin and Straus \cite{ms} and the geometry of spherical caps (compare \cite[Theorem~1]{bm}). The point of the variational construction is to produce the inputs for these estimates. On an optimizing interaction, the conditional mean force has to satisfy identities at different lengths with the \emph{same} bound on a position gradient. We obtain this by a finite choice of labels, a tilt and two compensating variations. A further variation in the power gives one set on which all labels have essentially the same logarithmic height at both ends. It is then possible to replace the first endpoint by another sampled endpoint and to bound the conditional mean displacement by cap counting. This controls precisely the region in which the slope of a smooth tail can affect the optimum.
+
+Sections~\ref{sec:setup}--\ref{sec:fields} give a common construction for lengths and block lengths. Sections~\ref{sec:radial}--\ref{sec:uniform} prove the uniform comparison. Sections~\ref{sec:blocks}--\ref{sec:integral} apply the block construction to the path between the ball and a Cartesian product, including a strict cost for unequal lengths. Section~\ref{sec:endpoint} tests the resulting endpoint formula against existing spectral information. An appendix gives a reversible example separating some of the variational constraints from Euclidean geometry.
+
+\section{Periodic packings and convolution comparisons}\label{sec:setup}
+
+At separation one the supremum of intensity times $V_n$ over cubic periodic sets equals $D_n$. Indeed one may compute upper density by counting centres in large balls and multiplying by $2^{-n}V_n$, since a fixed thickness boundary layer contributes a negligible fraction by disjointness. Average translates of a cube of fixed side $L$ with centre in such a ball of radius $R$. Every point farther than the cube diameter from the boundary contributes $L^n$ to the integral of the count. The loss from the boundary is $o(R^n)$ at fixed $L,n$. Thus a cube attains at least the ball's mean intensity up to $o(1)$. Repeat its pattern at spacing $L+1$ to maintain separation. Let $R$ tend to infinity along the chosen windows and then let $L\to\infty$. The reverse bound is immediate. A maximal separated set on a large torus covers by unit balls, giving $1\le D_n\le2^n$.
+
+\begin{lemma}[Weighted clique bound]\label{lem:clique}
+Let a symmetric, measurable, irreflexive relation be called far. If any set of mutually far points has size at most $M$, two independent samples of any probability law fail to be far with probability at least $1/M$.
+\end{lemma}
+\begin{proof}
+On a finite graph of far pairs, assign nonnegative weights of sum one. For two nonadjacent vertices of positive weight, merge all their weight at the one with larger sum of neighbouring weights. The sum of weight products on edges does not decrease. Iterate to obtain support on a clique and use Cauchy--Schwarz on the sum of squared weights. This proves the bound for ordered nonedges, including the diagonal. Apply it to the empirical distribution of independent samples and take expectations, then let the sample size tend to infinity.
+\end{proof}
+
+Take far to mean torus distance greater than one. Periodic repetition gives $M=D_n l^n/V_n$. Apply the lemma to the density $f/\int f\,dm$ with respect to $m$. Since the displacement integral uses Lebesgue measure and the ball embeds in the torus,
+\begin{equation}\label{eq:Q}
+ Q_R(f):=\frac1{V_n}\int_{|u|\le R} f(x)f(x+u)\,dm(x)\,du,\qquad
+ Q_1(f)\ge D_n^{-1}\left(\int f\,dm\right)^2.
+\end{equation}
+It follows that $0\le H_n(k)\le\gamma_n$ by the constant trial and concavity. Conversely dilate a periodic packing and its periods by $1+2k$, and take $f$ to be the indicator of the union of the balls of radius $k$ about the new centres. Distinct balls have negligible interaction at range one, and the ball average on the support is at most $k^n$. The mean of $f$ can approach $D_n(k/(1+2k))^n$. Consequently
+\[
+ H_n(k)\ge(1+2k)\gamma_n-E(k).
+\]
+This proves \eqref{eq:bridge}. The rest of Corollary~\ref{cor:hard} follows from Theorem~\ref{thm:main} and \eqref{eq:bridge}, since each of the two limiting extremes moves in the same direction by at most $E(k)$ for fixed $k$.
+
+We record comparisons that work for the unit ball $C$ of any norm on $\R^n$. Define $Q_R^C$ as in \eqref{eq:Q} with $RC$ in place of the ball of radius $R$, and $|C|$ in place of $V_n$. If $D$ denotes the uniform probability density on $\frac12 C$, then $D*D\le 2^n\ind_C/|C|$. Hence
+\begin{equation}\label{eq:half}
+ \left(\int f\,dm\right)^2\le \norm{D*f}_2^2\le 2^n Q_1^C,\qquad
+ Q_R^C\le[2(R+1)]^n Q_1^C .
+\end{equation}
+Indeed $\ind_{RC}\le\ind_{(R+1)C}*D*D$, so the second estimate follows by Cauchy--Schwarz on translates of $D*f$. For integrable $f$ one can truncate and use monotone convergence. The same ratio estimate holds when $|C|$ is replaced by a common positive constant on both sides.
+
+If $C\subset C'\subset cC$, the pressures for their uniform kernels differ by at most $\log c$. For one direction use inclusion and $|C'|/|C|\le c^n$. For the other, test $f(x/c)$ with period $cl$ on $C'$ and use $c^{-1}C'\subset C$. Integer repetition of any period is free. Finally for fixed $K$ the pressure is nonincreasing in $k$ by power mean monotonicity and convex by H\"older applied to $(1+k)\log\int f^{1/(1+k)}\,dm$, followed by a supremum.
+
+\section{A variational problem with labels}\label{sec:labels}
+
+\subsection{Fixed smooth potentials}
+
+For the common argument let $\ell\ge1$ be fixed, $N=\ell n$, $w=1/\ell$, and let $u_j$ denote the $j$th Euclidean $n$-block. Write
+\[
+ s_j=|u_j|^2/w,\qquad \bar s=\sum_j w s_j=|u|^2,\qquad
+ m_q=\left(\sum_j w s_j^q\right)^{1/q},\qquad
+ d_q=(1-\theta)\bar s+\theta m_q ,
+\]
+where $q\ge1$ is an integer, $0\le\theta\le1$. For $\ell=1$ simply write $t=|u|^2=d_q$. Take a smooth real potential $W$ on $[0,\infty)$, with $W(1)=0$ and $r=2W'$ bounded below by a positive constant, constant sufficiently far out. Require
+\[
+ r(1)=1,\qquad r(t)\le1\ (t<1),\qquad t r(t)>1\ (t>1).
+\]
+In particular $W(t)-\frac12\log t$ has its unique minimum zero at one. We use
+\[
+ K(u)=Z^{-1}\exp[-N W(d_q)] .
+\]
+For $\ell=1$, take $Z$ to be the normalizing integral. For $\ell>1$, take $Z=V_N$ as a fixed reference volume and use \eqref{eq:F} also for this unnormalized kernel.
+
+These choices are equivalent up to $o(1)$ in pressure per dimension, for fixed $W,q,\ell$. Indeed $\sqrt{d_q}$ is a norm by the triangle inequality for the block $2q$-norm and a Euclidean sum. Its unit volume lies between $V_n^\ell w^{N/2}$ and $V_N$, whose ratio has logarithm $o(N)$ by Stirling's formula. Homogeneity gives the radial element $(N/2)t^{N/2-1}dt$ times that volume. The Laplace estimate follows by integrating on compact intervals about one, bounding a neighbourhood of zero by a power and using a Gaussian tail in $u$. In the probability normalization $d_q$ tends to one in probability with all fixed moments. All these arguments are uniform along a fixed compact smooth path with uniform bounds and tail onset and with the same assumptions at every limit parameter.
+
+In this section $k$ lies in a fixed compact interval in $(0,\infty)$, $a=1+k$ and $p=1/a$. Set
+\[
+ m_0=\lceil N^{1/(64\ell)}\rceil,\quad M=(m_0+1)^\ell,\quad
+ \beta=N^{1/16},\quad B_0=N^{1/2},\quad
+ \eta=N^{-1/4},\quad \eps=N^{-1/2}.
+\]
+Enumerate the grid $\{0,1/m_0,\ldots,1\}^\ell$ by $z_i$ for $0\le i<M$, and put $\xi_i=i/(M-1)$, $\sigma_i=1/M$. The vector $z_i$ will predict $c(s)=((1+s_j)^{-1})_j$. The scalar $\xi_i$ is used only to separate labels in a one-dimensional tilt.
+
+For a real vector $\lambda$ and nonnegative functions $f_i$, define
+\begin{align*}
+ C_{ih}(u)&=|z_i-c(s)|^2+|z_h-c(s)|^2+\ind_{\{i\ne h\}},\\
+ K_{ih}(u)&=K(u)\exp[-N\eta C_{ih}(u)-\lambda_i-\lambda_h],\\
+ T_i(x)&=\sum_h\sigma_h\int K_{ih}(u)f_h(x+u)\,du,\qquad
+ Q=\sum_i\sigma_i\int f_i T_i\,dm,\\
+ g_v(x)&=-\beta^{-1}\log\sum_i\sigma_i f_i(x)^{-\beta}e^{B_0v\xi_i},
+ \qquad G(x)=\E_v g_v(x),
+\end{align*}
+with $v$ uniform on $[-1,1]$. If a component vanishes set $e^{pG}=0$ there. We maximize
+\begin{equation}\label{eq:J}
+ \J=a\log\int e^{G/a}\,dm-\tfrac12\log Q
+      -\tfrac{\eps}2|\lambda|^2-\tfrac N2\Phi
+\end{equation}
+over the functions with positive numerator, the vector and parameters on compact sets. Here $\Phi$ is a continuous penalty on the parameters $k,\theta$ only. For the radial argument take
+\begin{equation}\label{eq:radpen}
+ \Phi=\sqrt N (k-k_0)^2
+\end{equation}
+for a prescribed interior $k_0>0$. In the block argument we will prescribe a different penalty. The period can be optimized after solving the fixed-period problem.
+
+\begin{lemma}\label{lem:opt}
+At fixed parameters the supremum of $2\J/N+\Phi$ differs from the corresponding scalar pressure by $o(1)$, uniformly also if the same period is fixed on both sides. At every fixed period the joint maximum in \eqref{eq:J} exists and has a representative with each $f_i$ strictly positive and $C^1$.
+\end{lemma}
+
+\begin{proof}
+The gradient in $\lambda$ of $-\frac12\log Q$ is a probability vector, by symmetry. Moving radially inward from norm larger than $1/\eps$ improves the objective. Thus we may first restrict to $|\lambda|\le1/\eps$, obtaining a maximum in the full space, where two-sided variations are legitimate. Since $C_{ih}\le2\ell+1$, the logarithm of the kernel ratio to $K$ has absolute value at most $(2\ell+1)N\eta+2/\eps$. Jensen gives $G\le\log(\sum_i\sigma_i f_i)+B_0/\beta$. The reverse comparison follows by taking all components equal and $\lambda=0$. These errors are $o(N)$. The scalar pressure is bounded uniformly by the constant trial and \eqref{eq:half} applied to the $d_q$ unit body on which $K\ge1/Z$.
+
+Normalize $\int e^{G/a}\,dm=1$ by a common factor. At fixed $N$ and period the periodized kernels are continuous, with a common positive lower bound over the compact parameters (the volume factor from Haar measure is fixed). A maximizing sequence thus has bounded component masses. Pass to weak limits of the measures $f_i\,dm$ and to parameter limits. The quadratic form is continuous under this convergence, since the periodized kernels converge uniformly and products of finite measures converge weakly on compact sets.
+
+For the numerator write $q_{i|v}$ for the normalized summands in the definition of $g_v$, and $q_i=\E_v q_{i|v}$. On a line of velocity $\dot f_i=b_i f_i$ in the positive orthant the second derivative of $e^{pG}$ divided by $p e^{pG}$ is
+\[
+ p\Big(\sum_i q_i b_i\Big)^2-\sum_i q_i b_i^2
+          -\beta\E_v\Var_{q_{\cdot|v}} b .
+\]
+This is negative for any nonzero velocity. The continuous extension is concave on the closed orthant. Use successive translated dyadic grids whose boundaries have zero mass for all limit measures. Apply Jensen on each grid cell, then take the weak limit. The resulting integrals of the means on the grid are at least one. As the mesh decreases the densities on cells converge almost everywhere to the densities of the absolutely continuous parts by differentiation of measures. The singular parts have derivative zero. The bound through $\sum\sigma_i f_i$ above and $p$ bounded away from one give uniform integrability of the powers by the mass bound. Hence the numerator integral for the absolutely continuous parts is at least one. Dropping singular mass cannot increase $Q$. Renormalization gives a maximum.
+
+If any component vanishes on a set of positive measure, increasing all components by $h>0$ there gains at least a positive multiple of $h^p$ in the numerator integral and costs $O(h)$ in $Q$, impossible. Bounded variations of $\log f_i$ give, almost everywhere,
+\begin{equation}\label{eq:EL}
+ \sigma_i f_i T_i/Q=e^{pG}q_i .
+\end{equation}
+For a fixed positive vector of values $T_i$, this is the stationary equation for the strictly convex function in the interior
+\[
+ y\longmapsto\sum_i \sigma_i y_i T_i/Q-e^{pG(y)}/p .
+\]
+It is coercive, nonnegative on the boundary and negative at sufficiently small equal positive entries. Its Hessian is positive definite in the interior. The minimizer is unique and depends smoothly on the positive $T_i$. Since $d_q$ is $C^1$ in $u$, including at zero by homogeneity, and the first kernel derivatives have Gaussian tails, each $T_i$ is $C^1$ by convolution. This provides the required representative.
+\end{proof}
+
+\section{Distance prediction and common height}\label{sec:fields}
+
+Let $\pi$ be the edge probability given by the integrand for $Q$, including both label weights, divided by $Q$. Use $(x,i)$ and $(y,h)$ for the initial and terminal marked points, $y=x+u$ modulo the period. Let $\nu=e^{pG}m$, $\mu_i=\E_\nu q_i$. By \eqref{eq:EL} the two marginals are both $\nu(dx)q_i(x)$. The conditional law given $(x,i)$, called a row, is
+\[
+ \calP_{x,i}(du,h)=\sigma_h K_{ih}(u) f_h(x+u)\,du/T_i(x).
+\]
+
+\subsection{A label predicts the edge and decouples from position}
+
+For a constant vector $b$, vary $\log f_i$ and $\lambda_i$ by the same amount $\tau b_i$. This fixes $Q$ term by term. The derivatives of $G$ at zero are $\sum q_i b_i$ and $-\beta\E_v\Var_{q_{\cdot|v}}b$. Thus the second variation gives
+\begin{equation}\label{eq:second}
+ p\Var_\nu\Big(\sum_i q_i b_i\Big)\le
+ \beta\E_{\nu,v}\Var_{q_{\cdot|v}} b+\eps |b|^2.
+\end{equation}
+Since $\partial_v\E_{q_{\cdot|v}}\xi=B_0\Var_{q_{\cdot|v}}\xi$, averaging gives $\E_v\Var_{q_{\cdot|v}}\xi\le1/(2B_0)$. Each single-label indicator is $(M-1)$-Lipschitz in $\xi$. Compare variances via two independent copies, apply \eqref{eq:second} to all these indicators and sum. Then
+\begin{equation}\label{eq:ind}
+ \E_\nu\norm{q_\cdot(x)-\mu}_1^2
+ \le M^2(\beta M^2/(2B_0)+\eps)/p=o(1).
+\end{equation}
+This controls all uniformly bounded tests even when they depend on $N$ and on the maximizer.
+
+For later comparison, varying just $\log f_i$ in uniformly bounded directions $b_i(x)$ gives
+\begin{equation}\label{eq:operator}
+ p\Var_\nu\Big(\sum_i\mu_i b_i(x)\Big)
+ \le\tfrac12\Var_\pi\big(b_i(x)+b_h(y)\big)+o(1).
+\end{equation}
+Indeed the second derivative of $\log Q$ is the displayed variance, the tilt error is $O(\beta M^2/B_0)$ by the same Lipschitz bound, and we used \eqref{eq:ind} on the left.
+
+On the other hand, \eqref{eq:EL} implies
+\[
+ \sigma_i f_i^{1+\beta}T_i
+       =Qe^{pG}\E_v\exp(B_0 v\xi_i+\beta g_v).
+\]
+Comparing different $i$ at the same $x$ gives
+\begin{equation}\label{eq:ratio}
+ \osc_i\log f_i(x)\le
+ \frac{(2\ell+1)N\eta+2/\eps+B_0}{1+\beta}=o(N\eta),
+\end{equation}
+by comparing kernels in the rows. Given $x,u$, both labels may be chosen as the same nearest grid point to $c(s)$, at cost $C_{ih}\le\ell/(2m_0^2)$. Competing terms of cost bounded away from zero gain at most $\exp(o(N\eta))$ from the functions and label potentials, even after summing the polynomial number of terms. Thus
+\begin{equation}\label{eq:pred}
+ \Prob_\pi(i\ne h)\to0,\qquad \E_\pi|z_i-c(s)|^2\to0 .
+\end{equation}
+Also $\log q_i=o(N)$ and $G-\log f_i=o(N)$ uniformly, by \eqref{eq:ratio} including its factor $1/(1+\beta)$. Consequently
+\begin{equation}\label{eq:logT}
+ \log T_i=-(1-p)\log f_i+\log Q+o(N).
+\end{equation}
+
+\subsection{Uniform control over periods}
+
+Use the fields
+\[
+ \psi_i=N^{-1}\nabla\log f_i,\quad M_i=N^{-1}\nabla\log T_i,\quad
+ \zeta=p N^{-1}\nabla G,\quad \chi_v=\sum_i q_{i|v}\psi_i .
+\]
+The letter $M$ without an index still counts labels. Transfer the derivative in $T_i$ to the kernel. Then $M_i=\E_\pi[Z_*\mid x,i]$, where
+\[
+ Z_*=-N^{-1}\nabla_u\log K_{ih}
+     =\tfrac12 r(d_q)\nabla_u d_q+O(\eta)
+\]
+since the tag costs have bounded gradients. Differentiate \eqref{eq:EL} to obtain
+\begin{equation}\label{eq:grad}
+ \zeta=p\sum_i q_i\psi_i,\qquad
+ \psi_i+M_i=\zeta+\beta\E[\chi_v-\psi_i\mid x,i].
+\end{equation}
+Here the conditional law is from drawing $v$ uniformly and then drawing $i$ with weights $q_{i|v}(x)$.
+
+Put $D=N^{-1}\osc_{x,i}\log f_i$. For $t$ large the conditional tails obey
+\begin{equation}\label{eq:tails}
+ \Prob_\pi(|u|^2\ge t\mid x,i)\le \exp[N(C+D-c_1 t)],\qquad c_1>0 .
+\end{equation}
+Use the largest function value and Gaussian decay above, and the smallest value on the $d_q$ unit body below. The ratio of the Gaussian integral to $V_N$ is at most exponential in $N$. Constants can depend on the compact parameter family, never on the period. Thus $\norm{M}_\infty\le C'\sqrt{1+D}$, with the supremum taken also over labels. In \eqref{eq:grad} move $-\beta\psi_i$ to the left and take a largest norm, giving
+$(1-p)\norm{\psi}_\infty\le\norm{M}_\infty$.
+At a global maximum of $f_i$, integrate at that label on the unit body to obtain
+\[
+ \log T_i\ge \max\log f_i-CN(1+\norm{\psi}_\infty)-o(N).
+\]
+At a global minimum, $\log T_i\le\max\log f_i+o(N)$ by the mass bound on $K$. Subtract using \eqref{eq:logT}. This gives $(1-p)D\le C'(1+\sqrt{1+D})+o(1)$, so $D=O(1)$. All three fields are bounded and every fixed moment of the rows is bounded uniformly. Normalization gives $|G|=O(N)$.
+
+Finally, by conditional Jensen the mean square of the error in \eqref{eq:grad} is at most $\beta^2\E_{\nu,v}\sum_i q_{i|v}|\psi_i-\chi_v|^2$. Use the Lipschitz bound $2M\norm{\psi}_\infty$ on the scalar grid $\xi$ and the integrated variance. Thus
+\begin{equation}\label{eq:L2}
+ \E_\pi|\psi_i+M_i-\zeta|^2=O(\beta^2 M^2/B_0)=o(1).
+\end{equation}
+
+\subsection{Height selection and scale variations}
+
+For fixed functions the first two derivatives of $a\log\int e^{G/a}dm$ in $k$ are $-\Ent(\nu\mid m)$ and $\Var_\nu G/a^3$, using the probability proportional to $e^{G/a}m$ when varying $a$. With \eqref{eq:radpen} the maximizer lies in the interior for large $N$ by the bounded optimized pressure. The first and second variations yield
+\[
+ |k-k_0|=O(N^{-1/2}),\qquad \Var_\nu G=O(N^{3/2}).
+\]
+Evaluating the same trial at $k_0$ changes its unpenalized objective by $O(\sqrt N)$ since $|G|=O(N)$. By Lemma~\ref{lem:opt} the optimized $2\J/N$ differs from the scalar pressure at $k_0$ by $o(1)$, uniformly in the period. More generally, at an interior optimum with a smooth penalty one has
+\begin{equation}\label{eq:pk}
+ -2H_N=\Phi_k,\qquad
+ H_N=\frac{\E_\nu G}{Na},\qquad
+ \Var_\nu G\le \frac{Na^3}2\Phi_{kk}.
+\end{equation}
+We will always have $\Var_\nu G=O(N^{3/2})$ for the fixed auxiliary parameters. Define
+\[
+ A_N=\{x:|G/(Na)-H_N|\le N^{-1/8}\}.
+\]
+Chebyshev gives $\nu(A_N)\to1$. Pass to a subsequence along which $H_N\to H$, $-N^{-1}\log Q\to L$ and parameters converge, writing $k$ for the limit power parameter. By normalization and $\eps|\lambda|^2/N=o(1)$ the limit $L$ is that of the unpenalized values $2\J/N+\Phi$. On $A_N$, uniformly in the labels,
+\begin{equation}\label{eq:height}
+ \frac{\log f_i}N=(1+k)H+o(1),\qquad
+ \frac{\log T_i}N=-L-kH+o(1),\qquad
+ m(A_N)=\exp[-N(H+o(1))].
+\end{equation}
+
+Choose periods for which the fixed-period maximum of $2\J/N$ is within $N^{-4}$ of the all-period supremum. In each block stretch the function and period together by $e^\tau$. Rectangular periods so obtained are allowed for comparison. Indeed one may first approximate the factors by rational numbers, then repeat to a common cubic period and use continuity at the fixed dimension. The maximizers here are continuous and bounded for each fixed problem. Writing $c_j=\partial_{s_j}d_q$ away from the origin, the derivative of $2\J/N$ at zero is
+\[
+ \E_\pi[r(d_q)c_j s_j]-w+O(\eta).
+\]
+The $w$ comes from the displacement Jacobian. The tag derivative is bounded before multiplication by $\eta$. The second derivative on a small fixed interval is $O(N)$ by \eqref{eq:tails} and $D=O(1)$, also valid for the stretched laws. Indeed the first two stretch derivatives of $d_q$ are $O_q(|u|^2)$ by homogeneity and smoothness off zero, and at zero the orbit is constant. Logarithmic differentiation adds a variance times $N$. Testing $\tau=\pm N^{-2}$ proves
+\begin{equation}\label{eq:stretch}
+ \E_\pi[r(d_q)c_j s_j]\longrightarrow w,\qquad
+ \E_\pi[r(d_q)d_q]\longrightarrow1
+\end{equation}
+by Euler's identity. This argument uses near maximization over periods only at the current $N$.
+
+\section{Radial force identities and a change of origin}\label{sec:radial}
+
+Take $\ell=1$, $N=n$, $t=|u|^2$, with the penalty \eqref{eq:radpen}. In this section $k$ in a limiting identity means $k_0$. The potentials may converge along one of the fixed compact paths above. We pass to joint weak limits of the real variables used below, including lengths, squared norms and scalar products. No convergence in a fixed ambient vector space is intended. The bounds of Section~\ref{sec:fields} give convergence of every required moment. The limiting $t$ has support in a compact subinterval of $(0,\infty)$, by \eqref{eq:tails} and the corresponding small-ball bound $\exp(Cn)t^{n/2}$ on the probability of squared length at most $t$ for $t$ small. The latter follows by comparing the maximum and minimum function values as above.
+
+By \eqref{eq:ind} and \eqref{eq:pred}, $t$ is independent in the limit of any bounded observation of position alone that is included in the joint limit. Test first by continuous functions of $(1+t)^{-1}$, replace this by $z_i$, then use \eqref{eq:ind}. Compactness permits inversion. In particular define
+\[
+ P^2=\E|\zeta|^2,\quad
+ Q_t^2=\E(|M_i|^2\mid t),\quad U_t^2=\E(|\psi_i|^2\mid t),\quad
+ d=tr(t)-1,\quad R=r(t)d .
+\]
+Then $\E(|\zeta|^2\mid t)=P^2$. From now on conditional formulas in the limit hold almost surely.
+
+\begin{lemma}\label{lem:forces}
+The following constraints hold on one and the same limit law.
+\begin{align}
+ R-Q_t^2&=-\E(\zeta\cdot M_i\mid t)\le P Q_t,\qquad
+ \E(R-Q_t^2)=kP^2,\qquad \E d=0, \label{eq:forces}\\
+ U_t^2-R&\le P U_t,\qquad U_t^2\ge d^2/t . \label{eq:forces2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply $\nabla_x-\nabla_u$ in integration by parts against $u\varphi(t)$ with $\varphi$ smooth and compactly supported. This leaves $y=x+u$ fixed. The log density derivative divided by $n$ is $\psi_i+Z_*$, and the divergence term divided by $n$ is $-\varphi(t)-2t\varphi'(t)/n$. Periodic boundaries cancel. Since $Z_*=r(t)u+O(\eta)$, passage to the limit gives
+$\E(\psi_i\cdot u\mid t)=1-tr(t)=-d$.
+To use the row identity $M_i=\E[Z_*\mid x,i]$ conditionally on $t$, first multiply it by the initial vector $\psi_i$ and a continuous test of $z_i$, then recover $t$ using \eqref{eq:pred}. Thus $\E(\psi_i\cdot M_i\mid t)=-R$. Equation \eqref{eq:L2} and Cauchy--Schwarz now give the inequalities and the first equality. For the unconditional identity use $\E_\pi(\zeta\cdot\psi_i)=a\E_\nu|\zeta|^2$ from \eqref{eq:grad}. Finally \eqref{eq:stretch} gives $\E d=0$.
+\end{proof}
+
+\begin{lemma}[Geometric row estimate]\label{lem:rows}
+One has
+\begin{equation}\label{eq:rows}
+ Q_t^2\le r(t)^2t/2,\qquad
+ Q_t^2\le r(t)^2(t-e^{2W(t)}/2)\quad\text{if }t>1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider a sequence of rows starting at $x\in A_n$ with label $i$. Allow an event $D$ on $(u,h)$ of row probability at least $\exp(-o(n))$, with $x+u\in A_n$ and $|u|^2$ tending uniformly to $t>0$ on $D$. Let $\rho$ be the resulting conditional law of $u$. For any $v$ with $x+v\in A_n$, and any new label $j$, the exact bound
+\[
+ \int_D
+ \frac{K_{jh}(u-v) T_i(x)}{K_{ih}(u) T_j(x+v)}
+ \,\calP_{x,i}(du,h)\le1
+\]
+is the mass of part of the row from $(x+v,j)$, with the same lifted terminal point. By \eqref{eq:height} and the bounded tag costs it follows that
+\begin{equation}\label{eq:swap}
+ \int e^{-nW_n(|u-v|^2)}\,d\rho(u)\le e^{-nW(t)+o(n)},
+\end{equation}
+where $W_n$ denotes the potential before passage to the limit. The error is uniform in $v$.
+
+For two independent draws $u,u'$ from $\rho$, take $v=u'$. Strict increase gives
+$\Prob(|u-u'|^2<t-\delta)\to0$ for every fixed $0<\delta<t$. Since the second moment of the difference is $2\E|u|^2-2|\E u|^2$, we get $|\E_\rho u|^2\le t/2+o(1)$. If $t>1$, \eqref{eq:swap} further implies
+$\Prob(|u-u'|\le1)\le e^{-nW(t)+o(n)}$.
+
+Suppose the selected displacements for $t>1$ lie in some ball of squared radius $s+o(1)$. We claim $2s\ge e^{2W(t)}$. Translate the ball to the origin, then append a coordinate to lift to a sphere of squared radius $s'>s$, increasing distances weakly. In a set of mutual distances greater than one, take a cap of relative height $c\in[0,1)$, consisting of projections at least $c\sqrt{s'}$ onto a unit axis. If $2s'(1-c^2)<1$, subtract $c\sqrt{s'}$ times that axis. The resulting vectors have squared lengths at most $s'(1-c^2)$ and mutual inner products less than $s'(1-c^2)-1/2$. Nonnegativity of the squared sum bounds their number by $1/(1-2s'(1-c^2))$. Average over axes. The cap fraction has logarithm divided by $n$ tending to $\frac12\log(1-c^2)$, by integration of the coordinate density proportional to $(1-x^2)^{(n-2)/2}$ on the unit sphere in $\R^{n+1}$. Let $c$ decrease to the allowed infimum, then $s'\downarrow s$. The limiting upper exponent of the separation number is at most $\max(0,\frac12\log(2s))$, interpreted as zero for $s=0$. Lemma~\ref{lem:clique} gives a lower exponent at least $W(t)>0$, proving the claim.
+
+Along a subsequence let $|\E_\rho u|\to b$. If $b>0$, for any $0<c<b$ the projection on the mean direction is at least $c$ with probability bounded below by a positive constant, by boundedness and its expectation. This smaller event still qualifies as $D$. Its displacements lie in the ball of squared radius $t-c^2+o(1)$ centred at $c$ times the mean direction. Let $c\uparrow b$ to get $b^2\le t-e^{2W(t)}/2$. For $b=0$ take the original ball at the origin.
+
+To pass these row bounds to the limit, retain an interval strictly containing the limiting support of $t$ and bounded away from zero. Require $y\in A_n$, length in this interval and prediction error $|z_i-(1+|u|^2)^{-1}|$ below a tolerance tending sufficiently slowly to zero. The discarded probability tends to zero by \eqref{eq:pred} and the marginal law. By Markov's inequality, on rows of total mass tending to one we have $x\in A_n$ and the discarded row probability tends uniformly to zero. Recover a squared length from $z_i$ on each retained row by clipping to the image of this interval and inverting. All retained lengths agree with it up to $o(1)$ uniformly. The preceding mean bounds hold with a uniform $o(1)$ there, for the stronger bound first restricting to predicted lengths at least $1+\delta$. Otherwise a violating subsequence of rows with converging predicted lengths and mean norms contradicts the argument just given. The discarded part of the force tends to zero uniformly on these rows by the moment bounds. Thus $M_i$ is $r$ at the recovered length times the selected mean, up to $o(1)$. Passing to the joint limit and then letting $\delta\downarrow0$ proves \eqref{eq:rows}.
+\end{proof}
+
+\begin{proposition}[Tail exclusion]\label{prop:slope}
+One has $P\le1/(\sqrt2 k)$. On the limiting support at $t>1$,
+\begin{equation}\label{eq:slope}
+ tr(t)\le 2+\sqrt t/k,\qquad
+ W(t)\ge\log t\quad\Longrightarrow\quad tr(t)<2+1/k .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $t\le1$ we have $R\le0$. By \eqref{eq:forces} and \eqref{eq:rows},
+$kP^2\le P\E[\ind_{\{t>1\}} r(t)\sqrt{t/2}]\le P/\sqrt2$
+since $\E tr(t)=1$. On $t>1$ use
+$r^2 t/2-r\le R-Q_t^2\le P r\sqrt{t/2}$ for the first bound. More precisely set $b(t)=t-e^{2W(t)}/2$. There $b(t)\ge0$ and
+\[
+ r(t)(t-b(t))\le1+P\sqrt{b(t)} .
+\]
+These continuous inequalities extend to every support point in $t>1$. If $W(t)\ge\log t$, then $b(t)\le t-t^2/2\le1/2$. This gives $r(t)(t-1/2)\le1+1/(2k)$, which implies the strict assertion since $t-1/2>t/2$.
+\end{proof}
+
+\section{A path from one inverse power to another}\label{sec:path}
+
+\begin{lemma}[Path comparison]\label{lem:path}
+Let $W_\tau$, $0\le\tau\le1$, be a linear interpolation satisfying the fixed smooth family assumptions of Section~\ref{sec:labels} for $\ell=1$. Fix $k_0>0$. If all the limiting edge laws constructed above, allowing any convergent sequence of path parameters, satisfy $\E\dot W(t)=0$, then the endpoint pressures at $k_0$ differ by $o(1)$.
+\end{lemma}
+\begin{proof}
+Divide the path into $n^2$ equal steps. At each right endpoint take a fixed-period optimizer of \eqref{eq:J} with \eqref{eq:radpen} that is within $n^{-4}$ of the global supremum in units of $2\J/n$. Keeping the trial and its chosen $k,\lambda$ fixed, the derivative of $2\J/n$ in $\tau$ is
+\[
+ \E_\pi\dot W(t)-\int \dot W(|u|^2)K(u)\,du .
+\]
+The second term tends uniformly to $\dot W(1)=0$ by normalization and radial concentration. The first term tends uniformly to zero as well, since any violating sequence has a convergent subsequence of parameters and scalar laws as above. The second derivative is $n$ times a difference of variances and is $O(n)$ over the step, by the oscillation bound for the chosen trial, Gaussian tails and $\dot W(t)=O(1+t)$. Evaluate this trial at the left endpoint. Summing gives an upper bound on the increase of the optimized value by $o(1)+O(n^2 n^{-4})+O(n^2 n\,n^{-4})$. Reverse the comparison. The cost of passing between the optimized penalized value and the original pressure is paid only at the two endpoints by Section~\ref{sec:fields}.
+\end{proof}
+
+Fix $k>0$ and finite $\alpha_*(k)\le\alpha_1\le\alpha_2$. Put $J=8$, $T=J^2$. Let $\chi$ be a smooth nondecreasing cutoff equal to zero on $(-\infty,0]$ and to one on $[1,\infty)$. For $t\ge1$ take
+\[
+ b(t)=\frac1t+\left(\frac1T-\frac1t\right)\chi((t-T)/T).
+\]
+Then $b(t)\ge1/t$. For small fixed $h>0$ use $W_\tau(1)=0$ and
+\begin{align}
+ 2 W_\tau'(t)=r_\tau(t)
+  &=h+(1-h)\chi((t-1+h)/h) \nonumber\\
+  &\quad+(\alpha_1 b(t)-1)\chi((t-1)/h)\nonumber\\
+  &\quad+\tau(\alpha_2-\alpha_1)b(t)\chi((t-1-\sqrt h)/\sqrt h).
+ \label{eq:path}
+\end{align}
+Take the last two terms as zero for $t\le1$. The assumptions hold, since through the first outer transition $r_\tau\ge1$ and for $t\ge1+h$ we have $tr_\tau\ge\alpha_1$. In particular
+\[
+ W_\tau(t)\ge\frac{\alpha_1}2\log(t/(1+h))\ge\log t
+ \qquad(t\ge1+\sqrt h)
+\]
+for sufficiently small $h$, using $\alpha_1>2$. Proposition~\ref{prop:slope} therefore excludes the whole region $t\ge1+\sqrt h$ from every limiting support. Elsewhere $\dot W(t)=0$, so Lemma~\ref{lem:path} applies.
+
+Now let $h\downarrow0$. The two endpoint potentials are within $O_{\alpha_1,\alpha_2}(\sqrt h)$ on the whole half-line of the corresponding potentials
+\[
+ W_{J,\alpha}(t)=
+ \begin{cases}
+ 0,&0\le t\le1,\\
+ \frac{\alpha}2\int_1^t b(v)\,dv,&t>1 .
+ \end{cases}
+\]
+Indeed the interior integral is $O(h)$, and the outer derivatives agree past the transition intervals. A uniform potential error $\delta$ changes the pressure by at most $2\delta$ including normalization, by pointwise comparison. The two modified pressures thus differ by $o(1)$ as $n\to\infty$, by first taking a limit superior for each fixed $h$.
+
+The kernel $e^{-nW_{J,\alpha}(|u|^2)}$ equals $P_\alpha$ through radius $J$ and is no larger beyond. The contribution of the latter tail of $P_\alpha$, with denominator $V_n$ for the spatial kernel, is bounded by \eqref{eq:half} by
+\[
+ Q_1(f)\sum_{j=J}^\infty [2(j+2)j^{-\alpha}]^n=o(Q_1(f)).
+\]
+The bracket is at most $3/j$ for $j\ge8$. Both kernels include all of $Q_1(f)$, and the constant trial compares normalizations too. With $L_n^P(k,\alpha)=F_n(k;P_\alpha/\int P_\alpha)$ this proves
+\begin{equation}\label{eq:fixedpair}
+ L_n^P(k,\alpha_2)-L_n^P(k,\alpha_1)\to0
+\end{equation}
+for the two fixed slopes.
+
+\section{Hard exclusion and uniformity}\label{sec:uniform}
+
+By $P_\alpha\ge B$, $L_n^P(k,\alpha)\le H_n(k)+n^{-1}\log(\alpha/(\alpha-1))$. Conversely fix $s>1$ and dilate any trial and its period by $s$, using $f_s(x)=f(x/s)$. Its numerator is unchanged and the new denominator for $P_\alpha/\int P_\alpha$ is at most
+\[
+ s^n\frac{\alpha-1}{\alpha}Q_1(f)
+ \left(1+\sum_{j=1}^\infty[2(j+2)(sj)^{-\alpha}]^n\right).
+\]
+Indeed change variables and use the bound one on the unit ball and \eqref{eq:half} on $j<|u|\le j+1$. Choose a fixed $\alpha\ge\alpha_*(k)$ so large that $6s^{-\alpha}<1$. The bracket is bounded by $6s^{-\alpha}j^{1-\alpha}$, so the sum tends to zero. By \eqref{eq:fixedpair},
+\[
+ \limsup_n[H_n(k)-L_n^P(k,\alpha_*(k))]\le\log s .
+\]
+Let $s\downarrow1$. For fixed $k$, all $U$ in Theorem~\ref{thm:main} now follow by order on the unnormalized kernels, since $\int U/V_n\in[1,2]$.
+
+\begin{lemma}\label{lem:large}
+$H_n(3)\to0$.
+\end{lemma}
+\begin{proof}
+Use $k_0=3$ and interpolate linearly from $W(t)=(t-1)/2$ to a fixed endpoint of \eqref{eq:path} with slope at least $\alpha_*(3)$. The smooth assumptions hold throughout. For any limiting law, on $t<1$ write $h_1=1-tr>0$. By \eqref{eq:forces2}, $U_t\le P$, and
+\[
+ h_1/t=h_1^2/t+rh_1\le U_t^2+rh_1\le P U_t\le P^2.
+\]
+On $t>1$, \eqref{eq:slope} gives $r\le 2+1/3$. Hence
+\[
+ 3P^2\le\E R_+\le (2+1/3)\E d_+
+          =(2+1/3)\E(-d)_+\le(2+1/3)P^2.
+\]
+This forces $P=0$, rules out $t<1$, and by $\E d=0$ forces $t=1$. Lemma~\ref{lem:path} applies. The normalized Gaussian is a symmetric convolution square, whose quadratic form is at least the squared mean. The constant trial gives pressure zero. Send $h$ to zero, remove the tail modification as in Section~\ref{sec:path} and use the fixed-$k$ comparison just proved.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Order gives $F_n(k;U/\int U)\le H_n(k)+(\log2)/n$. Consider any purported violations in the other direction and take a subsequence with $k_n\to k$ in $[0,\infty]$. Write $K_n=U_n/\int U_n$.
+
+If $k=\infty$, then eventually $H_n(k_n)\le H_n(3)\to0$, whereas $F_n(k_n;K_n)\ge0$. For $0<k<\infty$, fix $\delta>0$. Eventually $k_n<k+\delta$ so $U_n$ is admissible for $k+\delta$ as well. Monotonicity and the fixed-parameter result give
+\[
+ F_n(k_n;K_n)\ge F_n(k+\delta;K_n)=H_n(k+\delta)+o(1).
+\]
+Convexity and $0\le H_n\le\log2$ give a uniform Lipschitz bound on any compact subinterval of the positive axis. Let $\delta\downarrow0$. If $k=0$, the same comparison gives a lower bound $H_n(\delta)+o(1)$, and
+$H_n(k_n)\le\gamma_n\le H_n(\delta)+E(\delta)$ for $0<\delta<1/2$. Again send $\delta\downarrow0$. This exhausts the cases. In particular none of the a priori estimates on smooth optimizers had to be uniform as $p$ approached an endpoint.
+\end{proof}
+
+\section{From balls to products of balls}\label{sec:blocks}
+
+Now fix $\ell\ge2$, retaining $w=1/\ell$, $N=\ell n$, and write $e=1-w$ in the block formulas (we use $\exp$ for the exponential). Put
+\[
+ s_*=\max_j s_j,\qquad d_\infty=(1-\theta)\bar s+\theta s_*,
+ \qquad C_\theta=\{d_\infty\le1\},\qquad
+ L_N(\theta,k)=F_N(k;\ind_{C_\theta}/|C_\theta|).
+\]
+The endpoints are the unit ball and the product of $\ell$ balls of radius $\sqrt w$. In particular
+\[
+ L_N(0,k)=H_N(k),\qquad L_N(1,k)\ge H_n(k)
+\]
+by a product of copies of a trial scaled by $\sqrt w$, repeating the period if needed. No product restriction is imposed on the optimizer for $L_N$.
+
+By \eqref{eq:half}, $0\le L_N\le\log2$. The inclusion comparison and $s_*\le \bar s/w$ give uniform Lipschitz continuity in $\theta$. Convexity in $k$ gives local uniform Lipschitz bounds there. Take any locally uniform subsequential limit $L$ on $[0,1]\times(0,\infty)$. The volumes of the nested bodies lie between $V_n^\ell w^{N/2}$ and $V_N$, so $L$ is nondecreasing in $\theta$ by inclusion.
+
+For $0\le b<e/(2(w+\theta e))$ define
+\begin{equation}\label{eq:A}
+ A_\theta(b)=-\frac12\left[
+ w\log(1+2(1-\theta)b)+e\log(1-2(w+\theta e)b/e)
+ \right].
+\end{equation}
+This function starts at zero with derivative $\theta$, is strictly convex, and increases to infinity. Denote its increasing concave inverse by $B_\theta$.
+
+\begin{theorem}[Angular cost]\label{thm:angle}
+At every interior point of differentiability of $L$,
+\begin{equation}\label{eq:angle}
+ 0\le L_\theta\le B_\theta\big((S-\delta)_+\big),\qquad
+ S=L-(1+2k)L_k/2,\qquad \delta=\frac{w^3\theta^2}{2(2+1/k)^2}.
+\end{equation}
+\end{theorem}
+
+\subsection{Selecting the same optimizer for both derivatives}
+
+We justify passage from the indicator to Section~\ref{sec:fields}. Use $V_N$ as reference volume throughout this approximation, at cost $o(1)$. Take $W(1)=0$, $r=2W'$ smooth nondecreasing, equal to $h_0$ up to $1-h_0$, one at $1$, and $B$ from $1+h_0$ on, where $0<h_0<1<B$. The potential is within $O(B h_0)$ uniformly of $B(t-1)_+/2$. For the latter potential at $t=d_\infty$, pointwise comparison gives one side of the approximation to the indicator. For the other, dilate any trial by $c>1$ as before. By \eqref{eq:half} its denominator is at most the old indicator denominator times
+\[
+ c^N\left(1+\sum_{j\ge1}
+ [2(j+2)\exp(-B(c^2 j^2-1)/2)]^N\right).
+\]
+For fixed $c$ and sufficiently large fixed $B$ the sum tends to zero. Also
+$\ell^{-1/q}d_\infty\le d_q\le d_\infty$.
+Replacing $d_\infty$ by $d_q$ costs at most $(\log\ell)/(2q)$ in pressure by monotonicity and dilation by $\ell^{1/(2q)}$. These bounds are uniform in both parameters. Thus the approximation error can be made arbitrarily small by suitable fixed choices before the dimension limit.
+
+At a differentiability point $x_0=(\theta_0,k_0)$ let $v=\nabla L(x_0)$. On a small closed disc about it in the interior take
+\begin{equation}\label{eq:disc}
+ \Phi(x)=v\cdot(x-x_0)+|x-x_0|^2/\sigma,\qquad x=(\theta,k),
+\end{equation}
+where $\sigma>0$ is small. Here $x$ denotes the parameter pair only in the discussion of the disc. For each $\sigma$ first fix $B,h_0,q$ so the preceding errors in the limit superior are at most $\sigma^2$. We may and do arrange $B,q\to\infty$, $h_0,Bh_0\to0$ as $\sigma\downarrow0$. Use the joint maximum on this disc and a nearly optimal period as in \eqref{eq:stretch}. By Lemma~\ref{lem:opt}, local uniform convergence along our dimension sequence and the estimates just proved, the selected parameter satisfies
+\[
+ |x-x_0|^2/\sigma\le L(x)-L(x_0)-v\cdot(x-x_0)+O(\sigma^2)+o_N(1).
+\]
+First take subsequential limits for fixed auxiliary parameters. Lipschitz continuity gives $|x-x_0|=O(\sigma)$ in the limit, hence interior selection for sufficiently small fixed $\sigma$ and all large $N$. Differentiability then gives $|x-x_0|/\sigma\to0$ in the iterated limit. Thus $\nabla\Phi\to v$. This works for any choice among ties.
+
+For each fixed auxiliary problem \eqref{eq:pk} gives $\Var_\nu G\le Na^3/\sigma$. Equations \eqref{eq:height} and \eqref{eq:stretch} apply. Use $L^\circ$ for the limit of $-N^{-1}\log Q$ at this fixed step and $H$ for the limiting height. In the final limit $L^\circ\to L(x_0)$, $H\to-L_k(x_0)/2$, so
+\[
+ S^\circ=L^\circ+(1+2k)H\longrightarrow S(x_0).
+\]
+As before, letters in identities at a fixed step denote their subsequential limits, including $k,\theta$. Define
+\[
+ D=r(d_q)d_q,\qquad a_j=\frac{c_j s_j}{d_q},\qquad
+ b_q=\frac{m_q-\bar s}{2d_q},\qquad
+ A_q=\tfrac12\sum_j w\log(d_q/s_j).
+\]
+Here $D$ denotes a scalar force factor, distinct from the earlier oscillation bound. The relations $\sum c_j\le1$ and $\sum c_j s_j=d_q$ follow from H\"older and homogeneity, so $\sum a_j=1$. By the stretch and $\theta$ derivatives, with $V_N$ fixed in the kernel,
+\begin{equation}\label{eq:mass}
+ \E D a_j=w,\qquad \E D=1,\qquad \E D b_q=\Phi_\theta\longrightarrow L_\theta(x_0).
+\end{equation}
+
+\subsection{A directional estimate at the common height}
+
+Choose any unit direction in block $j$ measurable in the initial position and label. Let $C$ be the cosine with $u_j$. On the height sets at both ends, the edge mass in a small box for the $s_i$ and $C$ has limiting upper logarithm per dimension at most the supremum on that box of
+\begin{equation}\label{eq:cost}
+ S^\circ-W(d_q)+\tfrac12\sum_i w\log s_i+\tfrac w2\log(1-C^2).
+\end{equation}
+Indeed the initial integral of $f_i$ on $A_N$ is at most $\exp[N(kH+o(1))]$, and the terminal value is at most $\exp[N((1+k)H+o(1))]$ by \eqref{eq:height}. Use $1/Q$ and the subexponential label factors. The block volume prefactor is $V_n^\ell w^{N/2}/V_N=\exp(o(N))$, with polynomial factors from differentiation. Conditional on the initial data and radii, angular \emph{volume} uses the coordinate density proportional to $(1-C^2)^{(n-3)/2}$ in that block. This computation bounds the integral before conditioning the edge law on a box. It imposes no uniformity of directions under that law.
+
+At fixed parameters, very large radii and very small individual block lengths have vanishing probability by \eqref{eq:tails} and the small block volume, respectively. For the latter one may first restrict all other radii to a fixed bounded range, and use the factor $s_j^{n/2}$ against an $\exp(O(N))$ bound. The endpoints $|C|=1$ are similarly excluded by the cap volumes. The height sets have full limiting edge mass. Shrinking boxes thus gives on the limiting support
+\begin{equation}\label{eq:cost2}
+ W(d_q)-\tfrac12\log d_q + A_q-\tfrac w2\log(1-C^2)\le S^\circ .
+\end{equation}
+All three costs on the left are nonnegative.
+
+\subsection{A uniform bound on the position gradient}
+
+In block formulas denote components of $\psi_i,M_i,\zeta$ by $\psi^{(j)},M^{(j)},\zeta^{(j)}$, suppressing the initial label. Write
+\[
+ P_j^2=\E|\zeta^{(j)}|^2,\qquad P^2=\sum_jP_j^2,\qquad
+ U_j^2=\E(|\psi^{(j)}|^2\mid s),\qquad r=r(d_q).
+\]
+Work first in the joint limit of finitely many scalars at fixed $q,W,\sigma$. The block force is $r c_j u_j/w$ up to $O(\eta)$. Test against smooth functions of $s$ as in Lemma~\ref{lem:forces}, now with block divergence $-n$. Use \eqref{eq:ind} and \eqref{eq:pred} for the entire vector of lengths. This yields
+\begin{align*}
+ \E(\psi^{(j)}\cdot u_j\mid s)&=w-Da_j,\qquad
+ \E(|\zeta^{(j)}|^2\mid s)=P_j^2,\\
+ kP_j^2&=-\E(\zeta^{(j)}\cdot M^{(j)}),\qquad
+ \E(|M^{(j)}|^2\mid s)\le r^2 c_j^2 s_j/w.
+\end{align*}
+The last inequality follows by conditional Jensen for the row force, first tested by nonnegative functions of the initial label and then passed to $s$. The preceding identity follows from \eqref{eq:grad} and \eqref{eq:L2}. Hence
+\begin{align*}
+ U_j\sqrt{w s_j}&\le P_j\sqrt{w s_j}+Da_j,\\
+ kP_j^2&\le P_j\E[r c_j\sqrt{s_j/w}]
+ \le P_j\sqrt{\E(r c_j)}\sqrt{\E(r c_j s_j)/w}
+ =P_j\sqrt{\E(r c_j)} .
+\end{align*}
+After summing the resulting bounds and using \eqref{eq:mass},
+\begin{equation}\label{eq:P}
+ k^2 P^2\le\E r\le h_0+(1-h_0)^{-1}.
+\end{equation}
+The last step splits at $1-h_0$. This bound is independent of the outer slope $B$.
+
+\subsection{Ties at the largest length}
+
+Take the directions in \eqref{eq:cost2} along $\psi^{(j)}$, choosing arbitrarily at zero. Include these finitely many cosines simultaneously. Put
+\[
+ b_0=\sqrt{1-\exp[-2(S^\circ-A_q)/w]} .
+\]
+Thus $|C|\le b_0$. Conditional Cauchy--Schwarz now gives
+\[
+ |w-Da_j|\le b_0 U_j\sqrt{w s_j},\qquad
+ V:=\sum_j|w-Da_j|\le b_0(P\sqrt{d_q}+D).
+\]
+For any subset $I$ let $a(I)=\sum_{j\in I}a_j$. Since $|1-D|\le V$ and
+$a(I)-|I|w=\sum_j(\ind_{\{j\in I\}}-a(I))(Da_j-w)$, we obtain
+\begin{equation}\label{eq:ties}
+ b_0\ge\frac{\big|a(I)-|I|w\big|}{1+P\sqrt{d_q}+\big|a(I)-|I|w\big|}.
+\end{equation}
+Indeed the numerator is at most $V$, and $V\le b_0(P\sqrt{d_q}+1+V)$. The estimate holds simultaneously for all subsets.
+
+\begin{proof}[Completion of Theorem~\ref{thm:angle}]
+At each fixed step change the limiting probability by the weight $D$ of mean one from \eqref{eq:mass}. Then take $\sigma\downarrow0$ along a further subsequence for the bounded scalar data needed below. To see compactness, \eqref{eq:cost2} and $W\ge-1/2$ keep $d_q$ away from zero, while the outer slope $B$ forces $\limsup d_q\le1$. Each $s_j/d_q\le1/w$, and $A_q\le S^\circ$ keeps each ratio away from zero. The $a_j$ are bounded and \eqref{eq:P} gives $\limsup P\le1/k_0$. These are support estimates, preserved under the weight $D$. No moment bound on $D^2$ uniform in $B$ has been used.
+
+Write $d=d_\infty$, $A=\frac12\sum w\log(d/s_j)$, $b=(s_*-\bar s)/(2d)$ on this final limit, and again omit the subscript zero on parameters. If $b>0$, take $I$ to consist of \emph{all} tied largest blocks in the limit. It is a nonempty proper subset. The extra derivative weights for $m_q$ in $a_j$ are proportional to $s_j^q$ and their full mass concentrates on $I$. More explicitly
+\[
+ a_j=(1-\theta)w s_j/d_q+
+       \theta(m_q/d_q)\frac{s_j^q}{\sum_i s_i^q}.
+\]
+Thus $a(I)=((1-\theta)|I|w+\theta)s_*/d\ge |I|w+\theta w$. These limit relations can be checked along arbitrary convergent sequences of support data. By \eqref{eq:ties} the limiting $b_0$ is at least $\theta w/(2+1/k)$, using $d\le1$ and $\big|a(I)-|I|w\big|\le1$. Therefore $S-A\ge w b_0^2/2\ge\delta$.
+
+For one largest block $s_*/d=1+2(1-\theta)b$ and the other normalized lengths have arithmetic mean $1-2(w+\theta e)b/e$. Concavity of the logarithm gives $A\ge A_\theta(b)$. Hence $b\le B_\theta((S-\delta)_+)$, also trivially true for $b=0$ where no cost was subtracted. The weighted expectation of $b$ is $L_\theta$ by \eqref{eq:mass} and bounded convergence of the continuous length formula on these compact sets. This proves the theorem.
+\end{proof}
+
+\section{Integration across corners of the pressure}\label{sec:integral}
+
+For $\kappa>0$ and $h>0$ put
+\[
+ Y(\theta,h)=\inf_{k\ge\kappa}\{L(\theta,k)+(1+2k)h\},\qquad
+ M_0=(1+1/(2\kappa))\log2 .
+\]
+This lower envelope is Lipschitz in $\theta$, uniformly over the competitors. At differentiability points with $k\ge\kappa$,
+$0\le S\le M_0$, since convexity gives $L_k\ge(L-\log2)/k$. Define
+\begin{align*}
+ \delta_*&=\frac{w^3}{8(2+1/\kappa)^2},\qquad
+ d_*=\min\left\{10^{-3},
+       \frac{\delta_*}{2M_0}\min_{1/2\le\theta\le1}B_\theta'(M_0)\right\}>0,\\
+ f_\theta(x)&=\tfrac12\log\big((w+\theta e)\exp(2ex)
+                     +e(1-\theta)\exp(-2wx)\big),\qquad x\ge0 .
+\end{align*}
+The symbol $f_\theta$ here is a scalar change of coordinates.
+
+\begin{theorem}[Integrated comparison]\label{thm:int}
+For every such subsequential limit and all $\kappa,h>0$,
+\begin{equation}\label{eq:int}
+ Y(0,h)\ge f_0\left(\frac{Y(1,h)}e+
+       \frac{d_*}4\left(1-\exp(-2Y(1,h)/e)\right)\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $\theta\ge1/2$, $B_\theta(S)\le 2S$ by convexity of $A_\theta$. For $S\ge\delta_*$ the gain from replacing $S$ by $S-\delta_*$ is at least $\delta_* B_\theta'(M_0)$ by concavity. For smaller $S$ the bound in \eqref{eq:angle} is zero on this half interval. Thus almost everywhere, by differentiability almost everywhere of Lipschitz functions,
+\[
+ L_\theta\le \omega(\theta) B_\theta(S),\qquad
+ \omega(\theta)=1-d_*\ind_{\{\theta\ge1/2\}} .
+\]
+We take care of a possible corner at a minimizing $k$. Use a smooth probability average supported on $t\in[\epsilon,2\epsilon]$ to set $L^\epsilon(\theta,k)=\E_t L(\theta,k+t)$. For almost every $\theta$ the derivative inequality holds for almost every $k$, and $\partial_\theta L^\epsilon$ is given by averaging for \emph{all} $k$ at such a $\theta$. Indeed apply Fubini first and use the uniform difference quotient bound in $\theta$ against any translated smooth density. By concavity of $B_\theta$,
+\[
+ L^\epsilon_\theta\le \omega(\theta)
+ B_\theta\left(L^\epsilon-(1+2k)L^\epsilon_k/2
+                       -\E_t[t L_k(\theta,k+t)]\right).
+\]
+The last term including its minus sign belongs to $[0,O_\kappa(\epsilon)]$. Let $Y^\epsilon$ be the envelope using $L^\epsilon$. The minimum exists since $h>0$. At differentiability points of the envelope where the preceding inequality holds for all $k$, any minimizing $k$ gives $(Y^\epsilon)'=L^\epsilon_\theta$ by comparison with that competitor on both sides. An interior minimizer has $L^\epsilon_k=-2h$, and a minimizer at $\kappa$ has $L^\epsilon_k\ge-2h$. Thus the argument of $B_\theta$ is at most $Y^\epsilon+O_\kappa(\epsilon)$. Integrate on arbitrary closed subintervals of $(0,1)$, use uniform convergence $Y^\epsilon\to Y$ from the derivative bound in $k$, then differentiate the integral inequality. We have
+\begin{equation}\label{eq:Y}
+ Y'\le\omega(\theta) B_\theta(Y)\quad\text{almost everywhere}.
+\end{equation}
+
+Direct substitution in \eqref{eq:A} yields
+\[
+ f_1(x)=ex,\quad B_\theta(f_\theta(x))=\partial_\theta f_\theta(x)
+ =\frac{e(1-\exp(-2x))}{2(w+\theta e+e(1-\theta)\exp(-2x))}.
+\]
+For example, writing the denominator without its factor two as $D$, the two logarithm arguments in \eqref{eq:A} at this derivative are $1/D$ and $\exp(-2x)/D$. For $x>0$, $0<\partial_x f_\theta\le e$. The inverse $x(\theta)=f_\theta^{-1}(Y(\theta,h))$ stays in a compact positive interval since $Y\ge(1+2\kappa)h>0$ and $f_0$ tends to infinity. The chain rule in \eqref{eq:Y} makes $x$ nonincreasing, and on $[1/2,1]$ gives
+\[
+ x'\le-\tfrac12 d_*(1-\exp(-2x(1))).
+\]
+Integrate to obtain \eqref{eq:int}.
+\end{proof}
+
+If one drops the angular term before integration the resulting right side is
+\[
+ T(y)=f_0(y/e)=y+\tfrac12\log(w+e\exp(-2y/e)),\qquad y=Y(1,h).
+\]
+For $\ell=2$ this is $\frac12\log\cosh(2y)$. The right side of \eqref{eq:int} is strictly greater for $y>0$, but the next section shows that comparison with the elementary baseline is a separate issue.
+
+\section{Testing the gain for two and three blocks}\label{sec:endpoint}
+
+We prove that for $\ell=2,3$ the right side of \eqref{eq:int} is bounded by $(1+2\kappa)h$, already a lower bound on $Y(0,h)$ by the constant trial. This test uses additional spectral information. It concerns that particular integrated estimate only.
+
+\subsection{Two estimates for a set of small measure}
+
+Rescale all blocks by $1/\sqrt w$ so the product kernel is the product of unit-ball probabilities. This leaves the pressure unchanged. Denote its quadratic form on $\ind_A$ by $Q_\times(A)$. Write $a=m(A)$ and suppose along a sequence
+\[
+ -\tfrac1N\log a\to H,\qquad
+ \tfrac1N\log(a^2/Q_\times(A))\to b,\qquad H<\infty.
+\]
+We use
+\begin{equation}\label{eq:boundsb}
+ b>0\quad\Longrightarrow\quad
+ \ell H\ge c+b,\qquad b\le g_Z,\qquad
+ c=\tfrac12(1-\log2),\quad g_Z=\tfrac12\log(2\exp(1)/\pi).
+\end{equation}
+The bound $b\le g_Z$ also holds for $b\le0$.
+
+\paragraph{A shell with a small negative multiplier.}
+For fixed $u>0$ there are nonnegative kernels $G$ in dimension $n$, supported in the unit ball, of mass $1-o(1)$ at most one, with
+\begin{equation}\label{eq:shell}
+ V_n G\le\exp(n(u+o(1))),\qquad
+ \widehat G\ge-\exp(-n(c+u-o(1))).
+\end{equation}
+Use Fourier phase $\exp(-i\xi\cdot x)$. We give details since a whole-ball estimate loses the $u$ in the second bound. First take $n$ even and large, $\nu=n/2-1$, $a_n=(n-1)/2$, $h_0=\exp(-2u)$. Use
+\[
+ G(x)=\frac{a_n}{nV_n}|x|^{-(n+1)/2}\ind_{\{h_0<|x|<1\}} .
+\]
+It has mass $1-h_0^{a_n}$ and the stated pointwise bound. At $T=|\xi|>0$ its multiplier is
+\[
+ a_n T^{-a_n}\int_{h_0 T}^T y(t)\,\frac{dt}t,\qquad
+ y(t)=2^\nu\nu!\sqrt t\,J_\nu(t) .
+\]
+This follows by integrating the cosine series on the sphere, whose coordinate moments of order $2j$ are $(1/2)_j/(n/2)_j$, with rising factorials. The Bessel series gives
+$y''+(1-\lambda^2/t^2)y=0$, $\lambda=(\nu^2-1/4)^{1/2}$. Starting at zero, $y$ is positive, increasing and convex up to $\lambda$.
+
+If $T$ is past the first positive zero $z\ge\lambda$, then
+\begin{equation}\label{eq:lobes}
+ \int_0^T y(t)\,\frac{dt}t\ge\int_0^z y(t)(1/t-1/z)\,dt.
+\end{equation}
+Indeed at any positive-to-negative crossing $z'$ compare $p(s)=y(z'-s)$ and $q(s)=-y(z'+s)$ with the same starting slope. On their common positive interval,
+\[
+ (q'p-qp')'=
+ \left[(1-\lambda^2/(z'-s)^2)-(1-\lambda^2/(z'+s)^2)\right]pq\le0 .
+\]
+Thus $q/p$ is nonincreasing from one. Each negative lobe ends no later than the reflected preceding positive lobe, and has no greater absolute integral with weight $1/t$, even when truncated. For the first one bound the reflected weight $1/(2z-t)$ by $1/z$, giving \eqref{eq:lobes}. Only finitely many crossings occur before finite $T$ by uniqueness away from zero.
+
+Set $\epsilon=n^{-1/4}$ and $x_0=(1-\epsilon)\lambda$, $x_1=(1-\epsilon/2)\lambda$. If $h_0 T\le x_0$, convexity gives $\int_0^{h_0T}y(t)\,dt/t\le y(x_0)$. On $[x_0,x_1]$, $y''\ge\epsilon y$, so $y(t)\ge y(x_0)\cosh(\sqrt\epsilon(t-x_0))$ by integration with the nonnegative hyperbolic sine kernel. On the upper half of this interval $1/t-1/z\ge\epsilon/(2\lambda)$. Therefore the right side of \eqref{eq:lobes} is at least
+$\epsilon^2\cosh(\epsilon^{3/2}\lambda/4)y(x_0)/8$, exceeding $y(x_0)$ for large $n$. This proves nonnegativity there, also immediate before $z$. For $T>x_0/h_0$, the integer-order bound $|J_\nu(t)|\le1$ from the circle Fourier coefficient formula gives absolute multiplier at most $2a_n2^\nu\nu! (h_0/x_0)^\nu$. Stirling gives \eqref{eq:shell}. For odd $n$ integrate out one coordinate from dimension $n+1$. This restricts the Fourier transform, preserves the support bound and changes the volume estimate by at most a polynomial factor.
+
+In the $\ell$-fold product the multiplier is still bounded below by the same negative quantity since all absolute multipliers are at most one. If $\ell H<c+u$, Parseval gives a quadratic form at least $(1-o(1))a^2$, by separating the zero mode from total Fourier weight $a$. The pointwise bound gives $b\le u$. Sending $u$ down to $(\ell H-c)_+$ proves the first assertion of \eqref{eq:boundsb} for $b>0$.
+
+\paragraph{Product estimate from a spherical kernel.}
+We include the fixed-block argument to specify the dependence on external results. It is also a special case of the joint energy comparison in \cite[Theorem~7.3]{products}. The input is Zubrilina's construction \cite[p.~7, proof of Lemma~6]{zub}, based on the spherical bound in \cite{sal}. For fixed large $R$ and growing even dimension $d$, there is a nonnegative spherical kernel $B(t)$ of mean one, $t$ the inner product, such that $B(t)$ and $(t-s)B(t)$ are positive definite, with
+\[
+ s=1-1/(2R^2),\qquad
+ d^{-1}\log B(1)\le\log R+g_Z+O(R^2\exp(-8R^2))+o_R(1).
+\]
+Here $o_R(1)$ vanishes for fixed $R$ as $d$ grows. The cited result gives a positive gap in $t-s$ that can be removed by adding a positive multiple of $B$. In this application only measurable bounded kernels are needed.
+
+Take $d=n$ or $n+1$ even. Let $W_0$ be the uniform probability density on the shell $R(1-1/d)\le|y|\le R$. Form
+\[
+ K(x)=\int W_0(y)W_0(y-x)B(t)\,dy,\qquad
+ t=\frac{y\cdot(y-x)}{|y||y-x|},
+\]
+and $J$ with the extra factor $t-s$. Both are positive definite by integrating the spherical quadratic forms on translates with the weights $W_0$. They are bounded and compactly supported. Also $K\ge0$, $\int K=1$, and
+\[
+ K(0)=\frac{B(1)}{V_d R^d(1-(1-1/d)^d)},\qquad
+ (1+R^2/d^2-|x|^2)K(x)\ge2R^2J(x)
+\]
+by the cosine law. Each Fourier transform is nonnegative. Indeed one can test positive definiteness on independent uniform samples in a box with complex phase weights, take expectations and let sample size grow. Divide the resulting double integral by the box volume and let the box grow, using dominated convergence. If $d=n+1$, integrate out the last coordinate of both kernels. Fourier nonnegativity and the inequality are preserved, and the new kernel $K$ is bounded by $4R$ times the old $K(0)$, since positive definiteness bounds the original kernel by its diagonal. In either case there is a bound $K\le M_n$ with
+\[
+ \limsup_n n^{-1}\log(V_n M_n)\le g_Z+O(R^2\exp(-8R^2)).
+\]
+
+Rescale both kernels by shrinking lengths by $\sqrt\chi$ at fixed mass, $0<\chi<1$. Denote them by $K_\chi,J_\chi$ and put $b_0=\chi(1+R^2/d^2)$. Then
+$(b_0-|x|^2)K_\chi\ge2\chi R^2J_\chi$,
+so $\int |x|^2 K_\chi\le b_0$. For $\eta>0$ use $F=K_\chi\exp(-n\eta|x|^2)$, still with nonnegative transform by the Gaussian Fourier formula, and of mass at least $\exp(-n\eta b_0)$ by Jensen.
+
+Weight the displacement integral of $\ind_A(x)\ind_A(x+u)$ by $\prod_j F(u_j)$. Its mass is at least $a^2\exp(-N\eta b_0)$ by the zero mode. Under the probability obtained by instead using $K_\chi$ in block $j$, the expectation of $|u_j|^2$ is at most $b_0$. Indeed replacement by $J_\chi$ there gives a nonnegative quadratic form by Parseval, also for a set $A$ that couples the blocks. Restoring the Gaussian using Jensen, the probability of $|u_j|^2\ge1$ under the original weighted law is at most $\exp[-n\eta(1-b_0)]$. All blocks return to the same law. A union bound for fixed $\ell$ and the bound $F\le\chi^{-n/2}M_n$ now give
+\[
+ (1-o(1))a^2\exp(-N\eta b_0)
+ \le (\chi^{-n/2}M_n V_n)^\ell Q_\times(A).
+\]
+Send $n\to\infty$, then $R\to\infty$, $\chi\uparrow1$ and $\eta\downarrow0$. This proves the second estimate of \eqref{eq:boundsb}.
+
+\subsection{Comparison with the constant trial}
+
+For fixed $k>0$ we may restrict to indicators up to $o(1)$ in pressure. In fact normalize an approximating trial by $\int f^p\,dm=1$ and take its denominator at most two, possible by the constant trial. Then \eqref{eq:half} gives $\int f\,dm\le2^{(N+1)/2}$. Outside $[-CN,CN]$ in $\log f$, the integral of $f^p$ tends to zero for sufficiently large fixed $C$, by using $\exp(-p CN)$ on the lower part and the first moment times $\exp(-(1-p)CN)$ on the upper part. Among the $O(N)$ unit log intervals one carries at least a constant times $1/N$ of the integral. Replace $f$ by the lower level times its indicator on that interval, zero elsewhere. The denominator does not increase and the numerator loses only $O_k((\log N)/N)$ in logarithm per dimension. For near optimal indicators the quantity $H$ above is bounded along subsequences, since the pressure of the trial is $b-2kH$ in limiting notation and the finite counterpart of $b$ is at most $\log2$ by \eqref{eq:half}.
+
+Let $g=11/40$, $c_0=153/1000$, $h_*=(g+c_0)/\ell$, $k_*=g/(2h_*)$. We have $g_Z<g$ and $c>c_0$. By maximizing $b-2k(c_0+b)/\ell$ over $0\le b\le g$ and comparing with zero, \eqref{eq:boundsb} implies
+\[
+ L(1,k)\le (g-2k h_*)_+ .
+\]
+If $\kappa\ge k_*$ then $Y(1,h)=(1+2\kappa)h$. Otherwise evaluating the envelope at $k_*$ or $\kappa$ gives
+\begin{equation}\label{eq:Eupper}
+ Y(1,h)\le
+ \begin{cases}
+ (1+g/h_*)h,& h\le h_*,\\
+ (1+2\kappa)(h-h_*)+h_*+g,& h\ge h_* .
+ \end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:limit}
+For $\ell=2,3$ the right side of \eqref{eq:int} never exceeds $(1+2\kappa)h$.
+\end{proposition}
+\begin{proof}
+Denote the right side as a function of $y=Y(1,h)$ by $\widetilde T(y)$. By $\partial_x f_0\le e$,
+\[
+ \widetilde T(y)\le T(y)+10^{-3}\min(y/2,e/4).
+\]
+Also $\widetilde T(y)\le y$ since $f_1(x)-f_0(x)\ge e(1-\exp(-2x))/2$ by integration in $\theta$. This handles $\kappa\ge k_*$. For the other case use that $T$ is increasing and convex with $T(0)=0$, and $T(y)-y$ is decreasing. For $\ell=2,3$,
+\begin{equation}\label{eq:slack}
+ T(h_*+g)< h_*-0.005 .
+\end{equation}
+For an exact check let $E_j(x)=\sum_{i=0}^j(-x)^i/i!$. Substitution of the two rational choices gives
+\[
+ E_{35}(2(g+0.005))-w-e E_{34}(2(h_*+g)/e)>49/100000
+\]
+in each case. Taylor's sign bounds prove \eqref{eq:slack}. The same bounds give $E_{34}(1-2c_0)<1/2$ and $2/E_{35}(1-2g)<\pi$ (for instance use the first 40 terms of the arctangent series with its next term in Machin's formula).
+
+If $h\le h_*$, \eqref{eq:Eupper} and convexity give the upper bound
+$(h/h_*)[T(h_*+g)+10^{-3}(h_*+g)/2]<h$.
+If $h\ge h_*$, evaluate at the upper bound in \eqref{eq:Eupper} and use the decreasing difference $T(y)-y$. The result is at most $(1+2\kappa)h-0.005+10^{-3}e/4$. This proves the proposition.
+\end{proof}
+
+The angular term in Theorem~\ref{thm:angle} is a strict local cost when unequal lengths occur. Proposition~\ref{prop:limit} rules out a density gain from the particular numerical consequence \eqref{eq:int} in these two cases. It leaves open approaches that retain more of the joint directional data.
+
+\appendix
+\section{What reversible constraints alone allow}\label{sec:model}
+
+This appendix gives a test of which steps require a common Euclidean coordinate system. We first list two further necessary conditions for the smooth radial optimizers. In addition to the force identity, direct differentiation of $T_i$ on the function gives
+\[
+ \E[\psi_h(y)\mid x,i]=M_i .
+\]
+Using \eqref{eq:pred} as in Lemma~\ref{lem:forces} gives
+$\E(\psi_i(x)\cdot\psi_h(y)\mid t)=-R$ in the limit. By reversal the projection of the terminal field on $u$ has conditional mean $d$. The squared sum of the two fields has nonnegative expectation and their difference has conditional squared norm at least $4d^2/t$ in expectation. Thus $U_t^2\ge\max(R,2d^2/t-R)=(d^2+|d|)/t$.
+
+The radial version of \eqref{eq:cost2}, proved by the identical height and cap argument with one block, gives
+\begin{equation}\label{eq:modelcost}
+ W(t)-\tfrac12\log t-\tfrac12\log(1-C^2)\le L+(1+2k)H
+\end{equation}
+for each direction chosen at the initial marked endpoint. Also there exists $0<t_0\le1$ such that
+\begin{equation}\label{eq:gausscost}
+ 2kH+L\le W(t_0)+(1-t_0)/2,\qquad
+ (t_0-1-\log t_0)/2\le H .
+\end{equation}
+To see this, truncate $\sum\sigma_i f_i$ to $A_n$ and call the result $f$. Its integral is $\exp[n(kH+o(1))]$, its squared norm is $\exp[n((1+2k)H+o(1))]$ and its quadratic form for $K$ is at most $\exp[-n(L+o(1))]$ by the label comparison. For the Gaussian $D_s$ of covariance $(s/n)I$, the form decreases in $s$ by convolution and is at least the squared mean. For $s<1$ the part outside $t\le1$ has $D_s\le\exp[-n(1/s-1+\log s)/2]D_1$. Thus this part is a vanishing fraction of the full $D_s$ form. Inside, $D_1\ge s^{n/2}D_s$. The form for $D_1$ restricted to $t\le1$ is consequently at least $\exp[n(2kH+\frac12\log s+o(1))]$. Divide $[0,1]$ into finitely many intervals and select a largest contribution. Bound it both by the $K$ form times the supremum of $D_1/K$ on the interval, and by $\norm f_2^2$ times the Gaussian probability of the interval. The exponents of the ratio and the probability are bounded above by the respective suprema of $W(t)+(1-t)/2$ and $-(t-1-\log t)/2$, by Stirling and radial integration (or the chi-square lower tail bound). Take $n\to\infty$ first, then shrink the mesh and let $s\uparrow1$ along a convergent subsequence of selected locations. The probability bound excludes zero and the two comparisons yield \eqref{eq:gausscost} at the same point.
+
+\begin{example}[Two colours]\label{ex:walsh}
+For every integer $J\ge100$ there are a smooth radial potential as above, $p=1-1/J$, and two reversible transitions on the same state space satisfying the label independence, mean field and limiting scalar product conditions just described and in Lemma~\ref{lem:forces}, with $P>0$. They satisfy \eqref{eq:operator} for all tests with zero error and the budgets \eqref{eq:modelcost}--\eqref{eq:gausscost} with strictly positive numerical values of $H,L$. These values are test parameters only. This example does not furnish a periodic trial.
+\end{example}
+
+\begin{proof}
+Use $t_1=4/5$, $r_1=1/J$, $t_2=1+1/J$, $r_2=2$, $d_i=t_i r_i-1$ and $R_i=r_i d_i$. Take $r$ equal to $1/J$ up to $1-J^{-2}$, smoothly increasing to one at one, then to two at $1+J^{-2}$, constant up to $t_2$, then smoothly increasing to $J$ by $1+2/J$ and constant thereafter. Use flat-ended smooth cutoffs. Set $W(1)=0$, $2W'=r$. These potentials approach the hard barrier as $J$ grows away from the boundary. Take $\mu_1=d_2/(d_2-d_1)$, $\mu_2=1-\mu_1$, so $\sum\mu_i d_i=0$.
+
+For $P\ge4$ put $U_i=(P+\sqrt{P^2+4R_i})/2$. At $P=4$ one has $U_1>3.99$, $U_2>4.44$, $\mu_2>0.49$. Thus $\sum\mu_i U_i/P-1>0.05$ there and tends to zero at infinity. By continuity choose $P$ so this expression equals $k=1/(J-1)$. Set
+\[
+ \rho_i=P/U_i-1=-R_i/U_i^2.
+\]
+Since $|R_1|<0.01$, $2<R_2\le2.04$, one has $0<\rho_1<0.001$, $-0.128<\rho_2<0$. Also $U_2/P\le1.128$, $U_1/P>0.99$, giving $\rho_1/|\rho_2|<(0.01/2)(1.128/0.99)^2<0.007$.
+
+Take states $z=(\omega_1,\ldots,\omega_n)/\sqrt n$ with independent fair signs. Choose an independent colour $i$ with law $\mu$, the same at both ends and carrying reading $(1+t_i)^{-1}$. The transition $P_i$ flips each sign independently with probability $(1-\rho_i)/2$ to give $z'$. It is reversible for the uniform law. Set
+\[
+ \psi_i=U_i z,\qquad \zeta=Pz,\qquad M_i=(P-U_i)z .
+\]
+Then $P_i\psi_i=M_i$ and $\psi_i+M_i=\zeta=p\sum\mu_i\psi_i$ exactly. With $g$ an independent uniform unit vector define a displacement reading
+\[
+ u=A_i(z-z')+B_i g,\qquad
+ A_i=-\frac{d_i}{U_i(1-\rho_i)},\qquad
+ B_i^2=t_i-\frac{2d_i^2}{U_i^2+R_i}>0 .
+\]
+Positivity uses $U_i>3.99$, $|d_i|\le1.02$. Reverse $g$ under edge reversal. Then $\E[r_i u\mid z,i]=M_i$. For fixed $J$, $z\cdot z'\to\rho_i$ and the dot products with $g$ vanish in mean square. Consequently
+\[
+ |u|^2\to t_i,\quad \psi_i(z)\cdot u\to-d_i,\quad
+ \psi_i(z')\cdot u\to d_i,\quad \psi_i(z)\cdot\psi_i(z')\to-R_i.
+\]
+Boundedness for each fixed $J$ permits replacing $r_i$ by $r(|u|^2)$ in the limiting relations. In every direction determined by $z,i$, the conditional variance of a projection of $z'-\rho_i z$ is at most $1/n$, as for $g$. Thus the absolute limiting cosine is at most $|d_i|/(U_i\sqrt{t_i})$.
+
+For \eqref{eq:operator}, subtract each colour's mean. The left side is unchanged and the right side can only decrease, by conditioning on colour. It suffices to show
+\[
+ p\Big\|\sum_i\mu_i h_i\Big\|_2^2
+ \le\sum_i\mu_i\langle h_i,(I+P_i)h_i\rangle .
+\]
+The orthogonal basis of products of distinct signs diagonalizes $P_i$, with eigenvalue $\rho_i^j$ at degree $j$. By weighted Cauchy--Schwarz it suffices that $\sum_i\mu_i/(1+\rho_i^j)\le1/p$ for every $j$. At zero the sum is $1/2$, at one it equals $1/p$ by construction and at positive even degrees it is at most one. For odd $j\ge3$ its excess over one is at most $|\rho_2|^3/(1-|\rho_2|^3)<0.02|\rho_2|$, whereas
+\[
+ k=\mu_2|\rho_2|/(1-|\rho_2|)-\mu_1\rho_1/(1+\rho_1)>0.48|\rho_2|.
+\]
+This treats all degrees simultaneously.
+
+Finally take $H=2/5$, $L=1/50$. For $t_0=1/2$ the two right comparisons in \eqref{eq:gausscost} follow from $2kH+L<0.029$, $W(t_0)+1/4>0.24$ and $(t_0-1-\log t_0)/2<0.1$. The radial cost in \eqref{eq:modelcost} is at most $-\frac12\log(4/5)<0.12$ for the first colour and at most $1/J$ for the second. The squared cosine is at most $1.02^2/(3.99^2\cdot0.8)<0.082$, so the angular cost is below $0.05$. This verifies the claims.
+\end{proof}
+
+For $n\ge2$ the model has a nonatomic displacement law even given both states and the colour. Differences of fixed Euclidean coordinates given the endpoints would be fixed, with only countably many periodic lifts. Nor are the fields constructed as logarithmic gradients. In particular the example does not test the change of origin in \eqref{eq:swap}, and it cannot be used to infer anything about oscillation of the optimal packing density.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The accompanying rational checks test the finite variational formulae and endpoint constants. They do not certify variational limits.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+
+\bibitem{bm} A. Barg and O. R. Musin, Codes in spherical caps,
+\emph{Adv. Math. Commun.} \textbf{1} (2007), 131--149.
+\doi{10.3934/amc.2007.1.131}. \arxiv{math/0606734v2}.
+
+\bibitem{bhs} S. Borodachov, D. Hardin and E. Saff,
+Asymptotics of best-packing on rectifiable sets,
+\emph{Proc. Amer. Math. Soc.} \textbf{135} (2007), 2369--2380.
+\doi{10.1090/S0002-9939-07-08975-7}. \arxiv{math-ph/0605021v1}.
+
+\bibitem{cci} H. Cohn and M. de Courcy-Ireland, The Gaussian core model in high dimensions,
+\emph{Duke Math. J.} \textbf{167} (2018), 2417--2455.
+\doi{10.1215/00127094-2018-0018}. \arxiv{1603.09684v6}.
+
+\bibitem{products} janahesse580,
+Translative packings of Cartesian powers and joint energies of products of balls,
+in \emph{Cartesian powers of convex bodies and product interaction energies}, v1.0.0 (2026). \doi{10.5281/zenodo.25693508}.
+
+\bibitem{mos} E. Mossel, K. Oleszkiewicz and A. Sen, On reverse hypercontractivity,
+\emph{Geom. Funct. Anal.} \textbf{23} (2013), 1062--1097.
+\doi{10.1007/s00039-013-0229-4}. \arxiv{1108.1210v5}.
+
+\bibitem{ms} T. S. Motzkin and E. G. Straus, Maxima for graphs and a new proof of a theorem of Tur\'an,
+\emph{Canad. J. Math.} \textbf{17} (1965), 533--540.
+\doi{10.4153/CJM-1965-053-6}.
+
+\bibitem{sal} A. Salmon, The rate of the Delsarte bound for binary codes and spheres, preprint (2026). \arxiv{2610.21263}.
+
+\bibitem{zub} N. Zubrilina, Beyond Cohn--Elkies, preprint (2026). \arxiv{2612.31342v1}.
+
+\end{thebibliography}
+
+\end{document}

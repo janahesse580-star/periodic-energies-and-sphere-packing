@@ -1,0 +1,707 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Reversible walks and entropy at near-optimal periodic configurations},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Reversible walks at periodic pressure maximizers}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{tr}
+\newcommand{\trn}[1]{\left\|#1\right\|_{\rm tr}}
+\newcommand{\op}[1]{\left\|#1\right\|_{\rm op}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\spec}{\mathcal E}
+\newcommand{\Id}{I_n}
+\newcommand{\rs}{\mathsf r}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\cQ}{\mathcal Q}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Reversible walks and entropy at\\near-optimal periodic configurations\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+In dimension $n$ we represent the normalized logarithm of the sphere packing intensity by a weighted sum of conditional entropies of reversible transitions on periodic point sets, with error $O((\log n/n)^{1/3})$. There is a second representation for a rescaled difference between the packing logarithm and a hypersingular Riesz pressure at powers $nP$ with $2\le P=o(n)$. We select finitely many exponents, weights and target entropies before taking large period cells. For each exponent, every subset of at least a prescribed polynomial fraction of a pressure maximizer admits its own transition kernel. This kernel simultaneously controls entropy, drift, a local lower bound on a directional matrix and a global isotropy error. The proof combines a finite pressure envelope, truncated random perturbations, edge capacities and a minimax argument. After a change of conductances the actual lifted displacement has an approximately isotropic second moment for a growing range of path lengths. We also give a formulation in terms of all neighbor ranks. The comparisons are within each dimension and give no convergence theorem across dimensions.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+A periodic point set has two descriptions relevant to packing. One counts centers and imposes a minimum distance. The other allows a range of distances and assigns a large weight to short edges. A missing step in passing from a scalar energy to geometric information is to find \emph{one} assignment of transition probabilities for which many useful constraints hold together. Discarding even a small proportion of the labels can destroy stationarity equations for the original configuration. In this paper the transition can be selected after an arbitrary thinning of the label set, even if the retained proportion tends polynomially to zero.
+
+The selection is made for a finite family of hypersingular powers obtained from the pressure in the original dimension. On a typical row the entropy of the marked step per dimension approximates a prescribed number, the drift of an inverse-square reweighting is small, and the direction matrix admits a lower comparison in summed negative eigenvalues. The same kernel gives a global isotropy estimate. Integrating the target numbers represents a packing quantity by these entropies. The lifted increments have additional path estimates. We do not pass from a path entropy to the entropy of its endpoint.
+
+\subsection{Notation and the two target quantities}
+
+Let $V_n$ be the volume of the Euclidean unit ball in $\R^n$. Let $\rho_n$ be the supremal upper center intensity of sets at mutual distance at least one. We take the supremum over translates of a ball window and then the limit superior as its radius tends to infinity. For the optimal packing density $\Delta_n$,
+\[
+ \gamma_n=\frac1n\log(\rho_n V_n)=\frac1n\log(2^n\Delta_n),
+ \qquad -\frac{\log_2\Delta_n}{n}=1-\gamma_n/\log 2.
+\]
+Unless the base is shown, logarithms are natural. For a periodic configuration $X$ with $M$ labels in a cubic cell of side $L$, write
+\begin{align}
+ t_X&=MV_n/L^n,\qquad b_X=n^{-1}\log t_X,\nonumber\\
+ E(X;p)&=\frac1M\sum_{i,j=1}^M\sum_{z\in\Z^n}' |x_i-x_j+Lz|^{-np}
+ \qquad(p>1).\label{eq:energy}
+\end{align}
+This is an ordered sum with only $i=j,z=0$ excluded. Points are distinct on the quotient. There is no initial separation constraint in the energy problem. Use
+\begin{align}
+ E_n(p)&=\inf_{t_X=1} E(X;p),\qquad B_n(p)=-\frac{\log E_n(p)}{np},\nonumber\\
+ G_n(p)&=B_n(p)-\frac1n\left[\log(1+1/p)+p^{-1}\log((p+1)/2)\right].\label{eq:G}
+\end{align}
+We will show that the supremum of $t_X(1-E(X;p)/2)$ is $\exp(nG_n(p))$. By a \emph{cell maximizer} at $p$ we mean a configuration maximizing this latter objective at a fixed sufficiently large $L$ and having minimum distance at least one, including across cells. Such configurations exist. It is this pressure objective that is near its optimum as the period grows.
+
+There are two regimes. Write $N=n/P$ in both.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Parameter & Quantity represented\\
+\midrule
+A & $P=1$ & $d=\gamma_n$\\
+B & $2\le P=P_n=o(n)$ & $d=P(\gamma_n-G_n(P))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In regime A no pressure is evaluated at the singular parameter $p=1$. We work throughout with $N\to\infty$. Set
+\begin{equation}\label{eq:mesh}
+ K=\left\lceil (N/\log N)^{1/3}\right\rceil,\qquad \lambda=1/K .
+\end{equation}
+
+\subsection{Steps with marks}
+
+A transition on retained labels has active steps $e=(i,j,z)$, including the image index $z$, and one possible holding symbol at each label. Write
+\begin{equation}\label{eq:marks}
+ V_e=x_i-x_j+Lz,\quad r=|V_e|,\quad u=V_e/r,\quad
+ \xi=V_e/r^2,\quad Y=p\log r .
+\end{equation}
+This is the negative of the lifted forward displacement to $x_j-Lz$. We use this sign throughout, so reverse steps $(j,i,-z)$ have opposite vectors. At a hold put $V_e,u,\xi,Y$ and all active-step matrix observables equal to zero. Write $T(e\mid i)$ for the probability given the initial label. We require equal probabilities on reverse steps, implying reversibility for the uniform label law. Conditional expectation is denoted by $\E_i$, and $\E_T$ includes a uniform starting label. Entropies $\HH$ count all marks separately and include the hold. Denote by $A_-$ the positive semidefinite matrix obtained from a symmetric matrix by replacing each eigenvalue $a$ by $\max(-a,0)$. The trace norm $\trn A$ is the sum of singular values.
+
+\begin{theorem}[Simultaneous selection]\label{thm:select}
+In either regime, for all sufficiently large $N$, one can choose at most $2K^4$ exponents $1<p_j\le P/\lambda$, nonnegative weights $w_j$ and numbers $0\le h_j\le 1/2+C\lambda$, with $p_j\ge P$ in regime B, so that
+\begin{equation}\label{eq:representation}
+ 1-14\lambda\le\sum_j w_j\le1,\qquad
+ \left|d-\sum_j w_j h_j\right|\le C\lambda .
+\end{equation}
+Fix any $D>0$ and take $N$ sufficiently large depending on $D$. For each positive weight write $p=p_j$, $h=h_j$, $v=1-1/p$. For every sufficiently large period and every cell maximizer at $p$, retain any subset $S$ of at least $N^{-D}$ times the original number of labels. There exists a transition $T$ on $S$ as above such that
+\begin{align}
+ 0\le Y\le\tfrac12+C\lambda,\qquad
+ T(e\mid i)&\le e^{C n\lambda}r^{-np}\quad\text{on active steps},\label{eq:cap}\\
+ \Prob_T(\text{hold})&\le 2N^{-6},\qquad
+ \trn{\E_T uu^\top-\Id/n}\le C\lambda .\label{eq:global}
+\end{align}
+At all but a fraction $4N^{-3}$ of the retained labels we have both bounds below.
+\begin{align}
+ |\E_iY-h|+\left|\frac{\HH(T(\cdot\mid i))}n-h\right|
+           +|\E_i\xi|&\le C\lambda,\label{eq:row}\\
+ \Tr\big(W_i-s_i\Id/(np)\big)_-&\le C\lambda,
+ \quad W_i=\E_i[uu^\top/r^2],\quad s_i=\Tr W_i .\label{eq:local}
+\end{align}
+In addition
+\begin{equation}\label{eq:intensity}
+ 0\le p(\gamma_n-b_S)\le\log3+O_D(\lambda^2),
+\end{equation}
+where $b_S$ uses the retained number of labels in the same cell.
+\end{theorem}
+
+The choices in \eqref{eq:representation} precede the periods, maximizers and subsets. The transition is selected separately for each subset. Constants in the representation are absolute. In the subset estimates and their consequences they may depend on fixed $D$, uniformly over dimensions, admissible $P$, active parameters, periods above their thresholds and subsets. A period threshold may depend on the dimension and parameters. In regime B with $P\to\infty$ the retained inputs are near optimal for hard packing on the scale of $b_S$ by \eqref{eq:intensity}.
+
+\begin{corollary}[Entropy representation]\label{cor:entropy}
+For any of these choices of periods, maximizers and subsets,
+\[
+ \left|d-\sum_j w_j\,\frac{\HH_{T_j}(\text{step}\mid\text{label})}{n}\right|
+       \le C_D\lambda .
+\]
+The operators $T_j$ are selected as in Theorem~\ref{thm:select}.
+\end{corollary}
+The proof uses an upper entropy estimate on every row, including the exceptional ones. We give it in Section~\ref{sec:minimax}.
+
+\begin{theorem}[Paths]\label{thm:path}
+For a step drawn from $T$, let $Z=-n^{-1}\log T(e\mid i)$. For a stationary path of length $k$, let bars denote averages of the indicated observables. Then
+\begin{equation}\label{eq:path}
+ \E_T\left(|\overline Z_k-h|+|\overline Y_k-h|\right)
+       \le C_D(\lambda+k^{-1/2}).
+\end{equation}
+Change each active probability to $T'(e\mid i)=T(e\mid i)/r^2$ and put the remaining mass on the hold. This is again reversible with uniform stationary law. For $S_k$ the sum of its actual lifted vectors $V_e$,
+\begin{equation}\label{eq:cov}
+ \trn{k^{-1}\E_{T'} S_k S_k^\top-\Id/n}
+       \le C_D(\lambda+k\lambda^2).
+\end{equation}
+The analogue of \eqref{eq:path} for $T'$ holds for $Y'=r^2Y$ and $Z'=-r^2\log T'(e\mid i)/n$ on active steps, both zero at a hold.
+\end{theorem}
+
+In particular the matrix error tends to zero if $k=o((N/\log N)^{2/3})$. This is an absolute trace norm estimate and does not yield a relative $o(1)$ error in each direction. The $T'$ information observable is weighted. Section~\ref{sec:path} also computes its ordinary entropy rate.
+
+\subsection{Previous work and outline}
+
+We use preprint numbering when a preprint is linked. The fixed-dimensional normalization for hypersingular minimal energy is classical. See Hardin and Saff \cite[Theorems 2.1 and 2.4]{hs} and Hardin, Michaels and Saff \cite[Theorem 1.4 and Proposition 1.5]{hms}. For separation estimates see \cite[Proposition 3.1 and Corollary 3.2]{hrsv}. The entropy of a marked transition here has a different meaning from the specific entropy of a point process as in the Riesz gas setting of \cite[Theorem 1.1 and Proposition 1.5]{hlss}.
+
+Lattice deformations and independent label motions are natural variations for periodic configurations. See Coulangeon and Sch\"urmann \cite{cs,err,cs2}, especially \cite[Theorem 4.3]{cs2} for balanced shells and a weighted design condition for criticality at all Gaussian parameters. We do not use a Hessian conclusion from \cite{cs}. The present result selects transitions on possibly severe thinnings using an energy comparison with a nearby power. Neither arbitrary thinnings nor all these simultaneous constraints are supplied by the stationarity equations for the original point set. For reversible walks and Markov type see \cite[Definition 1.1 and Theorem 1.2]{npss}. Our displacement may depend on the image mark as well as the label pair.
+
+The proof has four main steps. A count comparison uniform over trial configurations gives an average tail bound. A finite envelope of the pressure gives parameters for which nearby powers can be tested in both directions. A random displacement, a deterministic field and a common volume-preserving linear map give capacity on suitable short edges in every large group. Finally a minimax argument and a fractional matching produce all the row and global estimates with one transition. We close with a variational statement about every neighbor rank.
+
+\section{Periodic pressure and intensity}
+
+We give the spatial comparisons used below to make the order of the limits explicit. In this section a large-period limit is always taken with $n,p$ fixed.
+
+\subsection{Periodic approximation}
+
+The identity defining $\gamma_n$ follows by bounding the union in a window from inside and outside by the balls with centers in windows decreased and increased by $1/2$ in radius. If $M(L)$ is the maximum count in a half-open cube of side $L$ at minimum distance one, then
+\[
+ M(L)/(L+1)^n\le\rho_n\le M(L)/L^n.
+\]
+For the lower estimate repeat a cube with unit gaps. For the upper estimate cover a ball window by the cubes meeting it in a fixed grid. The union lies inside a ball with radius increased by $\sqrt n L$. Thus cubic periodic sets approximate the unrestricted supremum. A maximal separated set on a large cubic torus covers by balls of radius one, and disjoint balls of radius $1/2$ give the other volume inequality. Hence $0\le\gamma_n\le\log 2$.
+
+At any positive intensity similarity scaling gives
+\begin{equation}\label{eq:lowerE}
+ E(X;p)\ge t_X^p E_n(p).
+\end{equation}
+In fact the infimum at fixed $t_X$ is precisely the right side. The same lower bound holds for a general full-rank period lattice, replacing $L^n$ by its covolume. To see this, fix the configuration and intersect with a cube of side $R\to\infty$. The number of points divided by $R^n$ tends to the original intensity. The mean energy per point using just the points of the cube is at most the original mean plus $o(1)$, since one may retain all neighbors in bounding each row from above and the proportion of boundary cells tends to zero. Each full row is finite by $p>1$, with finitely many types. Repeat the selected cube using period $R+R^\theta$ with $1/p<\theta<1$. The added image energy per point is at most
+\[
+ O(R^n) R^{-np\theta}\sum_{z\in\Z^n\setminus\{0\}}\|z\|_\infty^{-np}=o(1),
+\]
+since the distance to the copy indexed by $z$ is at least $R^\theta\|z\|_\infty$. Intensity tends to the original value, proving the extension.
+
+\begin{lemma}\label{lem:pressure}
+For $p>1$, $0<E_n(p)<\infty$, $G_n(p)$ is nondecreasing and
+\begin{align}
+ E(X;p)&\ge \exp(np(b_X-B_n(p))),\label{eq:test}\\
+ \sup_X t_X(1-E(X;p)/2)&=\exp(nG_n(p))\le\exp(n\gamma_n).\label{eq:pressure}
+\end{align}
+At fixed sufficiently large $L$ there exists a cell maximizer. All such maximizers satisfy
+\begin{align}
+ b_X&=B_n(p)-\frac{\log((p+1)/2)}{np}+o_{L\to\infty}(1),
+ & E(X;p)&\longrightarrow \frac2{p+1},\label{eq:opt}\\
+ \sum_{j,z}'|x_i-x_j+Lz|^{-np}&\le 1+\tfrac12\sum_{z\ne0}|Lz|^{-np}
+ &&\text{for each }i.\label{eq:rows}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the maximization include the empty trial of value zero. A single sufficiently sparse cubic lattice gives positive value. If a difference has length below one, deleting a participating label does not lower the objective. Indeed in units of $V_n/L^n$ the loss of one is compensated by the removed pair weight, counted in the two orders with a factor $1/2$. Use $L>1$ to ensure different labels, replacing a small period by an integer multiple when necessary. Passing to a larger cell of the same configuration does not change the objective, by reindexing. A finite sequence of deletions shows that we may restrict to separated configurations. This proves the upper bound in \eqref{eq:pressure} as well as monotonicity of the supremum in $p$. At fixed large $L$ separation bounds the possible numbers of labels, and each resulting feasible set is compact on the torus. Continuity follows from uniform summability of the period tails. Thus the maximum is attained, and is also a maximum against unrestricted competitors in that cell. Deleting one label now cannot increase the objective, giving \eqref{eq:rows}. In this calculation nonzero images of the deleted label paired with itself contribute with the factor $1/2$.
+
+A lattice trial gives finiteness of $E_n(p)$. By \eqref{eq:lowerE}, optimizing over the intensity gives the supremum of $t-E_n(p)t^{1+p}/2$ over $t>0$. Finiteness of that supremum forces $E_n(p)>0$. Its unique maximizer is
+$t=\exp(nB_n(p))(2/(p+1))^{1/p}$, giving \eqref{eq:pressure} and the asserted monotonicity. Inequality \eqref{eq:test} is \eqref{eq:lowerE} in logarithmic coordinates.
+
+As $L$ increases, fixed-cell maxima converge to the supremum over all cells. Given any fixed cubic trial, take the largest integer multiple of its period not exceeding $L$, then slightly dilate it to side $L$. Its intensity and energy approach the original values. Since $t-E_n(p)t^{1+p}/2$ is strictly maximized in the interior, tends to zero at zero and tends to $-\infty$ at infinity, all maximizing intensities converge to the same value. The convergence of the objectives gives the energy limit.
+\end{proof}
+
+\begin{lemma}\label{lem:rough}
+For every $p>1$,
+\begin{align}
+ 0\le p(\gamma_n-G_n(p))&\le\log3+
+ \frac{\log(p/(p-1))+p\log(1+1/p)+\log((p+1)/2)}n ,\label{eq:gap}\\
+ E_n(p)&\le 2^{p+1}/(p-1).\label{eq:insert}
+\end{align}
+\end{lemma}
+\begin{proof}
+By comparing disjoint balls of radius $1/2$ to a ball of radius $R+1/2$, a separated set has at most $(3R)^n$ points within radius $R\ge1$ of any center. Integrating the count against $npR^{-np-1}$ from one to infinity gives row energy at most $3^n p/(p-1)$. Apply \eqref{eq:test} to separated trials with $b_X\to\gamma_n$, and use \eqref{eq:G} and \eqref{eq:pressure}.
+
+For \eqref{eq:insert} take a growing cube with $L^n=M V_n$. Insert the $M$ labels successively, excluding the balls of radius $2^{-1/n}$ around all previously inserted points modulo periods. At least half the cell remains. The average sum of weights to old labels from a new point uniform on this region, including all old images, is at most
+\[
+ 2 V_n^{-1}\int_{|x|\ge2^{-1/n}}|x|^{-np}\,dx=2^p/(p-1).
+\]
+This follows by unfolding one old label at a time. Select a point attaining at most the mean, count both orders, and let $M\to\infty$ to remove the self-image contribution.
+\end{proof}
+
+From now on the periods are taken sufficiently large for \eqref{eq:rows} to have right side at most two and for the absolute error in the intensity formula \eqref{eq:opt} to be at most $1/(np)$. There are only finitely many selected powers at each $n$. We may also require $L>10$.
+
+\section{A uniform tail estimate on subsets}\label{sec:tail}
+
+For a finite nonempty periodic cloud let $A(R)$ be the average over starting labels of the number of points within distance $R$, now \emph{including} the self point and every periodic image. Distances are counted with multiplicities. Use the Stieltjes measure $dA$ on $[0,\infty)$, including its atom at zero. Put
+\begin{equation}\label{eq:count}
+ Q_p=\int\min(1,r^{-np})\,dA(r),\quad v_p=1-1/p,\quad
+ c(p)=\frac1{n v_p}\log\sup_{X,R\ge1}\frac{A(R)}{R^n Q_p}.
+\end{equation}
+Here $X$ ranges over all such clouds, with no separation requirement, and $n$ is suppressed in $c(p)$. Very sparse lattices at $R=1$ show $c(p)\ge0$.
+
+\begin{lemma}\label{lem:c}
+For $1<s<p$,
+\[
+ c(p)\le\frac{\log p}{2v_p},\qquad
+ c(p)\le c(s)+\frac{\log(1+p/(p-s)+s/(s-1))}{n v_s}.
+\]
+Consequently for $p\ge1+\lambda$,
+$c(p)\le1/2+C\lambda$ uniformly in $p$.
+\end{lemma}
+\begin{proof}
+The quantity
+$a^{n/2}\int\exp(-na r^2/2)\,dA$
+is nondecreasing for $a>0$. Indeed the Fourier series of the periodized Gaussian has, after multiplication by $a^{n/2}$, coefficients given by a positive constant independent of $a$ times $\exp(-2\pi^2|\xi|^2/(na))$ in the convention with Fourier phase $-2\pi i x\cdot\xi$. Summation over pairs contributes squared moduli of exponential sums. For $a=p/e$ the unmultiplied integral is at most $Q_p$, since $r^{np}\exp(-np r^2/(2e))\le1$. For $R\ge\sqrt{e/p}$ compare at $1/R^2$ and $p/e$ and use the lower bound $e^{-n/2}$ inside the radius $R$. This gives
+$A(R)\le R^n p^{n/2} Q_p$.
+For $1\le R<\sqrt{e/p}$ one has $A(R)\le R^{np} Q_p$, which gives the same estimate since $(p-1)(1-\log p)\le\log p$ by $p-1\le p\log p$. This proves the first bound.
+
+Write $c=c(p)$, $H=\exp(c/p)$, $b=\exp(c/p-c/s)\le1$. Scale lengths by $1/b$. The resulting $Q_s$ is
+\[
+ ns\,b^{ns}\int_b^\infty A(r) r^{-ns-1}\,dr.
+\]
+Use successively the bounds $Q_p$ on $[b,1]$, $Q_p r^{np}$ on $[1,H]$ and $Q_p e^{nv_pc}r^n$ on $[H,\infty)$. After division by $Q_p$ the first contribution is at most one, the second at most $s/(p-s)$ by $b^{ns}H^{n(p-s)}=1$, and the third at most $s/(s-1)$ by $b^{ns}e^{nv_pc}H^{-n(s-1)}=1$. Applying the definition of $c(s)$ at $R/b$ gives
+\[
+ \frac{A(R)}{R^n Q_p}\le b^{-n}e^{nv_sc(s)}\left(1+\frac{p}{p-s}+\frac{s}{s-1}\right).
+\]
+Take the supremum and use $v_p+\log(b)/c=v_s$ for $c>0$. The case $c=0$ is immediate. Finally take $s=1+\lambda/2$ and apply the first estimate at $s$. The added error is $O(\log(1/\lambda)/(n\lambda))=O(\lambda^2)$ since $n\ge N$ and $\lambda^3\asymp\log N/N$.
+\end{proof}
+
+As $R\to\infty$ at fixed cloud, $A(R)/R^n\to t_X$ by periodicity. At a cell maximizer and on any nonempty retained subset of its labels we have $Q_p\le3$ by \eqref{eq:rows} and separation. In particular taking large periods in the bound for $t_X$ gives
+\begin{equation}\label{eq:Gupper}
+ G_n(p)\le v_p c(p)+(\log3)/n.
+\end{equation}
+Indeed $G_n(p)$ is the limit of $b_X$ less $\log(1+1/p)/n$. For the counting measure of any such subset we also have, for $q>1$ and $T_0>0$,
+\begin{equation}\label{eq:tail}
+ \int_{p\log r>T_0} r^{-nq}\,dA(r)
+   \le\frac{3q}{q-1}\exp\{n[v_pc(p)-(q-1)T_0/p]\}.
+\end{equation}
+Integrate $nq r^{-nq-1} A(r)$ starting at $\exp(T_0/p)$, using \eqref{eq:count} for the same subset. This is an average over its labels. The individual row estimate we use is only \eqref{eq:rows}.
+
+\section{A finite envelope and two-sided tests}
+
+\subsection{The active parameters}
+
+Write $p(z)=P/(1-z)$. Use the following grid of multiples of $\eta=\lambda^4$, including the endpoints of the grid interval. We also specify an interval $I$ and a function $F$ defined on the whole grid interval.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Grid interval & $I$ & $F(z)$\\
+\midrule
+A & $[\lambda,1-\lambda]$ & $[2\lambda,1-12\lambda]$ & $G_n(p(z))$\\
+B & $[-\lambda,1-\lambda]$ & $[0,1-12\lambda]$ & $P(G_n(p(z))-G_n(P))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The function is nondecreasing and $F\le d$. Define
+\begin{equation}\label{eq:envelope}
+ U(x)=\max_{z\text{ on grid}}\{F(z)-(z-x)^2/(2\lambda)\},\qquad x\in I .
+\end{equation}
+Denote the endpoints of $I$ by $x_-,x_+$. In both regimes \eqref{eq:gap} gives
+\[
+ 0\le d-F(x_+)\le 12\lambda\log3+O((\log n)/n).
+\]
+In using this bound $p(x_+)\le PK\le n$ for large $N$. Thus $U(x_+)=d+O(\lambda)$. No $z\ge1-5\lambda$ can be active even at $x_+$, where it pays a penalty of at least $49\lambda/2$. Its comparison to the branch $z=x_+$ only worsens to the left. In B, any negative grid point loses to $z=0$. In A, every active $z$ satisfies $z\ge x_- -\eta/2$ by comparison with the next grid point and monotonicity.
+
+We claim $U(x_-)=O(\lambda)$. In A use \eqref{eq:Gupper} and Lemma~\ref{lem:c} to obtain $F(z)\le z(1/2+C\lambda)+(\log3)/n$. Completing the square gives the upper bound and \eqref{eq:insert} gives $F(2\lambda)\ge-O((\log n)/n)$. In B we have $U(0)\ge0$. For $0\le z\le1/4$, use a cell maximizer at $p=p(z)$ to test the energy at $P$. At $p\log r\le4$ use $r^{-nP}\le r^{-np}e^{4nz}$ and \eqref{eq:rows}. Integrating the crude count $(3r)^n$ beyond this range bounds the rest by
+\[
+ 2\cdot 3^n e^{-4n(P-1)/p},
+\]
+exponentially small since $(P-1)/p\ge3/8$. From \eqref{eq:test} at $P$ and $b_X\to G_n(p)+\log(1+1/p)/n$ we get
+$F(z)\le4z+O((\log n)/n)$ using $P(B_n(P)-G_n(P))=O((\log n)/n)$. The remaining $z>1/4$ are suppressed at $x=0$ by the quadratic penalty since $d=O(1)$ by \eqref{eq:gap}. Hence $U(0)\le8\lambda+O((\log n)/n)$.
+
+Removing the common quadratic in $x$ leaves affine functions with distinct slopes. The set on which a given branch is active is therefore an interval, a point or empty. Index the positive-length cells $J_j$ by their grid points $z_j$. Put
+\begin{equation}\label{eq:targets}
+ p_j=p(z_j),\quad w_j=|J_j|,\quad
+ h_j=\max\left(0,\frac1{|J_j|}\int_{J_j}\frac{z_j-x}{\lambda}\,dx\right).
+\end{equation}
+There are at most $2K^4$ such cells. At interior points of a cell,
+$U'(x)=(z_j-x)/\lambda\ge-\eta/(2\lambda)$ by comparison with the right neighbor. Thus replacing the mean slope by its positive part costs at most $\lambda^3/2$. Since $U$ is piecewise smooth and continuous, integrating the slopes proves \eqref{eq:representation}.
+
+\subsection{A nearby exponent on either side}
+
+If $|z'-z_j|\le2\lambda^2$, the preceding endpoint exclusions leave room inside the grid interval. For $z'$ on the grid the active-branch comparison averaged over $J_j$ gives
+\[
+ F(z')-F(z_j)\le (z'-z_j) h_j+(z'-z_j)^2/(2\lambda)
+                         +|z'-z_j|\lambda^3/2.
+\]
+For general $z'$ round to the next grid point on the right and use monotonicity. The additional error in the linear term is at most $\eta/\lambda$ by the crude bound $h_j\le1/\lambda$. In these neighborhoods $p(z')\ge P/2$ and $p(z')\le n$. Therefore
+\[
+ P|B_n(p(z'))-G_n(p(z'))|=O((\log n)/n)=O(\lambda^3),
+\]
+where $\log n=\log P+\log N\le C P\log N$. Together this gives
+\begin{equation}\label{eq:support}
+ P(B_n(p(z'))-B_n(p_j))\le (z'-z_j)h_j+O(\lambda^3).
+\end{equation}
+
+Fix such a cell. Abbreviate $p=p_j$, $h=h_j$, $v=1-1/p$ and set
+\begin{equation}\label{eq:step}
+ \delta=(p/P)\lambda^2,\qquad q=p(1+\delta a),\qquad |a|\le1 .
+\end{equation}
+Then $\lambda^2\le\delta\le\lambda$ and $\delta/v\le C\lambda$. Indeed in B, $v\ge1/2$, and in A, $v=z_j$ and $\delta/v=\lambda^2/(z_j(1-z_j))$. In particular $q>1$. At $z'=1-P/q$ one has $z'-z_j=P\delta a/q$, of magnitude at most $2\lambda^2$. Consequently \eqref{eq:support} implies
+\begin{equation}\label{eq:twosided}
+ q(B_n(q)-B_n(p))\le\delta a h+O(\delta\lambda).
+\end{equation}
+
+\begin{lemma}\label{lem:trunc}
+For any fixed $L_0>0$, one can choose $C_*$ so that with $T_0=1/2+C_*\lambda$, on every nonempty subset of a cell maximizer
+\begin{equation}\label{eq:trunc}
+ \int_{Y>T_0} r^{-nq}\,dA(r)\le e^{-L_0 n\lambda v}
+\end{equation}
+for all the powers in \eqref{eq:step}. Also $h\le1/2+C\lambda$ with an absolute constant, independent of $L_0$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:tail} the exponent divided by $n$ there is $vc(p)-(v+\delta a)T_0$. Use Lemma~\ref{lem:c}, $\delta\le C\lambda v$, $q/(q-1)\le C/\lambda$ and $n\lambda v\ge c n\lambda^2\gg\log(1/\lambda)$. Increasing $C_*$ proves the first assertion.
+
+Use a fixed $L_0=1$ and $a=-1$ in the full maximizing cell. Short edges have row sum at $q$ at most $2e^{n\delta T_0}$ by \eqref{eq:rows}. Adding the average tail gives $E(X;q)\le3e^{n\delta T_0}$. On the other hand,
+\[
+ n^{-1}\log E(X;q)\ge q(b_X-B_n(p))+\delta h-O(\delta\lambda)
+\]
+by \eqref{eq:test} and \eqref{eq:twosided}. Here $q|b_X-B_n(p)|=O((\log n)/n)=O(\delta\lambda)$ by \eqref{eq:opt}. Hence $h\le T_0+O(\lambda)$ as claimed.
+\end{proof}
+
+For later use, let $S$ be the retained subset and let $H\subseteq S$ be any group of size at least $N^{-10}|S|$. With $b_H$ defined in the original period, \eqref{eq:opt} implies
+\begin{equation}\label{eq:thinned}
+ q|b_H-B_n(p)|\le C_D(p\log N+\log n)/n=O_D(\delta\lambda).
+\end{equation}
+The loss from deleting labels is at most $(D+10)\log N/n$ in $b_H$, and $\delta\lambda=(p/P)\lambda^3\asymp p\log N/n$. Keeping $\log N$ here matters when $P$ is large. Finally \eqref{eq:gap}, \eqref{eq:opt} and $p\le P/\lambda$ give \eqref{eq:intensity}, since $p\log N/n=O(\lambda^2)$ and the retained set is separated.
+
+\section{Perturbing a group of labels}
+
+We establish a capacity estimate for short edges. It is uniform in scalar, vector and matrix fields that will be chosen by duality. Throughout this section, $\delta,p,h,v$ refer to one of the active parameters. On $S$ assign fields
+\[
+ |a_i|\le1,\qquad |\bb_i|\le1,\qquad 0\preceq D_i\preceq\Id .
+\]
+Also choose one symmetric $A$ with $\op A\le1$ and set $A_0=A-(\Tr A)\Id/n$. On a directed edge $e=(i,j,z)$ use the marks in \eqref{eq:marks}, put $D_e=D_i+D_j$, and define the reversal-invariant cost
+\begin{align}
+ \phi_e={}&\tfrac12(a_i+a_j)(Y-h)+\tfrac12(\bb_i-\bb_j)\cdot\xi
+        + u^\top A_0 u \nonumber\\
+ &+\frac1{2r^2}\left[\frac{\Tr D_e}{np}-u^\top D_e u\right].\label{eq:price}
+\end{align}
+
+\begin{lemma}[Short-edge mass]\label{lem:capacity}
+Let $H\subseteq S$, $|H|\ge N^{-10}|S|$. Suppose that on $H$ we have $|a_i-a|\le\lambda^2$ for some $a\in[-1,1]$. There are constants $C_*,C_1,C_2>0$ depending at most on $D$ such that with $T_0=1/2+C_*\lambda$,
+\begin{equation}\label{eq:capacity}
+ \sum_{\substack{e=(i,j,z),\ i,j\in H\\ Y\le T_0,\ \phi_e\le C_1\lambda}}'
+              e^{-nY}\ge |H|e^{-C_2 n\lambda}.
+\end{equation}
+Here zero self-edges are omitted and the sum is directed.
+\end{lemma}
+
+\begin{proof}
+\emph{The comparison from below.}
+Take $q$ from \eqref{eq:step} with this $a$ and put $\tau=\delta/q$. Deform the points and period matrix of $H$ to
+\[
+ x_i^*=e^{\tau A_0}(x_i+\tau\bb_i/2)+Z_i,\qquad
+ \Lambda^*=e^{\tau A_0}L\Id,\qquad
+ Z_i=\frac{\sqrt\delta}{q\sqrt n}D_i^{1/2}g_i,
+\]
+where each $g_i$ is drawn independently from a standard Gaussian conditioned on $|g_i|\le2\sqrt n$. All images of the same label use the same $Z_i$. The period volume is preserved by tracelessness. Since $r\ge1$, the relative change of every edge length is $O(\delta/q+\sqrt\delta/q)=o(1)$ and there are no collisions. For each realization the deformed configuration satisfies
+\begin{equation}\label{eq:trial}
+ E(H^*;q)\ge\exp[-n\delta(a h+C_0\lambda)]
+\end{equation}
+by \eqref{eq:test} for general period lattices, \eqref{eq:twosided} and \eqref{eq:thinned}, for a constant $C_0$ depending at most on $D$.
+
+\emph{Local expansion.}
+Let $i\ne j$, $V=V_e$, $V_0=e^{\tau A_0}(V+\tau(\bb_i-\bb_j)/2)$ and $Z=Z_i-Z_j$. With $H_r=(\Id-2uu^\top)/r^2$,
+\begin{align}
+ q\log|V_0|&=Y+\delta[aY+\tfrac12(\bb_i-\bb_j)\cdot\xi
+                          +u^\top A_0u]+O(\delta\lambda),\label{eq:lin}\\
+ q\log|V_0+Z|&=q\log|V_0|+q\xi\cdot Z+\tfrac q2 Z^\top H_r Z
+                          +O(\delta\lambda).\label{eq:quad}
+\end{align}
+Indeed $\op{A_0}\le2$, $|V_0-V|/r=O(\delta/q)$, $|Z|/r=O(\sqrt\delta/q)$ and $\sqrt\delta/q=O(\lambda)$ by \eqref{eq:step}. The first three derivatives of $\log|x|$ have dimension-independent operator bounds on $1/2\le|x|\le2$, by differentiating the gradient $x/|x|^2$. Apply this after scaling by $r$. The deterministic remainder costs $O(\delta^2/q)$. Replacing the gradient at $V_0$ by that at $V$ costs $O(\delta^{3/2}/q)$ and the Hessian replacement and third-order terms cost $O(\delta^2/q^2+\delta^{3/2}/q^2)$.
+
+\emph{Integrating the quadratic exponential.}
+Each Gaussian truncation has probability at least $3/4$ by the second moment. After \eqref{eq:quad} we may upper bound the expectation of the positive quadratic exponential by $16/9$ times its unrestricted Gaussian expectation. The order of these operations is essential. Integrating the singular power directly against unrestricted noise could give infinity.
+
+Write $D'=D_e$ and $B=(\delta/q)(D')^{1/2}H_r(D')^{1/2}$, so $\op B\le2\delta/q<1/2$ eventually. Under the unrestricted law, $Z$ has the distribution of $\sqrt\delta(D')^{1/2}g/(q\sqrt n)$ for standard $g$. Completing the square in $g$ gives
+\begin{align}
+ &\frac1n\log\E_{\rm Gauss}\exp\{-nq\xi\cdot Z-nq Z^\top H_r Z/2\}\nonumber\\
+ &\qquad=-\frac{\log\det(\Id+B)}{2n}
+    +\frac\delta2\,\xi^\top(D')^{1/2}(\Id+B)^{-1}(D')^{1/2}\xi\nonumber\\
+ &\qquad=-\frac{\delta}{2r^2}
+       \left[\frac{\Tr D'}{np}-u^\top D'u\right]+O(\delta\lambda).
+       \label{eq:gauss}
+\end{align}
+This calculation includes singular $D'$. Expanding the logarithm of the determinant and the inverse costs $O((\delta/q)^2+\delta^2/q)$ after normalization. The trace has an extra contribution $\delta u^\top D'u/(nqr^2)$, and $|1/q-1/p|\le2\delta/p$. These errors and the log of the truncation factor divided by $n$ fit the indicated remainder because $n\delta\lambda\gtrsim\log N$.
+
+\emph{Removing the tail and expensive edges.}
+Uniformly in $r$, the expected deformed $q$ weight is at most $r^{-nq}e^{C n\delta}$ by \eqref{eq:lin}--\eqref{eq:gauss}. Here $Y+\delta aY=q\log r$ is kept intact. Nonzero self-images have no random difference, satisfy the same estimate by the deterministic deformation and lie in the tail for large $L$. Lemma~\ref{lem:trunc} first gives $h\le1$ for large $N$. Now choose $L_0$ and then $C_*$ in that lemma large enough to make the mean contribution from $Y>T_0$ less than one quarter of the right side of \eqref{eq:trial}. This is possible since $\delta\le C\lambda v$ and $n\lambda v\to\infty$.
+
+On the remaining edges $Y$ is bounded, so replacing $a(Y-h)$ by $(a_i+a_j)(Y-h)/2$ costs $O(\lambda^2)$. The expected deformed weight is at most
+\[
+ e^{-nY}\exp[-n\delta(a h+\phi_e-C'\lambda)] .
+\]
+For $\phi_e>C_1\lambda$, the sum divided by $|H|$ is bounded by $2\exp[-n\delta(a h+(C_1-C')\lambda)]$ by \eqref{eq:rows}. For $C_1>C'+C_0+1$ it is less than a quarter of \eqref{eq:trial} eventually. All sums and expectations can be interchanged by nonnegativity. The remaining contribution is at least half of \eqref{eq:trial}. Each such expected weight is at most $e^{C n\lambda}e^{-nY}$ since $\phi_e$ is bounded and $\delta\le\lambda$. This proves \eqref{eq:capacity} with a fixed $C_2$.
+\end{proof}
+
+\section{Selecting one transition by minimax}\label{sec:minimax}
+
+Return to the whole retained subset $S$ with $m=|S|$. Set $\theta=N^{-6}$, $\eps=3C_1\lambda$ and fix $C_3>C_2+1$ with the constants of Lemma~\ref{lem:capacity}. Form the finite undirected multigraph of active candidates $Y\le T_0$, identifying reverse edges and retaining the image marks. All such edges have distinct endpoints since $L>10$ and $T_0\le1$ eventually. Use variables
+\[
+ 0\le x_e\le e^{C_3 n\lambda}e^{-nY},\qquad d_i=\sum_{e\text{ out of }i}x_e\le1,
+\]
+where each variable is used for both orientations. Define
+\[
+ (m_i,f_i,W_i)=\sum_{e\text{ out of }i}x_e(Y-h,\xi,uu^\top/r^2),
+ \qquad s_i=\Tr W_i,\qquad
+ S_0=\sum_{e\text{ directed}}x_e(uu^\top-\Id/n).
+\]
+We minimize the following continuous function on this compact convex domain, using the positive part $[t]_+=\max(0,t)$.
+\begin{align}
+ &\sum_i(1-d_i)
+ +\sum_i\left[|m_i|+|f_i|+\Tr(W_i-s_i\Id/(np))_--\eps d_i\right]_+
+ \nonumber\\
+ &\hspace{35mm}+\left[\trn{S_0}-\eps\sum_i d_i\right]_+ .\label{eq:objective}
+\end{align}
+
+\begin{lemma}\label{lem:matching}
+The minimum of \eqref{eq:objective} is at most $2\theta m$.
+\end{lemma}
+\begin{proof}
+Use $\Tr H_-=\max_{0\preceq D'\preceq\Id}-\Tr(D'H)$, trace norm duality on symmetric matrices, and the representations of a norm and a positive part as maxima. The resulting dual fields have constraints
+\[
+ 0\le\rho_i\le1,\quad |a_i|,|\bb_i|\le\rho_i,\quad
+ 0\preceq D_i\preceq\rho_i\Id,\qquad 0\le s\le1,\quad A=A^\top,\quad\op A\le s .
+\]
+In particular $s,A$ are common to all labels. For fixed $x$ the maximum over these fields equals \eqref{eq:objective}, with payoff
+\begin{equation}\label{eq:dual}
+ \sum_i(1-d_i)+2\sum_{e=ij\text{ undirected}}x_e
+ \big\{\phi_e-\eps[(\rho_i+\rho_j)/2+s]\big\}.
+\end{equation}
+The sign change of $\xi$ gives the difference of the vector fields and subtracting $\Id/n$ gives the trace correction $A_0$ in \eqref{eq:price}. Both domains are compact and convex and the payoff is affine separately. By the finite-dimensional minimax theorem it suffices for each fixed field to find a feasible $x$ with payoff at most $2\theta m$.
+
+Call a short edge usable if the braces in \eqref{eq:dual} are at most $\theta$. We show that every set of at least $\theta m$ labels has internal usable capacity in the two orientations summing to more than $m$. Group these labels by $\max(\rho_i,s)$, using dyadic intervals $(l/2,l]$ starting with $l=1$ and ending when the remaining values are at most $\theta/(T_0+h+8)$. Keep the remaining labels in a small-value group. Within that group every short edge is usable by \eqref{eq:price}, since $|\xi|\le1$, $\op{A_0}\le2s$ and $r\ge1$.
+
+Within each dyadic group subdivide according to $a_i/l$ in intervals of width at most $\lambda^2$, using $O(\lambda^{-2})$ intervals. The total number of groups is $O((\log N)/\lambda^2)$, so some group $H$ contains at least $N^{-10}m$ labels. For the small-value group apply Lemma~\ref{lem:capacity} with zero fields. Otherwise divide all local fields in $H$ and the common field by $l$ and use the lemma for these normalized fields. They may be extended by zero local fields off $H$. For $i,j\in H$ one has
+$(\rho_i+\rho_j)/2+s\ge l/2$ before normalization. Thus the low-cost edges given by the lemma are usable since $\phi_e\le l C_1\lambda$ for the original field and $\eps=3C_1\lambda$. In both cases their directed capacity is at least
+\[
+ |H|\exp((C_3-C_2)n\lambda)>m
+\]
+for large $N$.
+
+Process the usable undirected edges in any order, starting from zero and assigning to each the minimum of its capacity and the two unused degrees. At the end any usable edge joining two unsaturated labels has been filled to capacity. If at least $\theta m$ labels were unsaturated, the directed mass would exceed $m$, a contradiction. Therefore total deficiency is at most $\theta m$, and the second term in \eqref{eq:dual} is at most $\theta\sum_i d_i\le\theta m$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:select}]
+Take a minimizer, use the weights in both directions as active probabilities, and add a hold of mass $1-d_i$ at label $i$. The kernel is symmetric and therefore reversible with uniform stationary law. The mean holding probability is at most $2\theta$. Since $\trn{\Id/n}=1$,
+\[
+ \trn{\E_T uu^\top-\Id/n}\le \trn{S_0}/m+\E_T\ind_{\rm hold}
+                                  \le\eps+4\theta .
+\]
+Outside a fraction at most $4\sqrt\theta$ of labels, both the deficiency and the individual positive part in \eqref{eq:objective} are at most $\sqrt\theta$. Hence \eqref{eq:local} and the control of $\E_i\xi=f_i$ hold there. Also $\E_iY=m_i+h d_i$, giving $|\E_iY-h|\le\eps+(1+h)\sqrt\theta$ on those rows.
+
+For every label, including the exceptional ones, we have
+\begin{equation}\label{eq:rowentropy}
+ \E_iY-C_3\lambda\le \HH(T(\cdot\mid i))/n
+                  \le \E_iY+(\log 4)/n .
+\end{equation}
+The lower estimate follows from the individual capacities and nonnegative holding information. For the upper estimate condition on activity when $d_i>0$. Compare the conditional law with the normalized $e^{-nY}$ weights by nonnegativity of relative entropy. Their total is at most two by \eqref{eq:rows}. Add the binary entropy at most $\log2$ for the choice to hold. A row with $d_i=0$ is immediate. This proves \eqref{eq:row}. Together with \eqref{eq:targets}, Lemma~\ref{lem:trunc} and the intensity estimate, all claims follow.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:entropy}]
+The exceptional labels contribute $O(N^{-3})$ to the mean absolute deviation of the normalized row entropy from $h$ by \eqref{eq:rowentropy} and the uniform upper bounds on $Y,h$. Average \eqref{eq:row} on the remaining rows, use $\sum_j w_j\le1$ and apply \eqref{eq:representation}.
+\end{proof}
+
+\section{Paths, reweighting and lifted second moments}\label{sec:path}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+The capacities give $Z-Y\ge-C_3\lambda$ almost surely, including a hold. By \eqref{eq:rowentropy}, $\E_T(Z-Y)\le(\log4)/n$, so
+\begin{equation}\label{eq:information}
+ \E_T|Z-Y|\le2C_3\lambda+(\log4)/n .
+\end{equation}
+Subtracting the expectation of $Y$ at the current label gives bounded orthogonal martingale differences, with respect to the history that includes the marks. The average of $k$ differences has expected absolute value at most $C/\sqrt k$ by its second moment. The expected average absolute deviation of the conditional means from $h$ is $O_D(\lambda)$ by stationarity, \eqref{eq:row} and boundedness on exceptional rows. This proves \eqref{eq:path} for $Y$, and \eqref{eq:information} then gives it for $Z$.
+
+Since $r\ge1$, the new probabilities $T'$ can be completed by a hold. Symmetry is preserved. We have $\E_{T',i}Y'=\E_{T,i}Y$ and $Y'$ remains bounded since $r^2\le e^{2T_0/p}$ on active steps. Also
+\[
+ \E_{T'}|Z'-Y'|\le \E_T|Z-Y|+2T_0/(np).
+\]
+The same martingale argument proves the weighted estimate.
+
+For the displacement let $m(i)=\E_{T',i}V_e$ and $\Sigma=\E_{T'}V_eV_e^\top$. We have
+\[
+ m(i)=\E_{T,i}\xi,\quad
+ \E |m|^2=O_D(\lambda^2),\quad
+ \Sigma=\E_T uu^\top,\quad \trn{\Sigma-\Id/n}\le C_D\lambda .
+\]
+Here and below an expectation over labels alone uses the uniform distribution. In the second estimate use \eqref{eq:row} and the bound one on the exceptional rows. Write $R$ for the transition matrix on labels obtained by forgetting all marks of $T'$. If $V_a$ denotes the vector at step $a$, then for $\ell\ge1$,
+\begin{equation}\label{eq:lag}
+ \E_{T'}V_1 V_{\ell+1}^{\top}
+   =-\E\left[m(i)(R^{\ell-1}m)(i)^\top\right].
+\end{equation}
+Indeed, condition on the terminal label $i$ of the first step. By reversal the conditional mean of the entering vector is $-m(i)$, and the future is independent of that marked step given $i$. The right side has trace norm at most $\E |m|^2$, by the norm of a rank-one outer product, Cauchy--Schwarz and contraction of $R$ in stationary $L^2$. Sum the two orders of each lag over the path. The resulting deviation of $k^{-1}\E S_kS_k^\top$ from $\Sigma$ has trace norm at most $(k-1)\E|m|^2$, proving \eqref{eq:cov}.
+\end{proof}
+
+The ordinary entropy rate of the marked steps of $T'$ given the current label satisfies
+\begin{equation}\label{eq:unweighted}
+ \HH_{T'}(\text{step}\mid\text{label})/n
+ =\E_T[e^{-2Y/p}Y]+O_D(\lambda)=h+O_D(\lambda+1/p).
+\end{equation}
+Indeed the new hold contributes at most $1/(en)$ per row after normalization. On active steps the contribution is the $T$ expectation of $r^{-2}(Z+2\log r/n)$. Use \eqref{eq:information}, $r^{-2}=e^{-2Y/p}$ and boundedness of $Y$. Equation \eqref{eq:unweighted} explains why a weighted information observable is used in the second part of the path theorem.
+
+\begin{proposition}[One-sided matrix bound and small powers]\label{prop:gram}
+For every $k\ge1$,
+\[
+ k^{-1}\E_{T'} S_k S_k^\top\preceq \Sigma .
+\]
+For the original stationary chain $T$, let $U_k$ be the $n$ by $k$ matrix of its direction columns, with zero at holds. Then
+\[
+ \E_T\|U_k^\top U_k-I_k\|_{\rm F}^2\le C_D k^2(v+\lambda),
+ \qquad v=1-1/p ,
+\]
+where the subscript denotes Frobenius norm.
+\end{proposition}
+\begin{proof}
+The matrix $R$ is self-adjoint with spectrum in $[-1,1]$. For every $t$ in this interval the polynomial
+$\sum_{\ell=1}^{k-1}(1-\ell/k)t^{\ell-1}$ is nonnegative, by pairing consecutive terms for $t<0$. Test \eqref{eq:lag} against a vector on both sides and sum with these coefficients. The resulting off-diagonal contribution to the second moment is nonpositive.
+
+For any orthogonal projection $J$ of rank $l$, use \eqref{eq:local} for $J$ and its complement at a good label to obtain
+\[
+ s_i l/(np)-C_D\lambda\le\Tr(JW_i)
+                 \le s_i(v+l/(np))+C_D\lambda .
+\]
+For $a<b$, condition on the history just before step $b$. On a good row, if $u_a\ne0$ take $J=u_a u_a^\top$ and use $r_b^2\le e^{2T_0/p}$ on activity. At $u_a=0$ the inner product vanishes, and the bad rows occur with probability at most $4N^{-3}$. Thus $\E_T|\ip{u_a}{u_b}|^2\le C_D(v+\lambda)$. The diagonal errors are due only to holds. Summing gives the claim.
+\end{proof}
+The second bound gives convergence in mean square of the Gram error when $v\to0$ and $k=o((v+\lambda)^{-1/2})$. It makes no analogous assertion for large $p$.
+
+\section{An all-ranks variational formula}
+
+For a point $x$ of a locally finite set let $N_x(r)$ count its other points at distance at most $r$, with all ties counted. Let $J_n(p)$ be the supremum of the normalized log intensity $n^{-1}\log(\rho V_n)$, with the window convention of Section 1, subject to
+\[
+ N_x(r)\le r^{np}\qquad\text{for every point and every }r>0 .
+\]
+Equivalently, neighbor $j$ must be at distance at least $j^{1/(np)}$ whenever it exists. Define $R_p=3^{1/(p-1)}$ and $U_{n,p}=p(1+n\log3)/(p-1)$.
+
+\begin{proposition}\label{prop:ranks}
+The supremum defining $J_n(p)$ may be restricted to cubic periodic sets. For $p>1$,
+\begin{equation}\label{eq:ranks}
+ G_n(p)+\frac{\log(1+1/p)}n\le J_n(p)
+ \le B_n(p)+\frac{\log U_{n,p}}{np}.
+\end{equation}
+For a separated periodic set $X$ write
+\[
+ Z_X(p)=\max\left(0,\sup_{x\in X,\,r\ge1}
+       \{n^{-1}\log N_x(r)-p\log r\}\right),\qquad \log0=-\infty .
+\]
+With the infimum over periodic sets at minimum distance at least one,
+\begin{equation}\label{eq:var}
+ p(\gamma_n-J_n(p))
+    =\inf_X\{p(\gamma_n-b_X)+Z_X(p)\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The rank condition implies separation. At $r\ge R_p$ it follows from separation alone since $(3r)^n\le r^{np}$. We can therefore copy a cube with gaps $R_p$ between the copies. For smaller radii the condition is inherited by taking subsets. The grid comparison of Section 2 proves periodic approximation.
+
+At a cell maximizer the row sums are at most $1+\sigma_L$ where $\sigma_L\to0$ by \eqref{eq:rows}. Dilate by $(1+\sigma_L)^{1/(np)}$ to make all row sums at most one, which implies the rank condition. Take $L\to\infty$ in \eqref{eq:opt} for the lower bound in \eqref{eq:ranks}. Conversely integrate the rank constraint on $[1,R_p]$ and the volume bound beyond $R_p$. This gives row sum at most $np\log R_p+p/(p-1)=U_{n,p}$, so \eqref{eq:test} proves the upper bound.
+
+For any $X$ in \eqref{eq:var}, scaling lengths by $\exp(Z_X(p)/p)$ enforces the rank constraint and reduces $b_X$ by $Z_X(p)/p$. This bounds each expression in braces from below by the left side. Periodic trials satisfying the constraint approach equality.
+\end{proof}
+
+For fixed $p>1$, the sequences $J_n(p)$ and $G_n(p)$ differ by $o(1)$. If $p\ge2$ and $\log p=o(n)$, even $p(J_n(p)-G_n(p))=o(1)$ by \eqref{eq:G} and \eqref{eq:ranks}. Thus if $p(\gamma_n-G_n(p))$ has positive finite limit inferior $d_0$ along such a sequence, every sequence of separated periodic trials losing $o(1/p)$ in $b_X$ relative to $\gamma_n$ has a row and some $0\le y\le p\log3/(p-1)$ with
+\[
+ N_x(e^{y/p})\ge \exp(n(d_0+y-o(1))).
+\]
+Indeed \eqref{eq:var} forces $Z_X(p)\ge d_0-o(1)$ and ranks beyond $R_p$ cannot give a positive excess.
+
+\subsection{What the representation transfers}
+
+In regime A let $A_n$ be the weighted normalized entropy sum of Corollary~\ref{cor:entropy}. The errors $|A_n-\gamma_n|$ tend to zero and are summable along $n=2^j$. In particular summability of $[\gamma_{2^j}-\gamma_{2^{j+1}}]_+$ over $j$ is equivalent to the same assertion for $A$. The means of $[\gamma_n-\gamma_{3n}]_+$ and $[A_n-A_{3n}]_+$ over $2^j\le n<2^{j+1}$ differ by $o(1)$. These follow by the Lipschitz property of the positive part. The representation supplies neither of the required controls on the increments themselves. In regime B it represents an amplified pressure difference, still within one dimension. The transitions on different trials are not coupled. In particular the displacement estimate leaves open the amount of path information lost on conditioning on the two endpoints.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+Finite rational calculations test the pressure envelope, the variation formulas and the marked displacement identities. These are checks of individual steps. They do not certify selection in unbounded dimensions or a packing density bound.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\bibitem{cs}
+R. Coulangeon and A. Sch\"urmann.
+Energy minimization, periodic sets and spherical designs.
+\emph{Int. Math. Res. Not.} 2012 (2012), 829--848.
+\doi{10.1093/imrn/rnr048}. \arxiv{1005.4373v2}.
+
+\bibitem{err}
+R. Coulangeon and A. Sch\"urmann.
+Erratum to \emph{Energy minimization, periodic sets and spherical designs}.
+\emph{Int. Math. Res. Not.} 2022 (2022), 3198--3200.
+\doi{10.1093/imrn/rnaa188}.
+
+\bibitem{cs2}
+R. Coulangeon and A. Sch\"urmann.
+Local energy optimality of periodic sets.
+\emph{Commun. Number Theory Phys.} 15 (2021), 489--516.
+\doi{10.4310/CNTP.2021.v15.n3.a2}. \arxiv{1802.02072}.
+
+\bibitem{hlss}
+D. P. Hardin, T. Lebl\'e, E. B. Saff and S. Serfaty.
+Large deviation principles for hypersingular Riesz gases.
+\emph{Constr. Approx.} 48 (2018), 61--100.
+\doi{10.1007/s00365-018-9431-9}. \arxiv{1702.02894v2}.
+
+\bibitem{hms}
+D. P. Hardin, T. J. Michaels and E. B. Saff.
+Asymptotic linear programming lower bounds for the energy of minimizing Riesz and Gauss configurations.
+\emph{Mathematika} 65 (2019), 157--180.
+\doi{10.1112/S0025579318000360}. \arxiv{1804.05237v1}.
+
+\bibitem{hrsv}
+D. P. Hardin, A. Reznikov, E. B. Saff and A. Volberg.
+Local properties of Riesz minimal energy configurations and equilibrium measures.
+\emph{Int. Math. Res. Not.} 2019 (2019), 5066--5086.
+\doi{10.1093/imrn/rnx262}.
+
+\bibitem{hs}
+D. P. Hardin and E. B. Saff.
+Minimal Riesz energy point configurations for rectifiable $d$-dimensional manifolds.
+\emph{Adv. Math.} 193 (2005), 174--204.
+\doi{10.1016/j.aim.2004.05.006}. \arxiv{math-ph/0311024v3}.
+
+\bibitem{npss}
+A. Naor, Y. Peres, O. Schramm and S. Sheffield.
+Markov chains in smooth Banach spaces and Gromov-hyperbolic metric spaces.
+\emph{Duke Math. J.} 134 (2006), 165--197.
+\doi{10.1215/S0012-7094-06-13415-4}. \arxiv{math/0410422}.
+\end{thebibliography}
+
+\end{document}

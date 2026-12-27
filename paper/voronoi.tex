@@ -1,0 +1,731 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Voronoi radial moments, hypersingular energies and Gaussian decoding},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Voronoi moments and Gaussian decoding}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Qa}{Q_0}
+\newcommand{\kl}{\mathrm{KL}}
+\newcommand{\Uthree}{U_{\ge3}}
+\newcommand{\diff}{h_{\rm diff}}
+\newcommand{\Tset}{\mathcal T}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Perr}{P_{\rm err}}
+\newcommand{\bbeta}{\mathrm{Beta}}
+\newcommand{\dr}{d_*}
+\newcommand{\scale}{A}
+\newcommand{\Id}{I_n}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY AND INFORMATION THEORY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Voronoi radial moments, hypersingular\\energies and Gaussian decoding\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+For any finite Euclidean point set or periodic constellation, we compare its ordered Riesz energy of degree $-s$, $s=np>n$, with the normalized negative $s$th radial moment of its Voronoi cells. The moment is between $(p-1)/(p+1)$ and one times the energy. The relative deficit is $O_{p_0}(e^{-c_{p_0}s})$ uniformly for $p\ge p_0>1$, independently of cardinality, diameter, separation and period. A marked change of variables in overlapping balls gives the exponential estimate. For an edge sampled with inverse-power weights, a Gaussian perturbation of its midpoint allows recovery of both endpoints with exponentially small residual entropy up to orientation. A small bias also recovers the order. For ordinary Gaussian nearest-point decoding with noise variance $\sigma^2$ per coordinate, the error probability is at least $1/(2n+4)$ times the full union bound at minimum distance $2\sqrt n\,\sigma$ or more. Above this threshold by a fixed relative margin, the bound has exponentially small relative error. All estimates concern individual configurations.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}
+
+How much of a sum over all pairs can be read from the first Voronoi face met by a ray from a nucleus? A related question for an additive Gaussian channel asks when the usual union bound over all competing points is accurate. In both problems the naive error estimate involves a sum over triples. It can lose a factor comparable to the size of the constellation. We use an integral over balls with a distinguished pair of covered points. Changing the observation location and the radius together makes a third point detectable by a two-point statistic. The estimate counts the distinguished pairs again in the image, so the size of the constellation never appears.
+
+\subsection{The radial moment}
+
+Throughout, $n\ge1$, all logarithms are natural, $V_n$ is unit ball volume, and $\omega$ is uniform probability on the Euclidean unit sphere. The constellation $\mathcal X\subset\R^n$ consists either of $M$ distinct points or of the translates of $M$ distinct representatives modulo $L\Z^n$ by that period lattice. In a sum over ordered edges the initial point runs through the $M$ representatives, and the second point runs through \emph{all} points of $\mathcal X$ except the same geometric point. This convention retains all nonzero translates of the initial point. Write $d_{ij}=|x_i-x_j|$ and $e_{ij}=(x_j-x_i)/d_{ij}$. Periodic distances are Euclidean in the lift.
+
+For $s=np>n$ put
+\begin{equation}\label{eq:params}
+ m=n+s,\qquad \xi=\frac{p-1}{p+1},\qquad b=\frac{p}{p+1}=\frac{1+\xi}2,
+ \qquad K_s=\frac{\Gamma((s+1)/2)}{\sqrt\pi\,\Gamma((s+2)/2)}.
+\end{equation}
+Let $R_i(\theta)$ be the distance along the ray from $x_i$ in direction $\theta$ to the boundary of its Voronoi cell, possibly infinite. Set $\infty^{-s}=0$. Define
+\begin{align}
+ C_{n,s}&=\int(\theta_1)_+^s\,d\omega(\theta)
+       =\frac{\Gamma(n/2)\Gamma((s+1)/2)}
+                    {2\sqrt\pi\,\Gamma((n+s)/2)},\label{eq:C}\\
+ E_s&=\frac1M\sum_i\sum_{j\ne i}d_{ij}^{-s},\qquad
+ F_s=\frac1{M2^s C_{n,s}}\sum_i\int R_i(\theta)^{-s}\,d\omega(\theta).
+ \label{eq:energy}
+\end{align}
+Formula \eqref{eq:C} follows from the $\bbeta(1/2,(n-1)/2)$ law of the squared first coordinate for $n>1$ and gives $1/2$ directly for $n=1$. Periodic energies converge by $s>n$ and polynomial point growth. Ratio and sampling statements below assume the presence of at least one edge.
+
+\begin{theorem}[First-face approximation]\label{thm:moment}
+For every such constellation,
+\begin{align}
+ 0\le E_s-F_s&\le \min\left\{\frac2{p+1},\,\eps_{n,p}\right\}E_s,
+ \label{eq:main}\\
+ \eps_{n,p}&=\frac{100(p+1)}{\xi^2 K_s}\exp(-m\xi^2/256).
+ \label{eq:eps}
+\end{align}
+If $p>3$, an additional choice in the minimum is $3K_s^{-1}e^{-nI(p)}$ with
+\[
+ I(p)=\tfrac12\log\frac4{p+1}+\tfrac p2\log\frac{4p}{3(p+1)} .
+\]
+\end{theorem}
+
+Log convexity of $\Gamma$ at the midpoint of $(s+1)/2$ and $(s+3)/2$ gives $K_s^{-1}\le\sqrt{\pi(s+1)/2}$. Hence $\eps_{n,p}\le C_{p_0}e^{-c_{p_0}s}$ for $p\ge p_0>1$ with no upper bound on $p$. Also $\eps_{n,p}\to0$ if $p\downarrow1$ and $n(p-1)^2/\log n\to\infty$. The constants are conservative. The estimates make no assumption of optimality, uniform spacing or bounded diameter.
+
+Here is a sampling interpretation. Let $\Pi$ be the law on ordered edges with mass $d_{ij}^{-s}/(M E_s)$. Choose an edge by $\Pi$, then choose a direction with density $(\theta\cdot e_{ij})_+^s/C_{n,s}$ relative to $\omega$. Since
+\[
+ R_i(\theta)^{-1}=2\max_{j\ne i}\frac{(\theta\cdot e_{ij})_+}{d_{ij}}
+\]
+by the bisector equations, the probability that the chosen competitor is the first one encountered is $F_s/E_s$. For a positive maximum only finitely many points can be competitive in a neighborhood of the direction. Ties at a positive maximum have measure zero since the vectors $e_{ij}/d_{ij}$ are distinct and there are at most countably many pairs. A unique positive winner thus gives a relatively open common face of codimension one. This includes the one-dimensional interpretation. The energy restricted to face neighbors lies between $F_s$ and $E_s$, with no need to choose a Delaunay triangulation in degenerate cases.
+
+\subsection{Recovering an edge from a noisy midpoint}
+
+Choose $(X,Y)$ by $\Pi$, put $h=|X-Y|/2$, $B=(X+Y)/2$, $e=(Y-X)/(2h)$, and let $G$ be an independent standard normal vector in $\R^n$. Consider
+\begin{equation}\label{eq:mid}
+ Z=B+h(G/\sqrt s+\rho e),\qquad \tau=\xi^2/1024 .
+\end{equation}
+In the periodic case translate $Z$ back to a fixed half-open fundamental cube and apply the \emph{same} translation to both endpoints. Denote the resulting variables by $Z',X',Y'$, keeping the lifted endpoints. For finite sets the primes have no effect. Use $\Ent$ for discrete conditional entropy in nats, allowing a continuous observation.
+
+\begin{theorem}[Noisy midpoint]\label{thm:mid}
+At $\rho=0$ the inequality
+\[
+ |Z-W|>(1+\tau)\max(|Z-X|,|Z-Y|)
+\]
+holds for all $W\in\mathcal X\setminus\{X,Y\}$ simultaneously except on an event of probability at most
+\begin{equation}\label{eq:failure}
+ \eps'=2e^{-s\tau^2/2}+2e^{2m\tau}\eps_{n,p}.
+\end{equation}
+Except for $\Pi$-mass at most $2\eps'$, the closed ball of center $B$ and radius $(1+\tau)h$ contains no third point. In particular these are strict Gabriel edges.
+
+Uniformly for $p\ge p_0>1$, as $s\to\infty$, there is $c=c(p_0)>0$ such that
+\begin{equation}\label{eq:midH}
+ \Ent(X',Y'\mid Z')=
+ \begin{cases}
+ \log2+O_{p_0}(e^{-cs})&\rho=0,\\
+ O_{p_0}(e^{-cs})&\rho=\tau/4 .
+ \end{cases}
+\end{equation}
+The same entropy estimates hold along sequences with edge law $Q\le e^\Lambda\Pi$, $\Lambda=o(s)$, requiring reversal symmetry of $Q$ in the first line. In that line the excess over $\log2$ is the conditional entropy of the unordered pair.
+\end{theorem}
+In a periodic constellation reversal exchanges the two endpoints and then translates the new starting point back to its representative. For the dominated sequences a sufficiently large threshold for $s$ may depend on the sequence.
+
+\subsection{A Gaussian reverse union estimate}
+
+Now send one point and add centered Gaussian noise of variance $\sigma^2=1/(8t)$ per coordinate, $t>0$. Let $\Perr$ be the error probability for nearest-point decoding, averaged uniformly over the $M$ initial points. For finite equiprobable sets this decoder is optimal. For periodic sets all images are competitors and the actual transmitted point must be recovered. Let $\Qa$ be the standard normal upper tail, $\dr$ the minimum distance and $\chi^2_j$ the chi-square law with $j$ degrees of freedom. Set
+\begin{align}
+ U_t&=\frac1M\sum_i\sum_{j\ne i}\Qa(\sqrt{2t}\,d_{ij}),\qquad
+ a=2t\dr^2=\dr^2/(4\sigma^2),\label{eq:Ut}\\
+ c_n(a)&=\E\frac{a-Z_n}{a+Z_n},\qquad Z_n\sim\chi_n^2.\nonumber
+\end{align}
+
+\begin{theorem}[Gaussian decoding]\label{thm:channel}
+If $a\ge n$, then
+\begin{equation}\label{eq:critical}
+ \max\left\{\frac1{2n+4},\frac{a-n}{a+n}\right\}U_t
+             \le c_n(a)U_t\le \Perr\le U_t .
+\end{equation}
+For $0<\zeta\le1$ let $S_t$ denote the part of $U_t$ with $2t d_{ij}^2<(1+\zeta)n$. Without a lower threshold on $a$ one has
+\begin{equation}\label{eq:strict}
+ 0\le U_t-\Perr\le
+ \frac{600}{\zeta^2}e^{-n\zeta^2/8192}U_t+
+ \frac{100}{\zeta^2}e^{n\zeta^2/1024}S_t.
+\end{equation}
+In particular $S_t=0$ when $\dr^2\ge4(1+\zeta)n\sigma^2$.
+\end{theorem}
+
+These are comparisons with the entire pair sum for the actual configuration. The polynomial comparison includes equality at $a=n$. We do not claim this threshold or the constants are optimal. The midpoint experiment in Theorem~\ref{thm:mid} has a different observation law, with noise depending on the chosen edge.
+
+\section{Related work and proof outline}
+
+Hardin and Saff \cite[Theorems 2.1 and 2.4]{hs} and Hardin, Michaels and Saff \cite[Theorem 1.4]{hms} study the minimal hypersingular energy constant in a fixed dimension. Hardin, Saff and Vlasiuk \cite[Theorem 1.4]{hsv} compare limiting minimal energies as the number of retained nearest neighbors tends to infinity. Their framework in \cite[Theorems 1.1, 1.3 and 1.4]{short} also covers short-range interactions and quantization. Here the count of neighbors is unrestricted. The statistic is a negative radial moment taken from each nucleus. The estimates hold before any minimization or thermodynamic limit. The theorem numbers in these comparisons refer to the linked preprints.
+
+For finite constellations Alvarado, Agrell and Br\"annstr\"om \cite[Theorem 3 and Appendix C]{aab} identify the high signal-to-noise leading asymptotic with the constellation fixed, including general priors. Zlatanov \cite[Proposition 1, Theorem 1 and Appendix A]{zl} treats varying spherical codes under a soft-energy restriction with fixed cardinality and dimension. Here we compare with the full sum of Gaussian tails at finite noise levels. We impose no spherical constraint or upper bound on cardinality and use equal weights per point. Our inequalities do not identify the optimizing leading coefficient for spherical codes or address unequal priors.
+
+For error exponents and distance spectra see Burnashev \cite[Section 2 and Theorem 3]{burn}. For union bounds on the binary symmetric channel see Barg \cite[Theorem 1]{barg}. For a sphere bound in the setting of infinite constellations see Ingber, Zamir and Feder \cite[Theorem 8]{izf}. Our infinite model is periodic, with error measured against the whole lift. We make no assertion for general nonperiodic transmission laws.
+
+Sections~\ref{sec:integrals}--\ref{sec:transform} establish Theorem~\ref{thm:moment}. The finite-dimensional lower estimate uses a signed inner product. The exponential bound first isolates two rare pair events. It then transforms a multiply covered ball with a marked pair to a ball in which a third point lies deep inside. Counting active marks after the change of variables controls the overlap multiplicity. Section~\ref{sec:recover} compares the induced sampling law with the midpoint observation and proves a rank moment bound to control entropy even with an infinite alphabet. Sections~\ref{sec:gauss} and \ref{sec:gauss2} adapt the two geometric arguments to Gaussian decoding. Section~\ref{sec:application} gives applications to periodic pressure and to dominated transitions.
+
+\section{Overlap integrals and a finite-dimensional comparison}\label{sec:integrals}
+
+First take a finite set. For $y\in\R^n$ put $r_i=|x_i-y|$ and let $i_*$ denote a nearest point, unique off a null set. Write
+\begin{equation}\label{eq:DU}
+ D=\int\sum_{i\ne i_*} r_i^{-m}\,dy,\qquad
+ U=\int\sum_{i<j}\max(r_i,r_j)^{-m}\,dy.
+\end{equation}
+The integrals are finite since omitting the closest point eliminates the singularities and $m>n$. Ordering the radii gives $D\le U$.
+
+\begin{lemma}\label{lem:integrals}
+One has
+\begin{equation}\label{eq:conversion}
+ D=\frac{nV_n}s M2^s C_{n,s} F_s,\qquad
+ U=\frac{nV_n}s M2^s C_{n,s} E_s,\qquad D\ge \xi U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use polar coordinates based at $x_i$. The contribution of this point to $D$ along a ray starts at $R_i(\theta)$, and the radial integral is $R_i(\theta)^{-s}/s$. For $U$, split each pair by its bisector. On the side where $r_i$ is larger the integral based at $x_i$ starts at $d_{ij}/(2\theta\cdot e_{ij})$ if the denominator is positive, otherwise the ray makes no contribution. This gives $nV_n2^s C_{n,s}d_{ij}^{-s}/s$ for that directed edge. Summing both sides gives precisely the ordered normalization in \eqref{eq:conversion}.
+
+Let $v_i=x_i-y$ and let $T$ consist of the points with $r_i\le R$. For $|T|\ge2$,
+\[
+ \sum_{\{i,j\}\subset T} -v_i\cdot v_j
+ \le \tfrac12\sum_{i\in T}r_i^2
+ \le \sum_{i\in T,\ i\ne i_*}r_i^2 .
+\]
+The squared norm of the sum of the vectors gives the first inequality, and the closest term is at most the sum of the others. For smaller sets the outer expressions are zero. Integrate the outer inequality against $(m+2)R^{-m-3}\,dR$ on the positive axis to obtain
+\[
+ \sum_{i<j}(-v_i\cdot v_j)\max(r_i,r_j)^{-m-2}
+      \le\sum_{i\ne i_*}r_i^{-m}.
+\]
+Absolute values of the summands on the left are bounded by the corresponding summands for $U$.
+
+For a fixed pair write the centers as $\pm h e_1$ in midpoint coordinates $z$ and set
+\[
+ R^2=h^2+|z|^2+2h|z_1|,\qquad I(h)=\int_{\R^n} R^{-m}\,dz=I(1)h^{-s}.
+\]
+Here $R$ is the larger endpoint distance. Since $-v_i\cdot v_j=h^2-|z|^2=2h(h+|z_1|)-R^2$, the integral of the corresponding signed term equals
+\[
+ -\frac{2h}{m}I'(h)-I(h)=\frac{s-n}{s+n}I(h)=\xi I(h).
+\]
+Differentiation under the integral follows by an integrable majorant for $h$ in compact subsets of $(0,\infty)$, for instance a constant times $(1+|z|)^{-m}$. Sum over pairs.
+\end{proof}
+
+We now use squared radius $l$. At a layer $(y,l)$ put
+\[
+ T=\{i:r_i^2\le l\},\qquad k=|T|,\qquad d\mu=dy\,\frac m2 l^{-m/2-1}\,dl .
+\]
+A pair is active if both points belong to $T$. Integrating the counting functions gives
+\begin{equation}\label{eq:layer}
+ U=\int \binom k2\,d\mu,\quad D=\int(k-1)_+\,d\mu,\quad
+ U-D\le \Uthree:=\int_{k\ge3}\binom k2\,d\mu .
+\end{equation}
+The rest of the proof bounds the marked mass $\Uthree$ itself. This strengthening will be needed for the recovery theorem.
+
+\section{Two exceptional pair events}\label{sec:events}
+
+Use $h$ for the half-distance of the marked pair and $z$ for the displacement of $y$ from its midpoint, with first axis along the edge. The exact and relaxed constraints are respectively
+\[
+ h^2+|z|^2+2h|z_1|\le l,\qquad h^2+|z|^2\le l .
+\]
+Their $\mu$-masses are
+\begin{equation}\label{eq:exact}
+ \frac{2\pi^{(n-1)/2}\Gamma((s+1)/2)}{s\Gamma(m/2)}h^{-s},
+ \qquad
+ \frac{\pi^{n/2}\Gamma(s/2)}{\Gamma(m/2)}h^{-s}.
+\end{equation}
+Indeed integrate out $l$ and apply
+$\int_{\R^d}(c^2+|w|^2)^{-m/2}\,dw
+=\pi^{d/2}c^{d-m}\Gamma((m-d)/2)/\Gamma(m/2)$ for $c>0$, $0\le d<m$, by polar coordinates and the beta integral. For the exact constraint take $d=n-1$, $c=h+|z_1|$ and integrate in $z_1$. For the relaxation take $d=n$, $c=h$. The exact-to-relaxed mass ratio is $K_s$.
+
+Let $B_\eta$ denote the integral of the number of active pairs with $|h^2/l-b|>\eta$ and $B^-_\eta$ the part with $h^2/l<b-\eta$. Let $J_u$ denote the integral counting active pairs for which at least one endpoint satisfies $r_i^2\le(1-u)l$. Call such a pair deep at depth $u$.
+
+\begin{lemma}\label{lem:rare}
+For $\eta>0$, $0<u<1$,
+\begin{align}
+ B_\eta&\le2(p+1)K_s^{-1}e^{-m\eta^2}U,\quad
+ B^-_\eta\le(p+1)K_s^{-1}e^{-m\eta^2}U,\label{eq:tails}\\
+ J_u&\le K_s^{-1}(1-u/2)^{m/2}U
+      \le K_s^{-1}e^{-mu/4}U.\label{eq:deep}
+\end{align}
+\end{lemma}
+\begin{proof}
+Under the normalized relaxed measure for a single pair, $h^2/l$ has law $\bbeta(s/2,n/2+1)$ by integrating $z$ over volume $V_n(l-h^2)^{n/2}$ and changing variables. Write $Z_j$ for independent chi-squares with the indicated degrees of freedom, defined by gamma laws for nonintegral $j$. For $0<a<b$ the lower-tail probability is
+$\Prob(aZ_{n+2}-(1-a)Z_s>0)$. For $b<a<1$ the opposite sign gives the upper tail. In either case the exponential moment at $(b-a)/(2a(1-a))$ gives the bound
+\begin{align*}
+ \left(\frac{1-a}{1-b}\right)^{n/2+1}\left(\frac ab\right)^{s/2}
+ &=(p+1)(1-a)\exp[-m\,\kl(b\Vert a)/2]\\
+ &\le (p+1)\exp[-m(b-a)^2] .
+\end{align*}
+Here $\kl(b\Vert a)=b\log(b/a)+(1-b)\log((1-b)/(1-a))$ has second derivative in $b$ at least four and vanishes to first order at $a$. Tails outside the support are zero. Returning to the exact constraint costs at most $K_s^{-1}$ in these bounds. Sum over the marked pairs.
+
+For a deep pair the average of the two squared distances is $h^2+|z|^2\le(1-u/2)l$. The substitution $l_0=(1-u/2)l$ in the relaxed measure gives \eqref{eq:deep} without a sum over the two possible deep endpoints.
+\end{proof}
+
+\begin{proposition}[Three directions]\label{prop:three}
+For $p>3$, $\Uthree\le3K_s^{-1}e^{-nI(p)}U$.
+\end{proposition}
+\begin{proof}
+At a layer with $k\ge3$ take unit vectors from $y$ to the active points, ignoring a null set. Every triple has a pair with dot product at least $-1/2$ by squaring the sum. A pair occurs in at most $k-2$ triples, so at least a third of all pairs have this property. For such a pair $|z|^2\ge h^2/3$. Indeed the negative of the dot product is
+\[
+ \frac{h^2-|z|^2}{\sqrt{(h^2+|z|^2)^2-4h^2z_1^2}},
+\]
+which exceeds $1/2$ when $|z|^2<h^2/3$. Under the relaxation, after integrating out $l$, the law of $|z|^2/h^2$ is that of $Z_n/Z_s$, by the beta integral. Use the exponential moment of $Z_n-Z_s/3$ at $(p-3)/(2(p+1))>0$. This gives $e^{-nI(p)}$ for the upper bound on the relaxed probability. The factor $3/K_s$ accounts for the pair fraction and the relaxation.
+\end{proof}
+
+\section{Marked layers for every hypersingular power}\label{sec:transform}
+
+The three-direction exponent vanishes at $p=3$. We now give a different bound throughout $p>1$. Set
+\begin{equation}\label{eq:aux}
+ a_0=b-\xi/4=\tfrac12+\xi/4,\quad \eta=\xi/16,\quad
+ k_0=\lceil 1+4/\xi\rceil,\quad C=18/\xi^2,\quad \delta=\xi^2/16.
+\end{equation}
+
+\subsection{Counting layers with an exceptional pair}
+
+For $k$ points within squared radius $l$, expansion about their centroid $\bar x$ gives
+\begin{equation}\label{eq:centroid}
+ \sum_{\{i,j\}\subset T}|x_i-x_j|^2
+      =k\sum_{i\in T}|x_i-\bar x|^2\le k^2 l.
+\end{equation}
+If $k\ge k_0$, the fraction of pairs with $h^2\ge a_0 l$ is therefore at most
+\[
+ \frac{k}{2a_0(k-1)}
+ \le\frac{1+\xi/4}{1+\xi/2}\le1-\xi/6 .
+\]
+The total number of pairs in this layer is at most $C$ times the count with $h^2<a_0 l$. For $k<k_0$ we have $\binom k2\le C$. Thus on layers with $k\ge3$ containing at least one pair with $|h^2/l-b|>\eta$, the integral of the total pair count is at most $C B_\eta$. We remove these layers in their entirety.
+
+\subsection{Moving an observation and its squared radius}
+
+On the remaining layers with $k\ge3$, mark any active pair $i,j$. Write $w_r$ for the displacement of $x_r$ from its midpoint. Each other active point satisfies
+\begin{equation}\label{eq:third}
+ |w_r|^2-h^2
+ =\tfrac12(|x_r-x_i|^2+|x_r-x_j|^2)-2h^2
+ \ge(2b-6\eta)l\ge l .
+\end{equation}
+For the fixed mark use the injective map
+\begin{equation}\label{eq:map}
+ z'=(1+\delta)z,\qquad l'=h^2+(1+\delta)^2(l-h^2).
+\end{equation}
+Its Jacobian is $(1+\delta)^{n+2}$. For every $w_r$ direct expansion gives
+\begin{align}
+ l'-|z'-w_r|^2={}&(1+\delta)(l-|z-w_r|^2)
+                 +\delta(|w_r|^2-h^2)\nonumber\\
+ &+\delta(1+\delta)(l-h^2-|z|^2).\label{eq:slack}
+\end{align}
+The last term is nonnegative by activity of the mark. The endpoints remain active, and each original third point now has squared-distance slack at least $\delta l$.
+
+Set $A=1+(2\delta+\delta^2)(1-b+\eta)$. We have $l'/l\le A<9/8$ since $\delta\le1/16$ and $1-b+\eta\le1/2$. Thus the image has a deep pair at depth $3\delta/4$, by combining any such third point with a marked endpoint. Also the measure changes by the factor
+\begin{align}
+ (1+\delta)^{n+2}(l'/l)^{-m/2-1}
+ &\ge \tfrac12 e^{-nL_0},\qquad
+ L_0=\tfrac{p+1}2\log A-\log(1+\delta),\label{eq:jac}\\
+ \frac{L_0}{p+1}
+ &\le\frac{\xi\delta}{16}+\delta^2
+ \le\frac{2\xi^2}{256}.\nonumber
+\end{align}
+Indeed $\log A\le A-1$ and $\log(1+\delta)\ge\delta-\delta^2/2$. The first-order term $\delta(1-b)$ cancels $\delta/(p+1)$, leaving $\eta\delta$ and a quadratic term at most $\delta^2$. This cancellation keeps the cost of moving the layer below the exponent gained from depth.
+
+\begin{proposition}\label{prop:multiple}
+For every $p>1$, $\Uthree\le \eps_{n,p}U$.
+\end{proposition}
+\begin{proof}
+Count preimages at a given image layer with $k'$ points. For each fixed mark there is at most one preimage by \eqref{eq:map}, and the mark must be active in the image. Hence the multiplicity is at most $\binom{k'}2$. When $k'\ge k_0$ charge this to $C$ times the number of pairs with $h^2<a_0 l'$ using \eqref{eq:centroid} in that layer. When $k'<k_0$ charge it to $C$ times the number of deep pairs at depth $3\delta/4$, at least one of which exists on any image. The deep pair need not be the mark. Summing the changes of variables separately for each mark, and adding back the layers removed at the start, gives
+\begin{equation}\label{eq:charge}
+ \Uthree\le C B_\eta+2C e^{nL_0}(B^-_{\xi/4}+J_{3\delta/4}).
+\end{equation}
+In units of $m\xi^2/256$ the three exponential savings of Lemma~\ref{lem:rare} before the change of measure are respectively $1,16,3$. The last two lose at most two units by \eqref{eq:jac}. The combined prefactor apart from $K_s^{-1}$ is at most $C(4(p+1)+2)\le100(p+1)/\xi^2$.
+\end{proof}
+
+\begin{proof}[Theorem~\ref{thm:moment}, including periodic sets]
+Combine Lemma~\ref{lem:integrals}, \eqref{eq:layer} and Propositions~\ref{prop:three} and \ref{prop:multiple} for finite sets.
+
+For periodic sets take the integrals in \eqref{eq:DU} and \eqref{eq:layer} over one cell in $y$, using every point of the lift in the summands. Equivalently, for the marked integrals, count both orientations with factor $1/2$, choose the first endpoint in the fundamental cube and integrate over all $y$. This follows by partitioning $y$ into translated cells and translating both points by the same period. The analogous unfolding for $D$ keeps the single summation point in the cell. Thus the identities \eqref{eq:conversion} and \eqref{eq:layer} hold with these conventions.
+
+To transfer the inequalities, truncate the lift to a finite box of complete cells, apply the finite estimates and divide the masses by the number of cells. The mass per starting point in $U$ is bounded by the full summable row using \eqref{eq:exact}. For $D$ use the increasing directional maximum in the first-face formula, bounded in integral by the full row. For $\Uthree$ use the marked representation above. As more surrounding cells are included, the third-point event for each fixed pair and layer increases to the full event. Its integral and sum are bounded by the full pair mass. For any fixed range of surrounding cells, the fraction of base cells containing that entire range within the truncation tends to one as the box grows. Lower bound on the interior by this fixed range, upper bound everywhere by the full lift, then send the range to infinity by monotone convergence. This proves convergence to the indicated periodic masses, including all nonzero self-images, and transfers all the bounds.
+\end{proof}
+
+\section{Endpoint recovery and control of the entropy tail}\label{sec:recover}
+
+\subsection{An observation sampled from overlapping balls}
+
+Sample a layer with law $\binom k2 d\mu/U$, then sample one of its pairs uniformly and give it an independent fair orientation. For periodic sets use the unfolded convention of Section~\ref{sec:transform}, translating the observation along with the pair so that the first endpoint is its representative. Equations~\eqref{eq:conversion} and \eqref{eq:exact} show that the ordered edge law is exactly $\Pi$. Denote this joint experiment by a subscript $*$. Conditional on the edge the observation $y$ has density proportional to
+$\max(|y-X|,|y-Y|)^{-m}$. Conditional also on $y$, let $r$ be this maximum distance. For $t_0\ge1$ the conditional probability that the layer radius is at least $t_0 r$ is $t_0^{-m}$. Therefore
+\begin{equation}\label{eq:markfailure}
+ \Prob_*\{\exists W\ne X,Y:\ |y-W|\le(1+\tau)r\}
+      \le (1+\tau)^m \Uthree/U \le e^{m\tau}\eps_{n,p}.
+\end{equation}
+Indeed the event in braces implies triple coverage whenever the sampled radius reaches $(1+\tau)r$.
+
+In the rescaled coordinates $z=(y-B)/h$, $z_1=z\cdot e$, write $f_*$ for the conditional density. It is proportional to $(1+|z|^2+2|z_1|)^{-m/2}$. Let $f_0$ be the normalized density with the axial term removed. By \eqref{eq:exact},
+\begin{equation}\label{eq:tilt}
+ \frac{f_0}{f_*}=K_s\left(1+\frac{2|z_1|}{1+|z|^2}\right)^{m/2}.
+\end{equation}
+The density $g(z)=(s/(2\pi))^{n/2}e^{-s|z|^2/2}$ satisfies
+\begin{align}
+ \sup_z\frac{g(z)}{f_0(z)}
+ &=\left(\frac s2\right)^{n/2}\frac{\Gamma(s/2)}{\Gamma(m/2)}
+ e^{-n/2}(1+n/s)^{m/2}\nonumber\\
+ &\le\sqrt{1+n/s}\,e^{1/(6s)}<2 .\label{eq:density}
+\end{align}
+Maximize in $|z|^2$ at $n/s$ and use Stirling's formula with remainder $0<R(x)<1/(12x)$ for $\log\Gamma(x)$, $x>0$. Since $K_s\le1$, on $|z_1|\le\tau$ the ratio $g/f_*$ is at most $2e^{m\tau}$. Applying this to \eqref{eq:markfailure} and adding the Gaussian axial tail gives \eqref{eq:failure}.
+
+Suppose an edge has a third point $W$ with $|W-B|\le(1+\tau)h$. In the unbiased experiment, on $G\cdot(W-B)\ge0$,
+\[
+ |Z-W|^2\le h^2(|G|^2/s+(1+\tau)^2)
+     \le (1+\tau)^2\max(|Z-X|,|Z-Y|)^2 .
+\]
+This has conditional probability at least one half, proving the diameter-ball assertion. For $\rho=\tau/4$ couple with the same $G$. On success of the unbiased margin the two endpoints remain the two nearest points after moving $Z$ by $h\tau/4$, since $r\ge h$ and the change of a difference of distances is at most $h\tau/2$. Furthermore the terminal point is closer than the initial one unless $G\cdot e\le-\sqrt s\,\rho$, an event of probability at most $e^{-s\tau^2/32}$.
+
+\subsection{Rank moments without a bound on the alphabet}
+
+A small error probability alone gives no uniform entropy bound when the number of possible endpoints can be arbitrarily large or infinite. We bound the ranks of the true points among all distances from the observation. Ties can be resolved by a fixed ordering off the event of probability one where they are absent.
+
+Let $a_1=(p+1)/2$, $\beta=a_1-1>0$, and let $\ell_i$ be the nearest-neighbor distance at $x_i$. In a layer of radius $R$ with $k\ge2$, each active point has $\ell_i\le2R$. The balls of radii $\ell_i/2$ at active points have pairwise disjoint interiors and lie inside a common ball of radius $2R$. Thus $\sum_{i\in T}\ell_i^n\le(4R)^n$. Convexity of $x^{-a_1}$ gives
+\[
+ k^{2+\beta}\le (4R)^{na_1}\sum_{i\in T}\ell_i^{-na_1}.
+\]
+Each point contributes only for $R\ge\ell_i/2$ and for a set of locations of volume at most $V_n R^n$. Use $d\mu=dy\,m R^{-m-1}dR$ and $\binom k2 k^\beta\le k^{2+\beta}/2$ for $k\ge2$. Integration gives
+\[
+ \int \binom k2 k^\beta\,d\mu
+ \le \frac{4^{na_1}}2 V_n\frac{m}{s-na_1}\,2^{s-na_1}\sum_i\ell_i^{-s}.
+\]
+For a periodic set the left integral is over one cell in $y$ and the right sum is over initial representatives, by unfolding each label in the upper bound. Use $\sum_i\ell_i^{-s}\le M E_s$ and divide by $U$ to get
+\begin{equation}\label{eq:rank}
+ \E_* k^\beta\le 2^{na_1}
+       \frac{p(1+p)}{2(p-a_1)C_{n,s}}=:A_{n,p}.
+\end{equation}
+In particular $C_{n,s}\ge 2^{-s}4^{-n}$, by considering the ball of radius $1/4$ centered at $3e_1/4$ inside the unit ball. Its directions have first coordinate at least $1/2$, and the uniform ball has uniform direction.
+
+Let $N$ be the larger rank of the two true endpoints, ordered by increasing distance from the observation. It depends only on the endpoints and the observation, and $N\le k$ in the layer experiment. Ranks are unchanged by simultaneous translation by a period. For either allowed $\rho$ a bound valid on the whole space is
+\[
+ \frac{g(z-\rho e)}{f_*(z)}\le 2e^{s\rho^2/2}4^{m/2}.
+\]
+Indeed $|z-\rho e|^2\ge |z|^2/2-\rho^2$ and $1+|z|^2+2|z_1|\le4(1+|z|^2/2)$. Apply \eqref{eq:density} at $z/\sqrt2$ and the normalizing ratio in \eqref{eq:tilt}. It follows that for either Gaussian experiment with $Q\le e^\Lambda\Pi$,
+\begin{equation}\label{eq:dominate}
+ \E_Q N^\beta\le A':=e^\Lambda 2e^{s\rho^2/2}4^{m/2} A_{n,p}.
+\end{equation}
+
+\subsection{Posterior entropy}
+
+\begin{proof}[Completion of Theorem~\ref{thm:mid}]
+Put $q=\Prob_Q(N>2)$. The coupled margin argument gives $q\le e^\Lambda\eps'$ for both experiments. For $q>0$ conditional Jensen and \eqref{eq:dominate} imply
+\[
+ \E_Q[\ind_{\{N>2\}}\log N]\le (q/\beta)\log(A'/q).
+\]
+Given $Z'$ and $N\le2$ the unordered pair is determined. On error, two ranks $i<j$ specify the pair, and the weights $i^{-2}j^{-2}$ have total at most $(\sum_{r\ge1}r^{-2})^2<4$. Comparing with their normalization by nonnegativity of relative entropy gives
+\begin{equation}\label{eq:posterior}
+ \Ent_Q(\{X',Y'\}\mid Z')\le h_2(q)+q\log4
+                              +\frac{4q}{\beta}\log(A'/q),
+\end{equation}
+where $h_2$ denotes the binary entropy in nats and terms with $q=0$ are zero. Indeed first encode the error indicator, then bound the conditional entropy by the mean negative log of the reference law on error, using $i\le j=N$. For countable alphabets apply the finite bound to a growing list and one remainder class. The entropy increases to the full entropy, while grouping only reduces the reference cross-entropy.
+
+For $p\ge p_0>1$ and $\Lambda=o(s)$, $\log A'=O_{p_0}(s)$ by \eqref{eq:rank} and $\beta$ is bounded below. In \eqref{eq:failure}, $2m\tau=m\xi^2/512$ leaves half the original exponential saving. Thus $q$ is exponentially small in $s$ with rate depending only on $p_0$ for sufficiently large $s$. So is the right side of \eqref{eq:posterior}, using $q\log(1/q)=O(\sqrt q)$.
+
+For $\rho=0$ and a reversal-symmetric law, given the unordered pair and $Z'$ the two orders are equiprobable. In the periodic case reversal of the sampled edge changes the representative by a period, which cancels when folding the observation. At $\rho=\tau/4$ the rule assigning the nearer endpoint as terminal, given the unordered pair, has error at most $e^{-s\tau^2/32}$. The remaining binary entropy is exponentially small, since the order can be specified by the error indicator for this rule. This proves \eqref{eq:midH}.
+\end{proof}
+
+\begin{corollary}[Entropy of the folded observation]\label{cor:diff}
+For a periodic constellation and $Q\le e^\Lambda\Pi$ with finite $\Lambda$, in either midpoint experiment,
+\begin{equation}\label{eq:diff}
+ \diff(Z')=\Ent(Q)+\frac n2\log\frac{2\pi e}{4s}
+      +n\E_Q\log |X-Y|-\Ent_Q(X',Y'\mid Z') .
+\end{equation}
+Here $\diff$ denotes differential entropy, and $\Ent(Q)$ counts the original starting representative and the entire relative image of the other endpoint.
+\end{corollary}
+\begin{proof}
+The map $(X,Y,Z)\mapsto(X',Y',Z')$ is a piecewise translation with continuous Jacobian one. The image triple recovers the translation uniquely by returning $X'$ to its original representative. Thus the entropy relative to counting measure on the endpoints and Lebesgue measure on the observation is unchanged. Conditional on the original pair the covariance is $|X-Y|^2\Id/(4s)$, giving the first three terms by Gaussian entropy. Decomposing the folded joint density in the other order gives the formula.
+
+For finiteness, the inverse-power law integrates the absolute log distance and has finite entropy by summability of the logarithmically weighted tail. Domination transfers log integrability to $Q$ and comparison with $\Pi$ bounds $\Ent(Q)$. The conditional Gaussian log density is absolutely integrable in the joint law. Formula \eqref{eq:posterior} and the one-bit orientation bound control the folded posterior. Consequently the log marginal density is integrable by subtracting the log posterior from the log joint density.
+\end{proof}
+
+\section{Gaussian decoding at the distance threshold}\label{sec:gauss}
+
+We prove \eqref{eq:critical} first for finite constellations. Given $y$, put
+\[
+ v_i=(x_i-y)/r_i,\qquad f_i(y)=(4t/\pi)^{n/2}e^{-4t r_i^2},
+\]
+ignoring $y=x_i$. For $k\ge2$ unit vectors the sum of the negatives of their pairwise dot products over unordered pairs is at most $k/2\le k-1$ by expanding the squared norm of the sum. For $k<2$ the sum vanishes. Apply this to the superlevel sets $\{i:f_i(y)\ge u\}$ and integrate in $u$. As in \eqref{eq:layer},
+\begin{equation}\label{eq:signed}
+ \sum_{i<j}\min(f_i,f_j)(-v_i\cdot v_j)
+ \le \sum_i f_i-\max_i f_i\le\sum_{i<j}\min(f_i,f_j).
+\end{equation}
+The middle integral in $y$ equals $M\Perr$ by nearest-point decoding. The integral of $\min(f_i,f_j)$ equals $2\Qa(\sqrt{2t}\,d_{ij})$, by splitting at the bisector and integrating the two equal Gaussian tails. Thus the last integral is $M U_t$.
+
+\begin{lemma}\label{lem:angle}
+For a fixed unordered pair with $a_{ij}=2t d_{ij}^2\ge n$, the expectation of $-v_i\cdot v_j$ under the normalized density proportional to $\min(f_i,f_j)$ is at least $c_n(a_{ij})$.
+\end{lemma}
+\begin{proof}
+In the midpoint coordinates of Section~\ref{sec:events} the density is obtained from a centered Gaussian of variance $1/(8t)$ per coordinate by tilting with $e^{-8th|z_1|}$. For fixed $B=|z|^2-z_1^2$, the observable
+\[
+ \frac{h^2-B-z_1^2}{\sqrt{(h^2-B-z_1^2)^2+4h^2 B}}
+\]
+is nonincreasing in $|z_1|$, including the sign-function case $B=0$ off a null set. Its conditional expectation cannot decrease under the tilt. This follows by taking two independent copies of $|z_1|$ and multiplying differences of the two nonincreasing functions. The tilt preserves the perpendicular marginal by independence.
+
+For the untilted Gaussian, $r=|z|^2/h^2$ has law $Z_n/a_{ij}$, independent of the first direction cosine $\theta$. The observable becomes
+\[
+ A_\theta(r)=\frac{1-r}{\sqrt{(1+r)^2-4r\theta^2}}.
+\]
+It is at least $A_0(r)$ for $r<1$, with the inequality reversed for $r>1$. To integrate the difference, use $A_\theta(1/r)=-A_\theta(r)$ and the density $g$ of $r$. For $0<r<1$,
+\[
+ \frac{g(r)}{r^{-2}g(1/r)}
+ =r^n e^{a_{ij}(1/r-r)/2}\ge1
+\]
+because with $x=-\log r>0$ the log ratio is $a_{ij}\sinh x-nx\ge0$. For fixed $\theta$ the expectation difference is the integral on $(0,1)$ of
+$(A_\theta-A_0)(r)(g(r)-r^{-2}g(1/r))$, which is nonnegative. Finally $\E A_0(r)=c_n(a_{ij})$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:critical} for finite sets]
+The function $c_n$ is increasing by its definition. Integrate \eqref{eq:signed} using Lemma~\ref{lem:angle}. Convexity in $Z_n$ gives $c_n(a)\ge(a-n)/(a+n)$. At equality of the threshold use the central moments $\E(Z_n-n)^2=2n$ and $\E(Z_n-n)^3=8n$, obtained from $(1-2u)^{-n/2}$. Since the first central moment is zero, Cauchy--Schwarz gives
+\begin{align*}
+ c_n(n)&=\frac1{2n}\E\frac{(Z_n-n)^2}{Z_n+n}\\
+ &\ge\frac1{2n}\frac{(\E(Z_n-n)^2)^2}{\E[(Z_n-n)^2(Z_n+n)]}
+ =\frac1{2n}\frac{(2n)^2}{4n^2+8n}=\frac1{2n+4}.
+\end{align*}
+Monotonicity gives this last lower bound at all $a\ge n$.
+\end{proof}
+
+\section{Exponential accuracy above the threshold}\label{sec:gauss2}
+
+Return to $T(y,l)$ and $k$ of \eqref{eq:layer}, replacing the measure by
+\[
+ d\nu=M^{-1}(4t/\pi)^{n/2}\,dy\,4t e^{-4tl}\,dl .
+\]
+For finite sets, integrating first in $l$ gives
+\[
+ U_t=\int\binom k2\,d\nu,\qquad
+ \Perr=\int(k-1)_+\,d\nu,\qquad
+ 0\le U_t-\Perr\le\int_{k\ge3}\binom k2\,d\nu
+\]
+by the calculations following \eqref{eq:signed}. In this section put $A=n/(8t)$, so a short pair counted by $S_t$ has $h^2<(1+\zeta)A$.
+
+\begin{lemma}[Gaussian layers]\label{lem:gtail}
+Condition $\nu$ on the activity of any fixed pair. For $0<\eta\le1/5$ and $u>0$ one has
+\begin{align}
+ \Prob(|(l-h^2)/A-1|>\eta)&\le5e^{-n\eta^2/8},\label{eq:gtwo}\\
+ \Prob((l-h^2)/A>1+\eta)&\le3e^{-n\eta^2/8},\label{eq:gone}\\
+ \Prob(\min(r_i^2,r_j^2)\le l-uA)&\le4e^{-nu/8}.\label{eq:gdeep}
+\end{align}
+\end{lemma}
+\begin{proof}
+The displacement $z$ has the tilted law of Lemma~\ref{lem:angle}, and $l-h^2-|z|^2-2h|z_1|$ is an independent exponential variable of rate $4t$. Write $x=\sqrt{8t}|z_1|$, $c=\sqrt{8t}h$, $X=x^2+2cx$. The density of $x$ is proportional to $\exp(-(x+c)^2/2)$ on $[0,\infty)$. Hence
+\[
+ \Prob(X\ge v)=\Qa(\sqrt{c^2+v})/\Qa(c)\le e^{-v/2}\qquad(v\ge0).
+\]
+For the inequality, translate the integral starting at $c$ to the one starting at $\sqrt{c^2+v}$, so the translated integrand divided by the original is at most the indicated exponential. In terms of independent components,
+\[
+ 8t(l-h^2)=Z_{n-1}+X+Z_2,\qquad
+ 8t(l-\min(r_i^2,r_j^2))=4cx+Z_2\le 2X+Z_2,
+\]
+where $Z_0=0$ and $X$ is stochastically dominated by another independent $\chi^2_2$ variable. Thus the first expression lies between $\chi^2_{n-1}$ and $\chi^2_{n+3}$ in stochastic order. The notation $\chi^2_0$ denotes zero.
+
+For its upper and lower tails use the chi-square exponential moments at $\eta/(2(1+\eta))$ and $-\eta/(2(1-\eta))$. This gives respectively
+\[
+ (1+\eta)^{3/2}\exp[-n(\eta-\log(1+\eta))/2],\qquad
+ (1-\eta)^{-1/2}\exp[-n(-\eta-\log(1-\eta))/2] .
+\]
+For $\eta\le1/5$ both log differences are at least $\eta^2/4$ by integration of their derivatives, with prefactors at most three and two. For the last inequality use the exponential moment of $2X+Z_2$ at $1/8$, bounded by $(1-4/8)^{-1}(1-2/8)^{-1}<4$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:strict}]
+Set
+\[
+ \eta=\zeta/32,\qquad \delta=\zeta^2/64,\qquad
+ k_0=\lceil1+8/\zeta\rceil,\qquad C=50/\zeta^2.
+\]
+If $k\ge k_0$, at least a fraction $\zeta/10$ of pairs have $h^2<(1+\zeta/4)l/2$ by \eqref{eq:centroid}. Indeed the complementary fraction is at most $(1+\zeta/8)/(1+\zeta/4)$. Each of these small-half-distance pairs is short or obeys
+\[
+ (l-h^2)/A>(1+\zeta)(1-\zeta/4)/(1+\zeta/4)\ge1+\zeta/5 .
+\]
+If $k<k_0$ then $\binom k2\le C$. Consequently, layers with $k\ge3$ containing a short pair or a pair with $|(l-h^2)/A-1|>\eta$ contribute at most
+\begin{equation}\label{eq:gremoved}
+ C(S_t+5e^{-n\eta^2/8}U_t)
+\end{equation}
+to the triple coverage mass. This follows by counting the exceptional pairs, using \eqref{eq:gtwo} conditionally on activity for each mark.
+
+In every remaining layer with $k\ge3$, mark each pair in turn. We have $h^2\ge(1+\zeta)A$ and squared half-distances differ by at most $2\eta A$. By the identity in \eqref{eq:third} every other active point satisfies
+\[
+ |w_r|^2-h^2\ge2h^2-8\eta A\ge A.
+\]
+Apply \eqref{eq:map} with the present value of $\delta$. By \eqref{eq:slack} the mark remains active and each original third point has slack at least $\delta A$. Also $l'-l\le (2\delta+\delta^2)(1+\eta)A$. The measure factor is bounded below by
+\begin{align*}
+ (1+\delta)^{n+2} e^{-4t(l'-l)}
+ &\ge e^{-nL},\\
+ L=\tfrac12(2\delta+\delta^2)(1+\eta)-\log(1+\delta)
+ &\le\eta\delta+(1+\eta/2)\delta^2\le\zeta^2/1024 .
+\end{align*}
+The last inequality follows by substitution and $0<\zeta\le1$.
+
+Count at most one preimage per active mark as in Proposition~\ref{prop:multiple}. For $k'\ge k_0$ the image pair count is at most $C$ times the count of short pairs and pairs in the upper tail at $\zeta/5$. For $k'<k_0$ there is a pair with slack at least $\delta A$ at one endpoint, and the total pair count is at most $C$. By \eqref{eq:gone} and \eqref{eq:gdeep} the remaining contribution is at most
+\[
+ C e^{n\zeta^2/1024}
+  \left[S_t+3e^{-n\zeta^2/200}U_t+4e^{-n\zeta^2/512}U_t\right] .
+\]
+Adding \eqref{eq:gremoved} gives \eqref{eq:strict}, since $1/200-1/1024$ and $1/512-1/1024$ are both at least $1/8192$, and $50(5+3+4)=600$.
+\end{proof}
+
+\begin{proof}[Periodic conclusion of Theorem~\ref{thm:channel}]
+Use boxes of full cells as in Section~\ref{sec:transform}. The pair sums are dominated by a summable Gaussian tail. For each base point the nearest-point error events increase as the surrounding competitor range increases and converge to the full error event up to null ties. Comparing the interior cells with any fixed range and using the full bounds everywhere gives convergence of the averaged quantities. In \eqref{eq:critical} the minimum distance in any finite truncation is at least that of the lift, so monotonicity of $c_n$ suffices. This proves both comparisons with all images present.
+\end{proof}
+
+\section{Periodic pressure and dominated transitions}\label{sec:application}
+
+\subsection{Replacing the entire interaction by a cell statistic}
+
+For periodic trials put $t_X=V_n M/L^n$ and
+\[
+ E_n(p)=\inf_{t_X=1}E_{np},\qquad
+ \widetilde E_n(p)=\inf_{t_X=1}F_{np}.
+\]
+These are finite and positive. A lattice gives finiteness. If $E_n(p)=0$, take trials of energy tending to zero and delete labels whose row energy exceeds twice the mean. At least half remain. All distances between remaining points, including self-images, would tend uniformly to infinity despite an intensity bounded below, contradicting disjoint-ball volume. Use Theorem~\ref{thm:moment} for positivity of the second infimum. Both infima scale by $t_X^p$ at general normalized intensity $t_X$.
+
+Define the pressure by optimizing a linear reward per point minus the cost of unordered pairs,
+\begin{equation}\label{eq:pressure}
+ G_n(p)=\frac1n\log\sup_{t>0}t(1-t^p E_n(p)/2)
+ =\frac1n\log\left[\frac{p}{p+1}
+         \left(\frac{2}{(p+1)E_n(p)}\right)^{1/p}\right].
+\end{equation}
+The formula follows by differentiation. Use $\widetilde E_n(p)$ in the same expression for $\widetilde G_n(p)$.
+
+\begin{corollary}\label{cor:pressure}
+With $\eps=\min(2/(p+1),\eps_{n,p})$,
+\[
+ 0\le \widetilde G_n(p)-G_n(p)
+ \le\frac{-\log(1-\eps)}{np}\le\frac{\log((p+1)/(p-1))}{np}.
+\]
+In particular the pressures have identical cluster sets for fixed $p>1$, and their difference is exponentially small in $s$ uniformly for $p\ge p_0>1$.
+\end{corollary}
+\begin{proof}
+Take infima in \eqref{eq:main} and use \eqref{eq:pressure}. For the exponential bound use $-\log(1-x)\le2x$ at $0\le x\le1/2$ and the estimate following Theorem~\ref{thm:moment}.
+\end{proof}
+
+There is a separate cost of replacing the soft energy by hard exclusion. Let $\Delta_n$ be the optimal density over all equal-ball packings and $\gamma_n=\log(2^n\Delta_n)/n$. With minimum center distance one, the supremum of $t_X$ over separated periodic trials is $e^{n\gamma_n}$. Indeed for an arbitrary packing take the upper density in expanding ball windows, with centers of windows allowed to vary. Counting centers instead of covered volume uses a radius change of $1/2$. If $M(L)$ is the largest separated count in a cube of side $L$, periodic repetition with unit gaps gives intensity $M(L)/(L+1)^n$. A grid cover of large ball windows gives upper intensity at most $M(L)/L^n$ since the added radial thickness is at most $\sqrt n L$. Send the window radius to infinity first and then let $L\to\infty$.
+
+For a periodic trial with a pair at distance less than one, delete a participating label to increase $t_X(1-E_{np}/2)$. Take an integer multiple of the cell first if needed to put the pair on distinct labels. The lost reward is more than compensated by removal of that pair. Repetition of this operation and \eqref{eq:pressure} give $G_n(p)\le\gamma_n$. Conversely, on separated trials each row counts at most $(3r)^n$ points within radius $r\ge1$, by comparing disjoint balls of radius $1/2$ with a ball of radius $r+1/2$. Integrating this bound against $np\,r^{-np-1}\,dr$ gives $E_{np}\le3^n p/(p-1)$. Use scaling at intensities approaching the separated supremum in \eqref{eq:pressure} to get
+\[
+ 0\le p(\gamma_n-G_n(p))\le
+ \log3+\frac{\log(p/(p-1))+p\log(1+1/p)+\log((p+1)/2)}{n}.
+\]
+Thus Corollary~\ref{cor:pressure} controls a change of soft objective in one dimension at a time. It gives no upper bound tending to zero on the oscillation of the pressure across dimensions at fixed $p$.
+
+\subsection{An application to conditional edge laws}
+
+Let a fraction $f>0$ of the $M$ labels be retained. On this subset use a reversible transition, stationary for the uniform law, distinguishing all images and allowing one holding symbol per label. Let the stationary activity probability be at least $c_0>0$. Assume the full configuration has $E_s\le2$ and each active transition has probability at most $e^\Lambda d_{ij}^{-s}$ given its initial label. The ordered-edge law $Q$ conditional on activity then satisfies
+\[
+ Q(i,j)\le\frac{e^\Lambda}{fM c_0}d_{ij}^{-s}
+          \le\frac{2e^\Lambda}{f c_0}\Pi(i,j).
+\]
+Here reversibility is meant for the individual marks, so reversal includes changing the sign of the image index. In particular \eqref{eq:midH} applies with the full constellation as reference whenever $p\ge p_0>1$ and $\Lambda+\log(1/(f c_0))=o(s)$. This calculation does not assert that arbitrary reversible walks meet the capacity hypothesis. It also does not recover an entire path from its two endpoints.
+
+For example, in regime B of \cite[Theorem 1.1]{walks} write $2\le P=o(n)$, $N=n/P$, $\lambda=1/\lceil(N/\log N)^{1/3}\rceil$. Its transitions have powers $p\ge P$, $f\ge N^{-D}$ for fixed $D$, $c_0\ge1-2N^{-6}$ and $\Lambda=O_D(n\lambda)$. The full row bound there is at most two for large periods by the single-label deletion test. Hence
+\[
+ \frac{\Lambda+\log(1/(fc_0))}{np}
+       =O_D\left(\frac{\lambda}{p}+\frac{\log N}{np}\right)=o(1) .
+\]
+The conditional edge experiment therefore has the recovery conclusion even when decoding among the original labels and all their images. This application uses the companion selection theorem. None of the three main theorems depends on it.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The accompanying program verifies polynomial identities and inequalities, checks collinear configurations exactly and evaluates independent integral formulas for regular simplices and cross-polytopes. The numerical integrals are diagnostic. All asymptotic statements have analytic proofs above.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{aab}
+A. Alvarado, E. Agrell and F. Br\"annstr\"om.
+Asymptotic comparison of ML and MAP detectors for multidimensional constellations.
+\emph{IEEE Trans. Inform. Theory} 64 (2018), 1231--1240.
+\doi{10.1109/TIT.2017.2727521}. \arxiv{1607.01818v3}.
+
+\bibitem{barg}
+A. Barg.
+On the asymptotic accuracy of the union bound.
+Preprint, 2005. \arxiv{cs/0412111v2}.
+
+\bibitem{burn}
+M. V. Burnashev.
+Code spectrum and the reliability function: Gaussian channel.
+\emph{Probl. Inf. Transm.} 43 (2007), 69--88.
+\doi{10.1134/S0032946007020019}. \arxiv{0706.0682v1}.
+
+\bibitem{hms}
+D. P. Hardin, T. J. Michaels and E. B. Saff.
+Asymptotic linear programming lower bounds for the energy of minimizing Riesz and Gauss configurations.
+\emph{Mathematika} 65 (2019), 157--180.
+\doi{10.1112/S0025579318000360}. \arxiv{1804.05237v1}.
+
+\bibitem{hs}
+D. P. Hardin and E. B. Saff.
+Minimal Riesz energy point configurations for rectifiable $d$-dimensional manifolds.
+\emph{Adv. Math.} 193 (2005), 174--204.
+\doi{10.1016/j.aim.2004.05.006}. \arxiv{math-ph/0311024v3}.
+
+\bibitem{short}
+D. Hardin, E. B. Saff and O. Vlasiuk.
+Asymptotic properties of short-range interaction functionals.
+Preprint, 2021. \arxiv{2010.11937v2}.
+
+\bibitem{hsv}
+D. P. Hardin, E. B. Saff and O. Vlasiuk.
+Asymptotics of $k$-nearest neighbor Riesz energies.
+\emph{Constr. Approx.} 59 (2024), 333--383.
+\doi{10.1007/s00365-023-09641-5}. \arxiv{2201.00474v2}.
+
+\bibitem{izf}
+A. Ingber, R. Zamir and M. Feder.
+Finite-dimensional infinite constellations.
+\emph{IEEE Trans. Inform. Theory} 59 (2013), 1630--1656.
+\doi{10.1109/TIT.2012.2224145}. \arxiv{1103.0171v3}.
+
+\bibitem{walks}
+janahesse580.
+Reversible walks and entropy at near-optimal periodic configurations.
+Companion preprint, version 1.0.0, 2026.
+
+\bibitem{zl}
+N. Zlatanov.
+Beyond minimum distance: The optimal leading coefficient in the high-SNR error-probability expansion for AWGN spherical codes.
+Preprint, 2026. \arxiv{2608.25805v1}.
+\end{thebibliography}
+
+\end{document}
