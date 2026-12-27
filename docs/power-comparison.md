@@ -2,7 +2,7 @@
 
 ## Nonnegative functions
 
-The numerator here is $(\int f^p\,dm)^{2/p}$ with $0<p<1$ and Haar probability on an arbitrary cubic torus of side greater than four. The denominator is the quadratic form of convolution with a normalized kernel on Euclidean displacements. Both the torus and the function are optimized.
+The numerator here is $(\int f^p\thinspace dm)^{2/p}$ with $0<p<1$ and Haar probability on an arbitrary cubic torus of side greater than four. The denominator is the quadratic form of convolution with a normalized kernel on Euclidean displacements. Both the torus and the function are optimized.
 
 * [Mossel, Oleszkiewicz and Sen, Theorem 1.10](https://arxiv.org/abs/1108.1210v5), [DOI](https://doi.org/10.1007/s00039-013-0229-4), give a reverse hypercontractive estimate for Markov semigroups under a logarithmic Sobolev hypothesis. The unit-ball average considered here need not be a time slice of such a semigroup. There is no imposed uniform mixing time for our unbounded family of tori.
 * [Cohn and de Courcy-Ireland, Theorems 1.2–1.4](https://arxiv.org/abs/1603.09684v6), [DOI](https://doi.org/10.1215/00127094-2018-0018), study Gaussian energy of configurations of points of specified density. No fractional moment of a variable density occurs there. Our comparison involves a bounded core and the optimization of a ratio over densities.
