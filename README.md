@@ -24,7 +24,7 @@ Four preprints investigate how soft interactions encode hard separation and geom
 In **Theorem 1.1**, $p$ ranges over $(0,1)$, $k=(1-p)/p$ and the displacement density is obtained by normalizing any measurable $U$ satisfying
 
 $$
-\mathbf 1_{\{|u|\le1\}}\le U(u)\le\min(1,|u|^{-n(2+1/k)}).
+\mathbf 1_{\lbrace |u|\le1\rbrace}\le U(u)\le\min(1,|u|^{-n(2+1/k)}).
 $$
 
 Optimize the squared $p$-mean divided by a translation quadratic form over all nonnegative integrable functions on all cubic tori of side greater than four. The logarithm of this optimum per dimension differs from the value for the unit-ball average by $o(1)$ uniformly in both $p$ and $U$. Corollary 1.2 recovers the logarithm of $2^n\Delta_n$ per dimension up to $o(1)$ for any $k_n\to0$ under these hypotheses. Neither the optimal threshold nor a summable error rate is claimed.
@@ -80,7 +80,7 @@ The configuration can be any finite set in Euclidean space or all lifts of a per
 
 * **Theorem 1.1** compares ordered Riesz energy $E_s$ at $s=np>n$ with the normalized negative radial moment $F_s$ of the Voronoi cells. The ratio is in $[(p-1)/(p+1),1]$ whenever edges exist. Its deficit from one is exponentially small in $s$ uniformly over $p\ge p_0>1$. Proposition 5.1 controls the marked integral on layers with at least three points. It counts preimages by pairs active in the image layer.
 * **Theorem 1.2** gives endpoint recovery for a noisy midpoint when edges are sampled in proportion to inverse powers. The noise standard deviation is half the edge length divided by $\sqrt{s}$. A positive moment of the rank of the farther endpoint controls entropy even with infinitely many possible endpoints. With unbiased noise a fair orientation bit remains. A small bias recovers the order as well. The dominated extension in Section 9.2 applies to the large-parameter regime of the companion reversible-walk paper.
-* **Theorem 1.3** bounds the full sum of Gaussian pairwise error probabilities by $2n+4$ times the nearest-point error at minimum distance at least $2\sqrt n\,\sigma$. At squared distance at least $4(1+\zeta)n\sigma^2$ for fixed $\zeta>0$, the relative gap is exponentially small in $n$. The finite model has equal priors. The periodic decoder must identify the correct lift, counting every other image as a competitor.
+* **Theorem 1.3** bounds the full sum of Gaussian pairwise error probabilities by $2n+4$ times the nearest-point error at minimum distance at least $2\sigma\sqrt{n}$. At squared distance at least $4(1+\zeta)n\sigma^2$ for fixed $\zeta>0$, the relative gap is exponentially small in $n$. The finite model has equal priors. The periodic decoder must identify the correct lift, counting every other image as a competitor.
 * **Corollary 9.1** compares two pressures in the same dimension. It does not imply regularity across dimensions.
 
 #### Checks
